@@ -4,7 +4,7 @@ import pytest
 
 from evals.generate import Case, Defect, generate
 from evals.score import Counts, metrics, score_detection, score_repair, verdict
-from evals.specs import DEVELOPMENT, FINAL, Col, Spec
+from evals.specs import DEVELOPMENT, FINAL, FIRST_FINAL, Col, Spec
 
 SPEC = Spec("t", "en", "csv", 3, 1, (Col("id", "key"), Col("city", "category")))
 ROWS = [["1", "Rome"], ["2", "rome"], ["3", ""], ["1", "Rome"]]
@@ -70,7 +70,7 @@ def test_place_and_type_must_both_match():
     assert (c.found, c.findings) == (0, 2)
 
 
-@pytest.mark.parametrize("spec", [*DEVELOPMENT, *FINAL], ids=lambda s: s.name)
+@pytest.mark.parametrize("spec", [*DEVELOPMENT, *FIRST_FINAL, *FINAL], ids=lambda s: s.name)
 def test_generated_answers_are_sound(spec):
     first, second = generate(spec), generate(spec)
     assert first.rows == second.rows
@@ -83,5 +83,5 @@ def test_final_set_is_large_and_separate():
     cases = [generate(s) for s in FINAL]
     assert (len(cases), sum(s.damaged for s in FINAL)) == (10, 8)
     assert sum(len(c.defects) for c in cases) >= 200
-    development = {c.name for s in DEVELOPMENT for c in s.columns}
+    development = {c.name for s in (*DEVELOPMENT, *FIRST_FINAL) for c in s.columns}
     assert not development & {c.name for s in FINAL for c in s.columns}

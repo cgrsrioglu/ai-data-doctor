@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .engine.detect import Column, detect, profile
+from .engine.detect import Column, base_text, detect, profile
 from .engine.models import Finding, Operation, Problem, Proposal, Source
 from .engine.propose import fingerprint, make_proposal, propose_for
 from .engine.repairs import CATALOGUE, RepairError, preview
@@ -292,6 +292,25 @@ class Service:
         with session.lock:
             finding.hint, finding.explanation, finding.source = False, reason, Source.AGENT
             self._propose(session, finding)
+
+    def leave_open(self, session: Session, finding: Finding, reason: str) -> None:
+        with session.lock:
+            finding.explanation, finding.source, finding.undecided = reason, Source.AGENT, True
+
+    def add_question(self, session: Session, sheet: str, column: int, value: str, reason: str) -> None:
+        """A value the AI is not sure about. It is shown to the user and never becomes a repair."""
+        with session.lock:
+            cells = [
+                (r, column)
+                for r, v in session.tables[sheet].df[column].items()
+                if not is_empty(v) and base_text(str(v)) == value
+            ]
+            session.findings.append(
+                Finding(
+                    id=session.new_id("h"), sheet=sheet, problem=Problem.CATEGORY, column=column, cells=cells,
+                    explanation=reason, evidence={"count": len(cells)}, source=Source.AGENT, hint=True, undecided=True,
+                )
+            )  # fmt: skip
 
     # --- decisions --------------------------------------------------------------
 

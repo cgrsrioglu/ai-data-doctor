@@ -1,0 +1,251 @@
+[
+ {
+  "at": "2026-12-27T20:51:11+00:00",
+  "kind": "sent",
+  "text": "Profile of \"data\" sent.",
+  "content": "<file_data>\n{\"rows\":223,\"columns\":[{\"column\":0,\"name\":\"booking_ref\",\"type\":\"identifier\",\"missing\":0,\"distinct\":218,\"key_candidate\":true,\"patterns\":[[\"A+9999\",221],[\" A+9999\",1],[\" A+9999\",1]]},{\"column\":1,\"name\":\"room\",\"type\":\"category\",\"missing\":2,\"distinct\":8,\"categories\":{\"values\":[[\"Double\",101],[\"Single\",46],[\"Twin\",41],[\"Suite\",28],[\"Sngle\",1],[\"Dbl\",1],[\"SINGLE\",1],[\"suite\",1]],\"not_shown\":0}},{\"column\":2,\"name\":\"source\",\"type\":\"category\",\"missing\":2,\"distinct\":8,\"categories\":{\"values\":[[\"Website\",95],[\"Phone\",50],[\"Agency\",45],[\"Walk-in\",25],[\"Telephone\",2],[\"website\",1],[\"WEBSITE\",1],[\"Web\",1]],\"not_shown\":0}},{\"column\":3,\"name\":\"arrival\",\"type\":\"date\",\"missing\":2,\"distinct\":196,\"main_format\":\"DD/MM/YYYY\",\"patterns\":[[\"99/99/9999\",217],[\"99.99.9999\",2],[\"99 A+ 9999\",1],[\"-\",1]]},{\"column\":4,\"name\":\"state\",\"type\":\"category\",\"missing\":2,\"distinct\":3,\"categories\":{\"values\":[[\"Checked out\",175],[\"Cancelled\",23],[\"Reserved\",22]],\"not_shown\":0}},{\"column\":5,\"name\":\"departure\",\"type\":\"date\",\"missing\":48,\"distinct\":161,\"often_empty\":true,\"main_format\":\"DD/MM/YYYY\",\"patterns\":[[\"99/99/9999\",172],[\"99.99.9999\",2],[\"99 A+ 9999\",1]]},{\"column\":6,\"name\":\"total\",\"type\":\"number\",\"missing\":2,\"distinct\":217,\"main_format\":\"1234.56\",\"statistics\":{\"min\":-1039.89,\"max\":550350.0,\"mean\":3356.9345,\"p5\":230.442,\"p25\":494.395,\"median\":808.05,\"p75\":1150.485,\"p95\":1676.889},\"patterns\":[[\"999.99\",137],[\"9999.99\",76],[\"9.999,99\",2],[\"a+ a+\",1],[\"A/A\",1],[\"999,99\",1]]},{\"column\":7,\"name\":\"nights\",\"type\":\"number\",\"missing\":0,\"distinct\":16,\"main_format\":\"1234.56\",\"statistics\":{\"min\":1.0,\"max\":3000.0,\"mean\":21.018,\"p5\":1.0,\"p25\":4.0,\"median\":8.0,\"p75\":11.0,\"p95\":14.0},\"patterns\":[[\"9\",146],[\"99\",75],[\"9999\",1],[\"a+ a+\",1]]}],\"findings\":[{\"id\":\"f1\",\"problem\":\"duplicate_row\",\"cells\":3},{\"id\":\"f3\",\"problem\":\"duplicate_key\",\"cells\":2,\"column\":0},{\"id\":\"f5\",\"problem\":\"whitespace\",\"cells\":2,\"column\":0},{\"id\":\"f7\",\"problem\":\"missing_value\",\"cells\":2,\"column\":1,\"share\":\"1%\"},{\"id\":\"f9\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":1,\"tokens\":[\"?\"]},{\"id\":\"f11\",\"problem\":\"whitespace\",\"cells\":2,\"column\":1},{\"id\":\"f13\",\"problem\":\"category_variant\",\"cells\":2,\"column\":1,\"merges\":[[\"SINGLE\",\"Single\"],[\"suite\",\"Suite\"]]},{\"id\":\"f15\",\"problem\":\"missing_value\",\"cells\":2,\"column\":2,\"share\":\"1%\"},{\"id\":\"f17\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":2,\"tokens\":[\"?\"]},{\"id\":\"f19\",\"problem\":\"whitespace\",\"cells\":2,\"column\":2},{\"id\":\"f21\",\"problem\":\"category_variant\",\"cells\":2,\"column\":2,\"merges\":[[\"website\",\"Website\"],[\"WEBSITE\",\"Website\"]]},{\"id\":\"f23\",\"problem\":\"missing_value\",\"cells\":2,\"column\":3,\"share\":\"1%\"},{\"id\":\"f25\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":3,\"tokens\":[\"-\"]},{\"id\":\"f27\",\"problem\":\"date_format\",\"cells\":3,\"column\":3,\"main_format\":\"DD/MM/YYYY\",\"reading\":\"clear\"},{\"id\":\"f29\",\"problem\":\"invalid_date\",\"cells\":1,\"column\":3},{\"id\":\"f31\",\"problem\":\"missing_value\",\"cells\":2,\"column\":4,\"share\":\"1%\"},{\"id\":\"f33\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":4,\"tokens\":[\"null\"]},{\"id\":\"f35\",\"problem\":\"whitespace\",\"cells\":2,\"column\":4},{\"id\":\"h37\",\"problem\":\"missing_value\",\"cells\":47,\"column\":5,\"needs_judgement\":true},{\"id\":\"f38\",\"problem\":\"date_format\",\"cells\":3,\"column\":5,\"main_format\":\"DD/MM/YYYY\",\"reading\":\"clear\"},{\"id\":\"f40\",\"problem\":\"invalid_date\",\"cells\":1,\"column\":5},{\"id\":\"f42\",\"problem\":\"missing_value\",\"cells\":2,\"column\":6,\"share\":\"1%\"},{\"id\":\"f44\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":6,\"tokens\":[\"N/A\"]},{\"id\":\"f46\",\"problem\":\"number_format\",\"cells\":4,\"column\":6,\"main_format\":\"1234.56\",\"reading\":\"clear\"},{\"id\":\"f48\",\"problem\":\"outlier\",\"cells\":2,\"column\":6,\"usual_range\":[0,9505.72],\"median\":808.05,\"extreme_values\":[550350.0,-1039.89]},{\"id\":\"f50\",\"problem\":\"type_mismatch\",\"cells\":1,\"column\":6},{\"id\":\"f52\",\"problem\":\"outlier\",\"cells\":1,\"column\":7,\"usual_range\":[0,137.95],\"median\":8.0,\"extreme_values\":[3000.0]},{\"id\":\"f54\",\"problem\":\"type_mismatch\",\"cells\":1,\"column\":7}]}\n</file_data>"
+ },
+ {
+  "at": "2026-12-27T20:51:11+00:00",
+  "kind": "notice",
+  "text": "Waiting 47 seconds because of the provider's per-minute limit."
+ },
+ {
+  "at": "2026-12-27T20:52:00+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 1.69,
+  "input_tokens": 3380,
+  "output_tokens": 306
+ },
+ {
+  "at": "2026-12-27T20:52:00+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "reason": "Merge abbreviations and typos into standard room types and classify question mark as missing.",
+   "merges": [
+    {
+     "new": "Single",
+     "old": "Sngle"
+    },
+    {
+     "old": "SINGLE",
+     "new": "Single"
+    },
+    {
+     "old": "suite",
+     "new": "Suite"
+    },
+    {
+     "new": "Double",
+     "old": "Dbl"
+    }
+   ],
+   "placeholders": [
+    "?"
+   ],
+   "column": 1
+  },
+  "result": "{\"reviewed\":1,\"merged\":{\"finding_id\":\"f56\",\"cells\":2,\"risk\":\"risky\"}}",
+  "ok": true,
+  "ms": 5
+ },
+ {
+  "at": "2026-12-27T20:52:00+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "reason": "Merge case variants and synonyms into standard source names and classify question mark as missing.",
+   "placeholders": [
+    "?"
+   ],
+   "merges": [
+    {
+     "old": "website",
+     "new": "Website"
+    },
+    {
+     "new": "Website",
+     "old": "WEBSITE"
+    },
+    {
+     "old": "Web",
+     "new": "Website"
+    },
+    {
+     "old": "Telephone",
+     "new": "Phone"
+    }
+   ],
+   "column": 2
+  },
+  "result": "{\"reviewed\":2,\"merged\":{\"finding_id\":\"f58\",\"cells\":3,\"risk\":\"risky\"}}",
+  "ok": true,
+  "ms": 3
+ },
+ {
+  "at": "2026-12-27T20:52:00+00:00",
+  "kind": "tool",
+  "tool": "run_check",
+  "args": {
+   "check": "missing_by_category",
+   "column": 5,
+   "other_column": 4
+  },
+  "result": "{\"empty_cells\":48,\"by_value\":[{\"value\":\"Checked out\",\"rows\":175,\"empty\":2},{\"value\":\"Cancelled\",\"rows\":23,\"empty\":23},{\"value\":\"Reserved\",\"rows\":22,\"empty\":22},{\"value\":\"(empty)\",\"rows\":2,\"empty\":1},{\"value\":\"null\",\"rows\":1,\"empty\":0}]}",
+  "ok": true,
+  "ms": 3
+ },
+ {
+  "at": "2026-12-27T20:52:00+00:00",
+  "kind": "tool",
+  "tool": "report_outliers",
+  "args": {
+   "reason": "Negative total is impossible for a hotel booking.",
+   "high": 50000,
+   "column": 6,
+   "low": 0
+  },
+  "result": "{\"error\":\"These cells are already covered by an existing finding.\"}",
+  "ok": false,
+  "ms": 9
+ },
+ {
+  "at": "2026-12-27T20:52:00+00:00",
+  "kind": "tool",
+  "tool": "report_outliers",
+  "args": {
+   "reason": "3000 nights is implausible for a standard hotel stay.",
+   "high": 365,
+   "low": 1,
+   "column": 7
+  },
+  "result": "{\"error\":\"These cells are already covered by an existing finding.\"}",
+  "ok": false,
+  "ms": 1
+ },
+ {
+  "at": "2026-12-27T20:52:00+00:00",
+  "kind": "notice",
+  "text": "Waiting 1 seconds because of the provider's per-minute limit."
+ },
+ {
+  "at": "2026-12-27T20:52:02+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 0.81,
+  "input_tokens": 3906,
+  "output_tokens": 107
+ },
+ {
+  "at": "2026-12-27T20:52:02+00:00",
+  "kind": "tool",
+  "tool": "not_a_problem",
+  "args": {
+   "reason": "Departure dates are naturally empty for cancelled and reserved bookings.",
+   "finding_id": "h37",
+   "where_values": [
+    "Cancelled",
+    "Reserved"
+   ],
+   "where_column": 4
+  },
+  "result": "{\"accepted_cells\":44,\"remaining_cells\":3}",
+  "ok": true,
+  "ms": 2
+ },
+ {
+  "at": "2026-12-27T20:52:02+00:00",
+  "kind": "tool",
+  "tool": "is_a_problem",
+  "args": {
+   "where_values": [
+    "Checked out"
+   ],
+   "finding_id": "h37",
+   "where_column": 4,
+   "reason": "Checked out bookings should have a departure date."
+  },
+  "result": "{\"reported_cells\":2,\"accepted_as_correct\":1}",
+  "ok": true,
+  "ms": 1
+ },
+ {
+  "at": "2026-12-27T20:52:03+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 1.5,
+  "input_tokens": 4071,
+  "output_tokens": 56
+ },
+ {
+  "at": "2026-12-27T20:52:03+00:00",
+  "kind": "tool",
+  "tool": "finish",
+  "args": {
+   "summary": "Reviewed category variations, outliers in total and nights, and missing departure dates depending on booking state. Standardized room types and sources, identified erroneous values, and confirmed that missing departures are expected for cancelled or reserved stays."
+  },
+  "result": "{\"error\":\"Not finished. Decide with is_a_problem or not_a_problem: none left. Call review_categories for columns: [4].\"}",
+  "ok": false,
+  "ms": 0
+ },
+ {
+  "at": "2026-12-27T20:52:04+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 1.04,
+  "input_tokens": 4172,
+  "output_tokens": 41
+ },
+ {
+  "at": "2026-12-27T20:52:04+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "column": 4,
+   "merges": [],
+   "reason": "State column contains null as a placeholder for missing values.",
+   "placeholders": [
+    "null"
+   ]
+  },
+  "result": "{\"reviewed\":4}",
+  "ok": true,
+  "ms": 1
+ },
+ {
+  "at": "2026-12-27T20:52:04+00:00",
+  "kind": "notice",
+  "text": "Waiting 0 seconds because of the provider's per-minute limit."
+ },
+ {
+  "at": "2026-12-27T20:52:05+00:00",
+  "kind": "notice",
+  "text": "Waiting 1 seconds because of the provider's per-minute limit."
+ },
+ {
+  "at": "2026-12-27T20:52:07+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 1.1,
+  "input_tokens": 4231,
+  "output_tokens": 56
+ },
+ {
+  "at": "2026-12-27T20:52:07+00:00",
+  "kind": "tool",
+  "tool": "finish",
+  "args": {
+   "summary": "Reviewed category variations, outliers in total and nights, and missing departure dates depending on booking state. Standardized room types and sources, identified erroneous values, and confirmed that missing departures are expected for cancelled or reserved stays."
+  },
+  "result": "{\"status\":\"done\"}",
+  "ok": true,
+  "ms": 0
+ }
+]

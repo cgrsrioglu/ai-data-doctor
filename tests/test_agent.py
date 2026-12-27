@@ -22,7 +22,7 @@ def review(service, session, settings, withheld=None):
 
 def test_agent_finds_an_abbreviation_and_changes_nothing(service, session, settings, llm):
     result = session(DAMAGED)
-    merges = [{"old": "İST", "new": "İstanbul"}]
+    merges = [{"old": "İST", "meaning": "A place", "relation": "abbreviation", "new": "İstanbul"}]
     llm.calls(("review_categories", REVIEWED[1] | {"merges": merges, "reason": "İST is short for İstanbul."}))
     llm.calls(FINISH)
     review(service, result, settings())
@@ -46,8 +46,16 @@ def test_bad_tool_calls_are_refused_and_reported(service, session, settings, llm
     result = session(DAMAGED)
     llm.calls(
         ("apply_repair", {}),
-        ("review_categories", REVIEWED[1] | {"merges": [{"old": "Paris", "new": "İzmir"}]}),
-        ("review_categories", REVIEWED[1] | {"merges": [{"old": "İstanbul", "new": "İST"}]}),
+        (
+            "review_categories",
+            REVIEWED[1]
+            | {"merges": [{"old": "Paris", "meaning": "A place", "relation": "abbreviation", "new": "İzmir"}]},
+        ),
+        (
+            "review_categories",
+            REVIEWED[1]
+            | {"merges": [{"old": "İstanbul", "meaning": "A place", "relation": "abbreviation", "new": "İST"}]},
+        ),
         ("not_a_problem", {"finding_id": "nope", "reason": "test"}),
         ("inspect_column", {"column": 99}),
         ("inspect_column", {"column": "x"}),
@@ -89,7 +97,10 @@ def test_values_the_rules_already_handle_are_skipped(service, session, settings,
     result = session(
         orders(r3="S003;İST;103,50;04.04.2026", r5="S005;?;1,50;06.04.2026", r6="S006;ankara;1,50;07.04.2026")
     )
-    merges = [{"old": "İST", "new": "İstanbul"}, {"old": "ankara", "new": "Ankara"}]
+    merges = [
+        {"old": "İST", "meaning": "A place", "relation": "abbreviation", "new": "İstanbul"},
+        {"old": "ankara", "meaning": "A place", "relation": "abbreviation", "new": "Ankara"},
+    ]
     decision = {"column": 1, "merges": merges, "placeholders": ["?"], "reason": "Same places."}
     llm.calls(("review_categories", decision), FINISH)
     review(service, result, settings())
@@ -125,6 +136,76 @@ def test_decisions_that_contradict_the_data_are_refused(service, session, settin
     assert [s["ok"] for s in steps[:3]] == [False] * 3 and "Out" in steps[0]["result"]
     assert result.mode == "agent"
     assert [f.cells for f in result.findings if f.active] == [[(5, 2)]]
+
+
+def test_gaps_with_a_reason_must_be_decided(service, session, settings, llm):
+    rows = [f"L{i:03d};{'Out' if i % 5 == 0 else 'Back'};{'' if i % 5 == 0 else '2026-01-05'}" for i in range(90)]
+    result = session(make_csv(rows, "id;state;returned"))
+    gap = next(f for f in result.findings if f.problem == "missing_value")
+    assert not gap.hint
+    where = {"finding_id": gap.id, "reason": "Still out.", "where_column": 1, "where_values": ["Out"]}
+    llm.calls(REVIEWED, FINISH)
+    llm.calls(("not_a_problem", where), FINISH)
+    review(service, result, settings())
+    steps = [s for s in service.store.traces(result.id) if s["kind"] == "tool"]
+    assert not steps[1]["ok"] and "Out" in steps[1]["result"]
+    assert result.mode == "agent" and not any(f.active for f in result.findings)
+
+
+def test_condition_must_separate_empty_from_filled(service, session, settings, llm):
+    rows = [f"L{i:03d};{'Out' if i % 2 else 'Back'};{'late' if i % 5 == 0 else ''}" for i in range(90)]
+    result = session(make_csv(rows, "id;state;cause"))
+    gap = next(f for f in result.findings if f.hint)
+    llm.calls(("is_a_problem", {"finding_id": gap.id, "reason": "test", "where_column": 1, "where_values": ["Back"]}))
+    llm.calls(("not_a_problem", {"finding_id": gap.id, "reason": "Optional."}))
+    llm.calls(
+        *[
+            ("review_categories", REVIEWED[1] | {"column": c.index})
+            for c in result.columns["data"]
+            if c.kind == "category"
+        ],
+        FINISH,
+    )
+    review(service, result, settings())
+    steps = [s for s in service.store.traces(result.id) if s["kind"] == "tool"]
+    assert not steps[0]["ok"] and "Most rows" in steps[0]["result"]
+    assert result.mode == "agent" and not any(f.active for f in result.findings)
+
+
+@pytest.mark.parametrize(
+    ("relation", "old", "new", "expected"),
+    [
+        ("related", "Pine", "Oak", "not the same thing"),
+        ("exact_synonym", "Size 2", "Size 3", "numbers differ"),
+        ("typing_mistake", "Pine", "Oak", "too different"),
+        ("exact_synonym", "Birch", "Oak", "separate category"),
+    ],
+)
+def test_similar_meaning_is_not_enough_to_merge(service, session, settings, llm, relation, old, new, expected):
+    values = ["Oak"] * 30 + ["Size 3"] * 20 + ["Pine", "Size 2"] + ["Birch"] * 12
+    result = session(make_csv([f"A{i:03d};{v}" for i, v in enumerate(values)], "id;wood"))
+    merge = {"old": old, "new": new, "meaning": "Something", "relation": relation}
+    unsure = [{"value": "Pine", "could_mean": ["Another wood", "A mistake"], "reason": "It appears only once."}]
+    llm.calls(("review_categories", REVIEWED[1] | {"merges": [merge]}))
+    llm.calls(("review_categories", REVIEWED[1] | {"unsure": unsure}), FINISH)
+    review(service, result, settings())
+    first = next(s for s in service.store.traces(result.id) if s["kind"] == "tool")
+    assert not first["ok"] and expected in first["result"]
+    assert result.mode == "agent" and not result.proposals
+    question = next(f for f in result.findings if f.undecided)
+    assert (
+        question.hint
+        and question.cells == [(50, 1)]
+        and question.explanation.startswith("It appears only once. Possible")
+    )
+
+
+def test_agent_may_leave_a_finding_open(service, session, settings, llm):
+    result = session(make_csv([f"A{i:03d};{['None', 'Vegan', 'Halal'][i % 3]}" for i in range(60)], "id;diet"))
+    hint = next(f for f in result.findings if f.hint)
+    llm.calls(("cannot_decide", {"finding_id": hint.id, "reason": "None may mean no answer."}), REVIEWED, FINISH)
+    review(service, result, settings())
+    assert result.mode == "agent" and hint.hint and hint.undecided and not result.proposals
 
 
 def test_failure_keeps_rules_results_and_is_labelled(service, session, settings, llm):

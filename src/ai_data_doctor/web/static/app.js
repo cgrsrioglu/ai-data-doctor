@@ -268,7 +268,7 @@ function findingsTab(body) {
         toast(result.skipped.length ? `${plural(result.skipped.length, "repair")} changed and need another look.` : "Safe repairs applied.");
       }) }, "Approve all safe repairs"))] : []),
     ...open.toSorted((a, b) => order(a) - order(b)).map((f) => card(f, proposal(f), busy)),
-    ...section("Worth a look", "The rules could not decide whether these are problems. They are not counted.", hints),
+    ...section("Worth a look", "It is not certain whether these are problems, so no repair is suggested. They are not counted.", hints),
     ...section("Dismissed by the AI", "The AI review judged that these are not problems.", dismissed),
   );
 }

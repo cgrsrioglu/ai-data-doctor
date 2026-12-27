@@ -1,0 +1,6 @@
+{
+  "name": "ai-data-doctor-video",
+  "private": true,
+  "description": "Tools that render the demo video. Not needed to run the app.",
+  "dependencies": { "gsap": "3.15.1", "hyperframes": "0.10.79" }
+}

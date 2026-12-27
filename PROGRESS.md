@@ -367,6 +367,57 @@ generator, and both sets are damaged by the same functions. It is not independen
 | Agent | Tested against a local fake LLM server only |
 | Linux and GitHub Actions | Not run yet |
 
+### 2026-12-27 and 28: real model, failed final evaluation and rework
+
+**Real model check.** `gemini-3.5-flash-lite` passed tool calling, a multi-step conversation with tool results, and
+structured output on the free tier.
+
+**Tuning on the development set**
+
+| Version | Recall | Precision | What was learned |
+|---|---|---|---|
+| 1. General tools | 91.0% | 59.8% | The model said "`None` is valid" but called `confirm_hint`, which means the opposite. It skipped category columns. |
+| 2. `is_a_problem`, `not_a_problem` and one required review per category column | One file incomplete | - | Values already handled by a rule caused an error loop |
+| 3. Handled values are skipped | 100%, 100% | 60.9%, 79.1% | The model had no way to report only part of a finding |
+| 4. Conditional decisions, checked against the data | 99.4%, 97.0% | 100%, 99.4% | Real gaps could be dismissed together with explained ones |
+| 5. The same check for dismissals | 99.4% | 100% | Code frozen in commit `bf9bf75` |
+
+**First final evaluation: failed.** Run 1 of 3 missed the precision target: 30.8% in `loans_tr`, 59.8% in `repairs_en`
+and 0% in `clean_loans_tr`. Every run must meet all targets, so the evaluation could no longer pass. Runs 2 and 3 were
+stopped to save the daily quota. The output and all ten traces of run 1 are kept in
+`evals/results/first_final_agent_failed/`. No totals exist, because the runner only stored them after the last run.
+
+| Cause | Change |
+|---|---|
+| The agent saw that a status explained the empty cells but finished without deciding | `finish` asks once about such gaps |
+| A condition was accepted although most of its rows were empty too | Such a condition is refused |
+| The agent wrote that Cash means Nakit but merged it into Havale | The meaning is written before the target is chosen |
+
+**Decisions to keep the evaluation reliable** (agreed with the project owner on 2026-12-28)
+
+| Decision | Reason |
+|---|---|
+| The first final set is now the regression test `first_final` | Its results were used for changes, so it is no longer unseen |
+| A new final set has other subjects, columns and seeds, 446 defects against 448 | An unseen set is needed for the published result |
+| The new set is harder: it has rare but correct values close to a frequent one, such as Pony and Horse | It tests that the agent does not merge everything that is similar |
+| The new set is not changed after the first scoring, and the runner refuses to replace a published final agent result | Test data must not be fitted to the agent |
+| The agent may answer "cannot decide" or list values as unsure. The user sees them without a repair | No forced repairs. Undecided cells count as not found, so this lowers recall and cannot improve it |
+| A merge needs an exact relation, matching numbers, plausible spelling for typing mistakes and a clearly rarer value | Similar meaning alone is not enough |
+| Targets stay as approved in `INTENT.md` | |
+| Results are stored after each run, and a failed run ends the evaluation | An interrupted evaluation leaves its results, and no quota is wasted |
+
+**Limit of independence:** the same author wrote the rules, the generator and both final sets.
+
+**Quota plan** for the free tier (500 requests a day; the day changes at midnight Pacific time)
+
+| Use | Requests |
+|---|---|
+| Used until the first final evaluation was stopped | 208 |
+| Development and regression sets, once each | about 80 |
+| New final set, three runs | about 170 |
+| Demo video | about 10 |
+| Expected total | about 470 |
+
 ### Remaining work
 1. Test tool calling with the real model. Needs the owner's key in `.env`.
 2. Run and tune the agent on the development set.

@@ -1,13 +1,16 @@
 """Tools the agent can call. They read, suggest and dismiss. None of them can change data."""
 
 import json
+import re
 from collections import Counter
+from difflib import SequenceMatcher
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from ..engine.detect import Column, _numbers, base_text, category_counts
 from ..engine.models import Finding, Problem
+from ..engine.parsing import fold
 from ..engine.repairs import RepairError
 from ..engine.table import is_empty
 from ..service import Service, Session, SessionError
@@ -56,8 +59,24 @@ class RecallPreferences(_Args):
 
 
 class Merge(_Args):
+    """Only for values that are two names for exactly the same thing."""
+
     old: str
-    new: str
+    meaning: str = Field(max_length=100, description="What the old value means, written before you choose new")
+    new: str = Field(description="The value in this column that has exactly that meaning")
+    relation: Literal["abbreviation", "translation", "typing_mistake", "exact_synonym", "related", "subtype"] = Field(
+        description="related: similar or same group, but not the same thing. subtype: one is a kind of the other"
+    )
+
+
+class Unsure(_Args):
+    """A value that has more than one plausible reading."""
+
+    value: str
+    could_mean: list[str] = Field(
+        min_length=2, max_length=5, description="The different readings, for example a separate category or a variant"
+    )
+    reason: str = Reason
 
 
 class ReviewCategories(_Args):
@@ -70,6 +89,9 @@ class ReviewCategories(_Args):
         description="Values with the same meaning: replace each old value with new, the more frequent one",
     )
     placeholders: list[str] = Field(max_length=20, description="Values that only say that the answer is missing")
+    unsure: list[Unsure] = Field(
+        default=[], max_length=20, description="Values that may be wrong or repeated. The user will decide about them"
+    )
     reason: str = Reason
 
 
@@ -92,6 +114,14 @@ class NotAProblem(_Args):
     reason: str = Reason
     where_column: int | None = None
     where_values: list[str] | None = None
+
+
+class CannotDecide(_Args):
+    """Leave a finding with needs_judgement open, because the file does not contain enough evidence.
+    The user will see it with your reason. This is better than a guess."""
+
+    finding_id: str
+    reason: str = Reason
 
 
 class ReportOutliers(_Args):
@@ -117,6 +147,7 @@ TOOLS: dict[str, type[_Args]] = {
     "review_categories": ReviewCategories,
     "is_a_problem": IsAProblem,
     "not_a_problem": NotAProblem,
+    "cannot_decide": CannotDecide,
     "report_outliers": ReportOutliers,
     "finish": Finish,
 }
@@ -155,6 +186,7 @@ class ToolBox:
         self.table, self.columns = gate.table, gate.columns
         self.finished: str | None = None
         self.reviewed: set[int] = set()
+        self.asked: set[str] = set()
 
     def call(self, name: str, raw: str) -> tuple[dict, str, bool]:
         """Run one tool call. Returns the arguments, the text for the model and whether it worked."""
@@ -255,7 +287,7 @@ class ToolBox:
     def review_categories(self, args: ReviewCategories) -> dict:
         column = self._shared(args.column)
         real, counts = self._real_values(column), category_counts(self.table, column.index)
-        wanted = [v for m in args.merges for v in (m.old, m.new)] + args.placeholders
+        wanted = [v for m in args.merges for v in (m.old, m.new)] + args.placeholders + [u.value for u in args.unsure]
         if unknown := [v for v in wanted if v not in real]:
             raise ToolError(f"These values do not exist in the column: {unknown[:5]}")
         # Values that the rules already merge or empty are not needed again, so they are skipped, not refused.
@@ -270,8 +302,8 @@ class ToolBox:
             old, new = real[merge.old], handled.get(real[merge.new], real[merge.new])
             if old in handled or old == new:
                 continue
-            if counts[old] > counts[new]:
-                raise ToolError(f'"{merge.old}" occurs more often than "{merge.new}". Merge into the frequent value.')
+            if problem := _merge_problem(merge, counts[old], counts[new]):
+                raise ToolError(f'"{merge.old}" cannot be merged into "{merge.new}": {problem}')
             mapping[old] = new
         out: dict[str, Any] = {"reviewed": column.index}
         for operation, params, name in (
@@ -287,8 +319,20 @@ class ToolBox:
                     self.session, self.gate.sheet, operation, column.index, params, args.reason
                 )
                 out[name] = {"finding_id": finding.id, "cells": len(finding.cells), "risk": proposal.risk}
+        for item in args.unsure:
+            value = real[item.value]
+            if value not in handled and value not in mapping and value not in emptied:
+                self.service.add_question(self.session, self.gate.sheet, column.index, value, _question(item))
+                out.setdefault("left_to_user", []).append(item.value)
         self.reviewed.add(column.index)
         return out
+
+    def cannot_decide(self, args: CannotDecide) -> dict:
+        finding = self._finding(args.finding_id)
+        if not finding.hint:
+            raise ToolError("The rules are certain about this finding. Nothing is needed.")
+        self.service.leave_open(self.session, finding, args.reason)
+        return {"left_to_user": finding.id}
 
     def _matching(self, finding: Finding, args: IsAProblem | NotAProblem) -> set[int] | None:
         """Rows of the finding that meet the condition, or None when there is no condition."""
@@ -336,6 +380,15 @@ class ToolBox:
                 )
             if len(finding.cells) > 0.5 * len(self.table.df):
                 raise ToolError("Most rows are empty here, so the column looks optional. Call not_a_problem.")
+        if rows is not None and finding.problem == Problem.MISSING:
+            groups, column = self.table.df[args.where_column], self.table.df[finding.column]
+            chosen = {base_text(str(groups[r])) for r in rows}
+            same = [r for r, v in groups.items() if not is_empty(v) and base_text(str(v)) in chosen]
+            if sum(is_empty(column[r]) for r in same) > 0.5 * len(same):
+                raise ToolError(
+                    "Most rows with these values are empty too, so the condition does not show that a value is "
+                    "required. Choose other values, or call not_a_problem if the column is optional."
+                )
         rest = {r for r, _ in finding.cells} - rows if rows is not None else set()
         if rest:
             self.service.dismiss_part(self.session, finding, rest, args.reason)
@@ -373,16 +426,49 @@ class ToolBox:
 
     def finish(self, args: Finish) -> dict:
         open_findings = [
-            f.id for f in self.session.findings if f.sheet == self.gate.sheet and f.hint and not f.dismissed_reason
+            f.id
+            for f in self.session.findings
+            if f.sheet == self.gate.sheet and f.hint and not f.dismissed_reason and not f.undecided
         ]
         open_columns = [c.index for c in self.columns if self.gate.shares_values(c) and c.index not in self.reviewed]
         if open_findings or open_columns:
             raise ToolError(
-                "Not finished. Decide with is_a_problem or not_a_problem: "
+                "Not finished. Decide with is_a_problem, not_a_problem or cannot_decide: "
                 f"{open_findings or 'none left'}. Call review_categories for columns: {open_columns or 'none left'}."
             )
+        # Asked once for each finding: the agent may still decide that the gaps are real.
+        for finding in self.session.findings:
+            if finding.sheet != self.gate.sheet or finding.problem != Problem.MISSING or finding.id in self.asked:
+                continue
+            if not finding.dismissed_reason and (explained := self._explained_gaps(finding)):
+                self.asked.add(finding.id)
+                raise ToolError(
+                    f"Not finished. Most empty cells of {finding.id} belong to rows with these values (by column): "
+                    f"{explained}. If that is a good reason for them to be empty, call not_a_problem with "
+                    "where_column and where_values. If the values should be there, call finish again."
+                )
         self.finished = args.summary
         return {"status": "done"}
+
+
+def _question(item: Unsure) -> str:
+    return f"{item.reason} Possible meanings: {'; '.join(item.could_mean)}."
+
+
+def _merge_problem(merge: Merge, old: int, new: int) -> str | None:
+    """Similar meaning is not enough for a merge. The claim must also fit the values and their counts."""
+    if merge.relation in ("related", "subtype"):
+        return "similar things are not the same thing. Leave the value, or list it under unsure."
+    if re.findall(r"\d+", merge.old) != re.findall(r"\d+", merge.new):
+        return "their numbers differ."
+    if merge.relation == "typing_mistake" and SequenceMatcher(None, fold(merge.old), fold(merge.new)).ratio() < 0.75:
+        return "the spelling is too different for a typing mistake."
+    if old > max(2, 0.25 * new):
+        return (
+            f"it is used {old} times and the other {new} times, so it looks like a separate category. "
+            "Leave it, or list it under unsure."
+        )
+    return None
 
 
 def _masked(value: Any) -> Any:

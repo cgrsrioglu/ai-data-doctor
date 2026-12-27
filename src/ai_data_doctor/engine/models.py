@@ -58,6 +58,7 @@ class Finding(BaseModel):
     # A hint needs judgement. It is shown separately and never counted as a finding.
     hint: bool = False
     dismissed_reason: str | None = None
+    undecided: bool = False  # The AI looked at this hint and left the decision to the user.
 
     @property
     def active(self) -> bool:

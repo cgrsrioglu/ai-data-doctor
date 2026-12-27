@@ -48,8 +48,11 @@ One Python process. No separate database server, frontend build or container.
 
 ## Evaluation
 - Definitions and targets are fixed in INTENT.md. Do not change them to improve a result.
-- Tune on the `development` set only. Do not look at `final` results while tuning. If a final result leads to a
-  change, keep the published result and create a new final set with new seeds and subjects.
+- Tune on the `development` set only. `first_final` is the regression test. Do not look at `final` results while tuning.
+- Commit the code before a final evaluation. Never change or simplify test data to improve a result.
+- If a final result leads to a change, keep the published result, turn that set into a regression test and create a new
+  final set with new seeds and subjects.
+- The agent may leave a case undecided. Do not add prompts or checks that force it to suggest a repair.
 - Rules-only results are never reported as agent results.
 - A metric with nothing to measure is `N/A` and does not pass.
 - The Gemini free tier allows few requests per day, so start with `--only <file>`.

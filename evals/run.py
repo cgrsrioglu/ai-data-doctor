@@ -9,6 +9,7 @@ It uses the same service, guard and agent as the app. Rules-only results are alw
 import argparse
 import hashlib
 import json
+import shutil
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -25,7 +26,7 @@ from ai_data_doctor.service import Service, Session
 
 from .generate import Case, generate
 from .score import TARGETS, Counts, metrics, score_detection, score_repair, verdict
-from .specs import DEVELOPMENT, FINAL
+from .specs import SETS
 
 ROOT = Path(__file__).resolve().parent
 RESULTS, WORK = ROOT / "results", ROOT / ".work"
@@ -41,13 +42,14 @@ def code_version() -> str:
     return hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:12]
 
 
-def evaluate(service: Service, agent: Agent | None, case: Case) -> tuple[Counts, dict]:
+def evaluate(service: Service, agent: Agent | None, case: Case, traces: Path) -> tuple[Counts, dict]:
     session = service.create(case.filename, case.data)
     service.analyze(session)
     if agent:
         agent.start(session, agent.preview(session)["digest"], wait=True)
         trace = json.dumps(service.store.traces(session.id), ensure_ascii=False, indent=1)
-        (WORK / f"trace_{case.spec.name}.json").write_text(trace, encoding="utf-8")
+        traces.mkdir(parents=True, exist_ok=True)
+        (traces / f"{case.spec.name}.json").write_text(trace, encoding="utf-8")
         if session.mode != "agent":
             raise Incomplete(session.agent["message"])
     found = {(r, c, str(f.problem)) for f in session.findings if f.active for r, c in f.cells}
@@ -75,6 +77,7 @@ def evaluate(service: Service, agent: Agent | None, case: Case) -> tuple[Counts,
         "metrics": metrics(counts),
         "counts": public(counts),
         "wrong": errors(session, case, found),
+        "left_to_user": sum(len(f.cells) for f in session.findings if f.undecided),
     }
     if agent:
         detail["agent"] = {k: v for k, v in session.agent.items() if k not in ("message", "error_kind")}
@@ -139,7 +142,7 @@ def public(counts: Counts) -> dict:
     return body
 
 
-def run_once(mode: str, cases: list[Case], settings: Settings, number: int) -> dict:
+def run_once(mode: str, cases: list[Case], settings: Settings, number: int, traces: Path) -> dict:
     total, files, incomplete = Counts(), [], []
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         service = Service(Path(folder))
@@ -151,7 +154,7 @@ def run_once(mode: str, cases: list[Case], settings: Settings, number: int) -> d
 
         def one(case: Case) -> tuple:
             try:
-                return case, evaluate(service, agent, case), None
+                return case, evaluate(service, agent, case, traces), None
             except Incomplete as error:
                 return case, None, str(error)
 
@@ -219,6 +222,14 @@ def markdown(body: dict) -> str:
         lines.append(
             f"| {name.replace('_', ' ')} | reported | " + " | ".join(str(r["counts"][name]) for r in runs) + " |"
         )
+    if body["mode"] == "agent":
+        cells = [str(sum(f["left_to_user"] for f in r["files"])) for r in runs]
+        lines.append("| cells the agent left to the user | reported | " + " | ".join(cells) + " |")
+    if len(runs) < body["runs_planned"]:
+        lines += [
+            "",
+            f"Stopped after run {len(runs)} of {body['runs_planned']}, because every run must meet all targets.",
+        ]
     lines += ["", f"**Result: {'all targets met in every run' if body['passed'] else 'targets NOT met'}.**", ""]
     for r in runs:
         lines += [f"- Run {r['run']}: `{i['file']}` is incomplete. {i['reason']}" for i in r["incomplete"]]
@@ -243,7 +254,7 @@ def markdown(body: dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--mode", choices=("rules", "agent"), required=True)
-    parser.add_argument("--set", choices=("development", "final"), default="development")
+    parser.add_argument("--set", choices=SETS, default="development")
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--only", help="run a single file by name")
     parser.add_argument("--publish", action="store_true", help="store the result in evals/results")
@@ -254,9 +265,14 @@ def main() -> int:
         print("Agent mode needs LLM_API_KEY. Rules-only results are not a substitute, so nothing was run.")
         return 2
     WORK.mkdir(exist_ok=True)
-    cases = [generate(s) for s in (FINAL if args.set == "final" else DEVELOPMENT) if args.only in (None, s.name)]
+    cases = [generate(s) for s in SETS[args.set] if args.only in (None, s.name)]
     print(f"{len(cases)} files, {sum(len(c.defects) for c in cases)} defects, mode: {args.mode}")
-    runs = [run_once(args.mode, cases, settings, n) for n in range(1, args.runs + 1)]
+    folder, stem = RESULTS if args.publish else WORK, f"{args.set}_{args.mode}"
+    traces = folder / f"{stem}_traces"
+    if args.publish and (folder / f"{stem}.json").exists() and args.set == "final" and args.mode == "agent":
+        print("A final result is already published. It must not be replaced.")
+        return 2
+    shutil.rmtree(traces, ignore_errors=True)
     body = {
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
         "mode": args.mode,
@@ -266,19 +282,25 @@ def main() -> int:
         "prompt_version": PROMPT_VERSION if args.mode == "agent" else None,
         "seeds": {c.spec.name: c.spec.seed for c in cases},
         "targets": TARGETS,
-        "passed": all(r["all_passed"] for r in runs),
-        "runs": runs,
+        "runs_planned": args.runs,
+        "passed": False,
+        "runs": [],
     }
-    text = markdown(body)
+    runs = body["runs"]
+    for number in range(1, args.runs + 1):
+        runs.append(run_once(args.mode, cases, settings, number, traces / f"run{number}"))
+        body["passed"] = len(runs) == args.runs and all(r["all_passed"] for r in runs)
+        text = markdown(body)
+        # Stored after each run, so that an interrupted evaluation leaves its results behind.
+        (folder / f"{stem}.json").write_text(json.dumps(body, ensure_ascii=False, indent=1), encoding="utf-8")
+        (folder / f"{stem}.md").write_text(text, encoding="utf-8")
+        if not runs[-1]["all_passed"]:
+            break
     print("\n" + text)
     if args.show_errors:
         for run in runs:
             for file in run["files"]:
                 print(file["file"], json.dumps(file["wrong"], ensure_ascii=False, indent=1))
-    folder = RESULTS if args.publish else WORK
-    stem = f"{args.set}_{args.mode}"
-    (folder / f"{stem}.json").write_text(json.dumps(body, ensure_ascii=False, indent=1), encoding="utf-8")
-    (folder / f"{stem}.md").write_text(text, encoding="utf-8")
     return 0 if body["passed"] else 1
 
 

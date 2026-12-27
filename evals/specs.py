@@ -1,7 +1,11 @@
 """Synthetic dataset definitions. All names and values are invented.
 
 DEVELOPMENT is used while tuning. FINAL covers other subjects and column names and is only scored
-for the published result.
+for the published result. FIRST_FINAL was the final set until the agent failed on it. The agent was
+improved after that, so it is no longer unseen and serves as a regression test.
+
+FINAL also has traps that the first set did not have: rare but correct values that are close in meaning to a
+frequent one (Pony, Karton, Weekly, Premium economy). Merging one of them counts as damage.
 """
 
 from dataclasses import dataclass, field
@@ -122,7 +126,7 @@ _EVENTS = (
     Col("session", "text", ("Café networking", "Opening talk", "Piñata workshop", "Data clinic", "Closing panel")),
 )  # fmt: skip
 
-FINAL = (
+FIRST_FINAL = (
     Spec("loans_tr", "tr", "csv", 220, 101, _LOANS, "%d.%m.%Y", ",", ";", "utf-8"),
     Spec("events_en", "en", "csv", 220, 102, _EVENTS, "%Y-%m-%d"),
     Spec(
@@ -212,3 +216,117 @@ FINAL = (
     Spec("clean_loans_tr", "tr", "csv", 200, 109, _LOANS, "%d.%m.%Y", ",", ";", "utf-8", damaged=False),
     Spec("clean_events_en", "en", "csv", 200, 110, _EVENTS, "%Y-%m-%d", damaged=False),
 )  # fmt: skip
+
+_VET = (
+    Col("visit id", "key", prefix="V-"),
+    Col("animal", "category", ("Dog", "Cat", "Rabbit", "Horse", "Pony"), (35, 30, 10, 10, 2),
+        synonyms={"Canine": "Dog", "Bunny": "Rabbit", "Hors": "Horse"}),
+    Col("clinic", "category", ("Harbour Street", "Old Mill", "Station Road"), (5, 4, 4),
+        synonyms={"Harbour St.": "Harbour Street"}),
+    Col("chronic illness", "category", ("None", "Diabetes", "Arthritis"), (8, 2, 2), spelling=False),
+    Col("seen on", "date"),
+    Col("treatment", "category", ("Completed", "Ongoing"), (8, 2), spelling=False),
+    Col("discharged on", "closing", depends="treatment", open_values=("Ongoing",)),
+    Col("bill", "money", low=25, high=2100),
+    Col("vet comment", "optional", ("Bring sample", "Nervous", "Weigh again")),
+)  # fmt: skip
+_HARVEST = (
+    Col("parti_no", "key", prefix="HS"),
+    Col("ürün", "category", ("Domates", "Salatalık", "Biber", "Patlıcan", "Çilek"), (6, 4, 4, 3, 3),
+        synonyms={"Tomato": "Domates", "Hıyar": "Salatalık", "Patlcan": "Patlıcan"}),
+    Col("sera", "category", ("Kuzey Sera", "Göl Sera", "Tepe Sera"), (5, 4, 3)),
+    Col("hasat_günü", "date"),
+    Col("ağırlık", "money", low=15, high=1200),
+    Col("kasa", "count", low=1, high=60),
+    Col("hastalık", "category", ("Yok", "Külleme", "Mildiyö"), (8, 2, 2), spelling=False),
+)  # fmt: skip
+
+FINAL = (
+    Spec("vet_en", "en", "csv", 220, 201, _VET, "%d/%m/%Y"),
+    Spec("harvest_tr", "tr", "csv", 220, 202, _HARVEST, "%d.%m.%Y", ",", ";", "cp1254"),
+    Spec(
+        "courses_en", "en", "xlsx", 200, 203,
+        (
+            Col("enrolment", "key", prefix="EN"),
+            Col("language", "category", ("Spanish", "Japanese", "Italian", "Portuguese"), (6, 4, 4, 3),
+                synonyms={"Español": "Spanish", "Italan": "Italian"}),
+            Col("level", "category", ("A1", "A2", "B1", "B2"), (5, 4, 4, 2), spelling=False),
+            Col("format", "category", ("Online", "Classroom"), (5, 4), synonyms={"In person": "Classroom"}),
+            Col("begins", "date"),
+            Col("tuition", "money", low=80, high=1900),
+        ),
+    ),
+    Spec(
+        "applications_tr", "tr", "csv", 220, 204,
+        (
+            Col("aday_kodu", "key", prefix="AD-"),
+            Col("öğrenim", "category", ("Lisans", "Yüksek lisans", "Ön lisans", "Lise"), (7, 4, 3, 3),
+                synonyms={"Bachelor": "Lisans", "Master": "Yüksek lisans"}),
+            Col("departman", "category", ("Muhasebe", "İnsan Kaynakları", "Lojistik", "Üretim"), (5, 4, 4, 4),
+                synonyms={"İK": "İnsan Kaynakları", "Lojistk": "Lojistik"}),
+            Col("ilk_görüşme", "date"),
+            Col("aşama", "category", ("Sonuçlandı", "Değerlendiriliyor"), (8, 2), spelling=False),
+            Col("karar_günü", "closing", depends="aşama", open_values=("Değerlendiriliyor",)),
+            Col("ücret_beklentisi", "money", low=900, high=8400),
+        ),
+        "%d.%m.%Y", ",", ";", "utf-8",
+    ),
+    Spec(
+        "flights_en", "en", "csv", 220, 205,
+        (
+            Col("leg", "key", prefix="F"),
+            Col("cabin", "category", ("Economy", "Business", "First", "Premium economy"), (45, 15, 10, 2),
+                synonyms={"Eco": "Economy", "Coach class": "Economy"}),
+            Col("destination", "category", ("Copenhagen", "Munich", "Zürich", "Lisbon"), (5, 5, 4, 4),
+                synonyms={"München": "Munich", "CPH": "Copenhagen", "Lisbn": "Lisbon"}),
+            Col("departs", "date"),
+            Col("fuel", "money", low=700, high=9200),
+            Col("crew", "count", low=3, high=14),
+            Col("delay cause", "optional", ("Weather", "Late crew", "Air traffic")),
+        ),
+        "%m/%d/%Y", ".", "\t", "utf-8",
+    ),
+    Spec(
+        "recycling_tr", "tr", "xlsx", 200, 206,
+        (
+            Col("Fiş No", "key", prefix="GD"),
+            Col("Malzeme", "category", ("Kâğıt", "Cam", "Plastik", "Metal", "Karton"), (25, 20, 25, 15, 2),
+                synonyms={"Paper": "Kâğıt", "Glass": "Cam", "Plastk": "Plastik"}),
+            Col("Toplama Noktası", "category", ("Pazar Yeri", "Okul Önü", "Sahil"), (4, 4, 4)),
+            Col("Toplama Tarihi", "date"),
+            Col("Kilogram", "money", low=5, high=740),
+            Col("Torba", "count", low=1, high=30),
+        ),
+    ),
+    Spec(
+        "gym_en", "en", "csv", 220, 207,
+        (
+            Col("member no", "key", prefix="GM"),
+            Col("plan", "category", ("Monthly", "Annual", "Day pass", "Weekly"), (30, 25, 10, 2),
+                synonyms={"Yearly": "Annual", "Montly": "Monthly"}),
+            Col("joined", "date"),
+            Col("membership", "category", ("Ended", "Active", "Paused"), (7, 2, 1), spelling=False),
+            Col("ended on", "closing", depends="membership", open_values=("Active", "Paused")),
+            Col("paid", "money", low=12, high=980),
+            Col("visits", "count", low=0, high=220),
+        ),
+        "%Y-%m-%d", ",", ";", "utf-8-sig",
+    ),
+    Spec(
+        "theatre_tr", "tr", "csv", 220, 208,
+        (
+            Col("bilet", "key", prefix="TY-"),
+            Col("salon", "category", ("Büyük Salon", "Küçük Salon", "Açık Hava"), (6, 4, 3)),
+            Col("bilet_türü", "category", ("Tam", "Öğrenci", "Davetli"), (7, 5, 2),
+                synonyms={"Student": "Öğrenci", "Öğr.": "Öğrenci", "Davetl": "Davetli"}),
+            Col("temsil_günü", "date"),
+            Col("fiyat", "money", low=35, high=620),
+            Col("oyun", "text", ("Gölge", "Kış Bahçesi", "Üç Kapı", "Şehir Işıkları", "Son İstasyon")),
+        ),
+        "%Y-%m-%d", ".", ",", "utf-8",
+    ),
+    Spec("clean_vet_en", "en", "csv", 200, 209, _VET, "%d/%m/%Y", damaged=False),
+    Spec("clean_harvest_tr", "tr", "csv", 200, 210, _HARVEST, "%d.%m.%Y", ",", ";", "utf-8", damaged=False),
+)  # fmt: skip
+
+SETS = {"development": DEVELOPMENT, "first_final": FIRST_FINAL, "final": FINAL}

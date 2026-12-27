@@ -1,0 +1,130 @@
+[
+ {
+  "at": "2026-12-27T20:50:57+00:00",
+  "kind": "sent",
+  "text": "Profile of \"Data\" sent.",
+  "content": "<file_data>\n{\"rows\":203,\"columns\":[{\"column\":0,\"name\":\"Sayaç No\",\"type\":\"identifier\",\"missing\":0,\"distinct\":198,\"key_candidate\":true,\"patterns\":[[\"A+9999\",201],[\" A+9999\",1],[\" A+9999\",1]]},{\"column\":1,\"name\":\"Bölge\",\"type\":\"category\",\"missing\":2,\"distinct\":10,\"categories\":{\"values\":[[\"İç Anadolu\",49],[\"Marmara\",42],[\"Ege\",37],[\"Akdeniz\",36],[\"Karadeniz\",28],[\"Marmra\",3],[\"Aegean\",2],[\"Ic Anadolu\",1],[\"MARMARA\",1],[\"akdeniz\",1]],\"not_shown\":0}},{\"column\":2,\"name\":\"Tarife\",\"type\":\"category\",\"missing\":2,\"distinct\":8,\"categories\":{\"values\":[[\"Mesken\",96],[\"Ticarethane\",67],[\"Sanayi\",31],[\"Tic.\",3],[\"Konut\",1],[\"ticarethane\",1],[\"bilinmiyor\",1],[\"TICARETHANE\",1]],\"not_shown\":0}},{\"column\":3,\"name\":\"Okuma Tarihi\",\"type\":\"date\",\"missing\":2,\"distinct\":167,\"main_format\":\"Excel date\",\"patterns\":[[\"(date)\",195],[\"9999-99-99\",2],[\"9999/99/99\",1],[\"-\",1],[\"99 A+ 9999\",1],[\"99/99/9999\",1]]},{\"column\":4,\"name\":\"Tüketim\",\"type\":\"number\",\"missing\":2,\"distinct\":197,\"main_format\":\"real numbers\",\"statistics\":{\"min\":-594.75,\"max\":1088210.0,\"mean\":6187.5486,\"p5\":143.208,\"p25\":364.45,\"median\":657.66,\"p75\":953.52,\"p95\":1633.766},\"patterns\":[[\"(number)\",195],[\"999,99\",2],[\"9.999,99\",1],[\"A/A\",1],[\"a+\",1],[\"9,999.99\",1]]},{\"column\":5,\"name\":\"Tüketici Sayısı\",\"type\":\"number\",\"missing\":0,\"distinct\":11,\"main_format\":\"real numbers\",\"statistics\":{\"min\":1.0,\"max\":1000.0,\"mean\":10.1139,\"p5\":1.0,\"p25\":3.0,\"median\":5.0,\"p75\":7.75,\"p95\":9.0},\"patterns\":[[\"(number)\",202],[\"a+\",1]]}],\"findings\":[{\"id\":\"f1\",\"problem\":\"duplicate_row\",\"cells\":3},{\"id\":\"f3\",\"problem\":\"duplicate_key\",\"cells\":2,\"column\":0},{\"id\":\"f5\",\"problem\":\"whitespace\",\"cells\":2,\"column\":0},{\"id\":\"f7\",\"problem\":\"missing_value\",\"cells\":2,\"column\":1,\"share\":\"1%\"},{\"id\":\"f9\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":1,\"tokens\":[\"null\"]},{\"id\":\"f11\",\"problem\":\"encoding\",\"cells\":2,\"column\":1},{\"id\":\"f13\",\"problem\":\"whitespace\",\"cells\":2,\"column\":1},{\"id\":\"f15\",\"problem\":\"category_variant\",\"cells\":3,\"column\":1,\"merges\":[[\"Ic Anadolu\",\"İç Anadolu\"],[\"MARMARA\",\"Marmara\"],[\"akdeniz\",\"Akdeniz\"]]},{\"id\":\"f17\",\"problem\":\"missing_value\",\"cells\":2,\"column\":2,\"share\":\"1%\"},{\"id\":\"h19\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":2,\"share_of_filled_cells\":\"0%\",\"needs_judgement\":true,\"tokens\":[\"bilinmiyor\"]},{\"id\":\"f20\",\"problem\":\"whitespace\",\"cells\":2,\"column\":2},{\"id\":\"f22\",\"problem\":\"category_variant\",\"cells\":2,\"column\":2,\"merges\":[[\"ticarethane\",\"Ticarethane\"],[\"TICARETHANE\",\"Ticarethane\"]]},{\"id\":\"f24\",\"problem\":\"missing_value\",\"cells\":2,\"column\":3,\"share\":\"1%\"},{\"id\":\"f26\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":3,\"tokens\":[\"-\"]},{\"id\":\"f28\",\"problem\":\"date_format\",\"cells\":3,\"column\":3,\"main_format\":\"real Excel dates\",\"reading\":\"clear\"},{\"id\":\"f30\",\"problem\":\"date_format\",\"cells\":1,\"column\":3,\"main_format\":\"real Excel dates\",\"reading\":\"ambiguous\"},{\"id\":\"f32\",\"problem\":\"invalid_date\",\"cells\":1,\"column\":3},{\"id\":\"f34\",\"problem\":\"missing_value\",\"cells\":2,\"column\":4,\"share\":\"1%\"},{\"id\":\"f36\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":4,\"tokens\":[\"N/A\"]},{\"id\":\"f38\",\"problem\":\"number_format\",\"cells\":4,\"column\":4,\"main_format\":\"real numbers\",\"reading\":\"clear\"},{\"id\":\"f40\",\"problem\":\"outlier\",\"cells\":2,\"column\":4,\"usual_range\":[0,10670.25],\"median\":657.66,\"extreme_values\":[1088210.0,-594.75]},{\"id\":\"f42\",\"problem\":\"type_mismatch\",\"cells\":1,\"column\":4},{\"id\":\"f44\",\"problem\":\"outlier\",\"cells\":1,\"column\":5,\"usual_range\":[0,58.22],\"median\":5.0,\"extreme_values\":[1000.0]},{\"id\":\"f46\",\"problem\":\"type_mismatch\",\"cells\":1,\"column\":5}]}\n</file_data>"
+ },
+ {
+  "at": "2026-12-27T20:50:59+00:00",
+  "kind": "notice",
+  "text": "gemini-3.5-flash-lite is temporarily unavailable. Trying again in 2 seconds."
+ },
+ {
+  "at": "2026-12-27T20:51:03+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 2.24,
+  "input_tokens": 3208,
+  "output_tokens": 316
+ },
+ {
+  "at": "2026-12-27T20:51:03+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "placeholders": [],
+   "reason": "Marmra is a typo for Marmara, and Aegean is the English translation of Ege.",
+   "merges": [
+    {
+     "new": "Marmara",
+     "old": "Marmra"
+    },
+    {
+     "new": "Ege",
+     "old": "Aegean"
+    }
+   ],
+   "column": 1
+  },
+  "result": "{\"reviewed\":1,\"merged\":{\"finding_id\":\"f48\",\"cells\":5,\"risk\":\"risky\"}}",
+  "ok": true,
+  "ms": 5
+ },
+ {
+  "at": "2026-12-27T20:51:03+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "reason": "Tic. is an abbreviation for Ticarethane, and Konut is a synonym for Mesken.",
+   "placeholders": [
+    "bilinmiyor"
+   ],
+   "merges": [
+    {
+     "new": "Ticarethane",
+     "old": "Tic."
+    },
+    {
+     "old": "Konut",
+     "new": "Mesken"
+    }
+   ],
+   "column": 2
+  },
+  "result": "{\"reviewed\":2,\"merged\":{\"finding_id\":\"f50\",\"cells\":4,\"risk\":\"risky\"},\"placeholders\":{\"finding_id\":\"f52\",\"cells\":1,\"risk\":\"risky\"}}",
+  "ok": true,
+  "ms": 5
+ },
+ {
+  "at": "2026-12-27T20:51:03+00:00",
+  "kind": "tool",
+  "tool": "is_a_problem",
+  "args": {
+   "reason": "'bilinmiyor' means unknown, which represents a missing value in the tariff column.",
+   "finding_id": "h19"
+  },
+  "result": "{\"error\":\"This finding does not exist or is already settled by your other decisions.\"}",
+  "ok": false,
+  "ms": 0
+ },
+ {
+  "at": "2026-12-27T20:51:03+00:00",
+  "kind": "tool",
+  "tool": "report_outliers",
+  "args": {
+   "reason": "Consumption values like 1,088,210 and negative consumption are implausible and likely data entry errors.",
+   "low": -600,
+   "column": 4,
+   "high": 1100000
+  },
+  "result": "{\"error\":\"These cells are already covered by an existing finding.\"}",
+  "ok": false,
+  "ms": 1
+ },
+ {
+  "at": "2026-12-27T20:51:03+00:00",
+  "kind": "tool",
+  "tool": "report_outliers",
+  "args": {
+   "column": 5,
+   "low": 0,
+   "high": 1001,
+   "reason": "Consumer count of 1,000 is an extreme outlier compared to the median of 5."
+  },
+  "result": "{\"error\":\"These cells are already covered by an existing finding.\"}",
+  "ok": false,
+  "ms": 1
+ },
+ {
+  "at": "2026-12-27T20:51:09+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 5.37,
+  "input_tokens": 3704,
+  "output_tokens": 46
+ },
+ {
+  "at": "2026-12-27T20:51:09+00:00",
+  "kind": "tool",
+  "tool": "finish",
+  "args": {
+   "summary": "Reviewed region and tariff categories, handling typos, synonyms, and placeholders. Noted data quality issues including duplicates, formatting errors, and outliers in consumption and consumer numbers."
+  },
+  "result": "{\"status\":\"done\"}",
+  "ok": true,
+  "ms": 0
+ }
+]
