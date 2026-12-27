@@ -76,8 +76,9 @@ flowchart LR
 1. Rules analyse the file on your computer.
 2. You see exactly what would be sent to the AI, and can withhold the values of any column.
 3. The agent judges unclear cases and looks for problems that rules cannot see, such as `İST` for `İstanbul`.
-4. You approve or reject each repair. Only safe repairs can be approved together.
-5. The guard checks the approval, and a tested function changes a copy.
+4. If the evidence is weak, the agent leaves the question to you and suggests no repair.
+5. You approve or reject each repair. Only safe repairs can be approved together.
+6. The guard checks the approval, and a tested function changes a copy.
 
 If the AI fails or its quota runs out, its unfinished work is discarded and the result is labelled as rules only.
 
@@ -89,7 +90,7 @@ If the AI fails or its quota runs out, its unfinished work is discarded and the 
 | Context | Context Engineering | `agent/privacy.py` | Sends a compact profile in place of rows, which saves tokens and protects data |
 | Context | Memory | `store/db.py` | Suggests repairs you saved earlier; they still need approval |
 | Action | Agents | `agent/runner.py` | Investigates in several steps, with limits |
-| Action | Tools / Tool Calling | `agent/tools.py` | Ten validated tools that read, suggest or dismiss |
+| Action | Tools / Tool Calling | `agent/tools.py` | Validated tools that read, suggest or dismiss; decisions that contradict the data are refused |
 | Control | Hooks (approval guard) | `guard.py` | Runs before every repair and stops unapproved changes |
 | Control | Observability | "AI activity" tab | Shows every request, tool call, duration and token count |
 | Control | **Evaluation and Harness (in depth)** | `evals/` | Measures the whole product against known answers |

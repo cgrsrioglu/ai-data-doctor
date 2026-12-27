@@ -20,24 +20,27 @@ RESULT = HERE.parent / "evals" / "results" / "final_agent.json"
 FADE = 0.6
 LINK = "github.com/cgrsrioglu/ai-data-doctor"
 
-# name of the screen, seconds, zoom, caption
+# name of the screen, seconds, zoom, label of the step, caption
 SCENES = [
-    ("title", 4.5, 1, ""),
-    ("start", 5, 1.05, "Open a CSV or Excel file, or try a sample. All data in this video is synthetic."),
-    ("score", 5.5, 1.08, "Rules check every cell on your computer and give the file a quality score."),
-    ("finding", 6, 1.05, "Each finding explains the problem and shows the change before anything happens."),
-    ("ask", 4, 1.08, "Some problems need understanding, not rules. Ask the AI agent for a second opinion."),
-    ("privacy", 6.5, 1.05, "First you see exactly what will be sent. You can hold back any column."),
-    ("working", 3.5, 1, "The agent investigates on its own, using a small set of safe tools."),
-    ("steps", 6, 1.05, "Every step, reason and token is recorded. The agent cannot change your data."),
-    ("merge", 6.5, 1.05, "It understands meaning: İST is short for İstanbul. You decide on each repair."),
-    ("safe", 4.5, 1.08, "Repairs that only change how a value is written can be approved together."),
-    ("improved", 5, 1.08, "The score improves, and you can see why."),
-    ("verified", 6.5, 1.05, "The new file is read back and checked. The original stays unchanged, and you can undo."),
-    ("excel", 5.5, 1.05, "If an Excel file contains something that saving could damage, repair is locked."),
-    ("results", 8, 1, "Measured with a real AI model on files with known errors. All results are in the repository."),
-    ("end", 5, 1, ""),
+    ("title", 4.5, 1, "", ""),
+    ("start", 5, 1.12, "Open", "Open a CSV or Excel file, or try a sample. All data in this video is synthetic."),
+    ("score", 5.5, 1.2, "Find", "Rules check every cell on your computer and give the file a quality score."),
+    ("finding", 6.5, 1.15, "Find", "Each finding explains the problem and shows the change before anything happens."),
+    ("ask", 4, 1.15, "Ask the AI", "Some problems need understanding, not rules. Ask the AI agent."),
+    ("privacy", 6, 1.12, "Ask the AI", "First you see exactly what will be sent. You can hold back any column."),
+    ("send", 3.5, 1.05, "Ask the AI", "Nothing leaves your computer until you confirm."),
+    ("working", 3.5, 1.05, "Ask the AI", "The agent investigates on its own, using a small set of safe tools."),
+    ("steps", 6.5, 1.15, "Ask the AI", "Every step and reason is recorded. The agent cannot change your data."),
+    ("merge", 7, 1.15, "Approve", "It understands meaning: İST is short for İstanbul. You decide on each repair."),
+    ("safe", 5, 1.15, "Approve", "Repairs that only change how a value is written can be approved together."),
+    ("improved", 5, 1.2, "Repair", "The approved repairs are applied to a copy, and the score improves."),
+    ("compare", 7, 1.15, "Compare", "Every change is listed, before and after."),
+    ("verified", 6.5, 1.12, "Compare", "The new file is read back and checked. The original stays unchanged."),
+    ("excel", 5.5, 1.08, "Safety", "If an Excel file contains something that saving could damage, repair is locked."),
+    ("results", 9, 1, "", "Measured with a real AI model on files with known errors."),
+    ("end", 5, 1, "", ""),
 ]
+WIDTH = 1728  # the app window (16:9) inside the 1920 x 1080 frame
 MUSIC_AND_VISUAL_NOTE = "Made by an AI agent: it drove the real app, wrote the captions and composed the music."
 
 
@@ -69,13 +72,20 @@ def card(name: str) -> str:
         ("Changes without approval", "unapproved_changes", "0"),
     ]
     lines = "".join(
-        f"<tr><td>{label}</td><td><b>{worst(runs, key)}</b></td><td>{target}</td></tr>" for label, key, target in rows
+        f"<tr><td>{label}</td><td><b>{worst(runs, key)}</b></td><td>{target}</td>"
+        f"<td>{'met' if all(r['passed'][key] for r in runs) else 'MISSED'}</td></tr>"
+        for label, key, target in rows
     )
     files, defects = len(runs[0]["files"]), sum(f["counts"]["defects"] for f in runs[0]["files"])
+    if body["passed"]:
+        title, note = f"Final evaluation: lowest of {len(runs)} runs", "All targets were met in every run."
+    else:
+        title = f"Final evaluation: NOT passed, {len(runs)} of {body['runs_planned']} runs done"
+        note = "Not all targets were met. The repository explains why."
     return (
-        f'<div class="card wide"><h2>Final evaluation: worst of {len(runs)} runs</h2>'
-        f"<table><tr><th></th><th>Result</th><th>Target</th></tr>{lines}</table>"
-        f'<p class="fine">{files} synthetic files, {defects} planted defects, {body["model"]}</p></div>'
+        f'<div class="card wide"><h2>{title}</h2>'
+        f"<table><tr><th></th><th>Result</th><th>Target</th><th></th></tr>{lines}</table>"
+        f'<p class="fine">{note}<br>{files} unseen synthetic files, {defects} planted defects, {body["model"]}</p></div>'
     )
 
 
@@ -104,13 +114,13 @@ def motion(name: str, start: float, seconds: float, zoom: float, info: dict | No
     if not info:
         return lines
     target = info["target"]
-    k = 1600 / 1280
+    k = WIDTH / 1120
     if target:
         x = (target["x"] + min(target["width"] * 0.6, 260)) * k
         y = (target["y"] + min(target["height"] * 0.6, 120)) * k
         origin = f"{x:.0f}px {y:.0f}px"
         lines += [
-            f't.fromTo("#c-{name}",{{x:{x + 260:.0f},y:{min(y + 240, 860):.0f}}},{{x:{x:.0f},y:{y:.0f},duration:1.3,'
+            f't.fromTo("#c-{name}",{{x:{x + 260:.0f},y:{min(y + 240, 930):.0f}}},{{x:{x:.0f},y:{y:.0f},duration:1.3,'
             f'ease:"power2.inOut"}},{start + 0.9});',
             f'gsap.set("#r-{name}",{{x:{x - 30:.0f},y:{y - 30:.0f},opacity:0}});',
         ]
@@ -133,12 +143,13 @@ def motion(name: str, start: float, seconds: float, zoom: float, info: dict | No
 STYLE = """
 body{margin:0}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0a3b37;
 font-family:"Segoe UI",sans-serif;color:#fff}.clip{position:absolute}.scene{inset:0;background:linear-gradient(135deg,#0c5c56,#07302d)}
-.window{position:absolute;left:160px;top:36px;width:1600px;height:900px;overflow:hidden;border-radius:16px;
-box-shadow:0 24px 60px #0008;background:#f3f6f6}.zoom{position:absolute;inset:0}.zoom>img:first-child{width:1600px;height:900px;display:block}
+.window{position:absolute;left:96px;top:14px;width:1728px;height:972px;overflow:hidden;border-radius:14px;
+box-shadow:0 24px 60px #0008;background:#f3f6f6}.zoom{position:absolute;inset:0}.zoom>img:first-child{width:1728px;height:972px;display:block}
 .cursor{position:absolute;left:0;top:0;width:38px;transform-origin:0 0}.ring{position:absolute;left:0;top:0;width:60px;height:60px;border-radius:50%;
 box-sizing:border-box;border:6px solid #e0912f}
-.cap{left:120px;right:120px;top:958px;height:100px;display:flex;align-items:center;justify-content:center;text-align:center;
-font-size:38px;font-weight:600;line-height:1.25;z-index:9}
+.cap{left:96px;right:96px;top:990px;height:86px;gap:26px;display:flex;align-items:center;justify-content:center;text-align:center;
+font-size:36px;font-weight:600;line-height:1.2;z-index:9}
+.cap b{background:#e0f0ee;color:#084540;border-radius:99px;padding:5px 22px;font-size:27px;white-space:nowrap}
 .card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px}
 .card.wide{bottom:130px}.card h1{font-size:104px;margin:0;letter-spacing:-.02em}.card h2{font-size:56px;margin:0}.card p{font-size:44px;margin:0;line-height:1.4}
 .logo{width:150px}.card .fine{font-size:30px;color:#b9d9d5}.code{font-family:Consolas,monospace;background:#0005;padding:18px 40px;border-radius:14px}
@@ -161,7 +172,7 @@ def build() -> float:
     assets.mkdir(parents=True)
     shots = {s["name"]: s for s in json.loads((WORK / "scenes.json").read_text(encoding="utf-8"))}
     clips, moves, subtitles, at = [], [], [], 0.0
-    for number, (name, seconds, zoom, caption) in enumerate(SCENES):
+    for number, (name, seconds, zoom, label, caption) in enumerate(SCENES):
         info = shots.get(name)
         if info:
             shutil.copy(WORK / f"{name}.png", assets)
@@ -170,9 +181,10 @@ def build() -> float:
         moves += motion(name, at, seconds, zoom, info, number)
         if caption:
             start, end = at + 0.4, at + seconds
+            badge = f"<b>{label}</b>" if label else ""
             clips.append(
                 f'<div class="clip cap" id="t-{name}" data-start="{start:.2f}" data-duration="{end - start:.2f}" '
-                f'data-track-index="2">{html.escape(caption)}</div>'
+                f'data-track-index="2">{badge}<span>{html.escape(caption)}</span></div>'
             )
             moves.append(f't.fromTo("#t-{name}",{{opacity:0,y:14}},{{opacity:1,y:0,duration:.4}},{start});')
             subtitles.append(f"{len(subtitles) + 1}\n{stamp(start)} --> {stamp(end)}\n{caption}\n")

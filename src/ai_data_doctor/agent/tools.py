@@ -324,8 +324,24 @@ class ToolBox:
             if value not in handled and value not in mapping and value not in emptied:
                 self.service.add_question(self.session, self.gate.sheet, column.index, value, _question(item))
                 out.setdefault("left_to_user", []).append(item.value)
+        # The placeholder list also settles the open questions about these words, so the agent cannot answer
+        # the same question twice in two different ways.
+        named = {real[v] for v in args.placeholders} | {real[u.value] for u in args.unsure}
+        for finding in [f for f in self.session.findings if self._is_word_question(f, column.index)]:
+            if not {base_text(t) for t in finding.evidence["tokens"]} & named:
+                self.service.dismiss(self.session, finding.id, args.reason)
+                out.setdefault("accepted_as_real_answers", []).append(finding.id)
         self.reviewed.add(column.index)
         return out
+
+    def _is_word_question(self, finding: Finding, column: int) -> bool:
+        return (
+            finding.hint
+            and finding.sheet == self.gate.sheet
+            and finding.column == column
+            and finding.problem == Problem.DISGUISED_NULL
+            and not finding.dismissed_reason
+        )
 
     def cannot_decide(self, args: CannotDecide) -> dict:
         finding = self._finding(args.finding_id)
@@ -370,6 +386,12 @@ class ToolBox:
         finding = self._finding(args.finding_id)
         if not finding.hint:
             raise ToolError("This is already reported as a problem. Nothing more is needed.")
+        column = self.columns[finding.column]
+        if self._is_word_question(finding, column.index) and self.gate.shares_values(column):
+            raise ToolError(
+                "Decide about this word with review_categories. List it under placeholders only if it says that the "
+                "answer is missing. Leave it out if it is a real answer."
+            )
         rows = self._matching(finding, args)
         if rows is None and finding.problem == Problem.MISSING:
             # The decision must agree with what the data shows.

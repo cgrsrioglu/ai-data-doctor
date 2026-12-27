@@ -18,6 +18,7 @@ One Python process. No separate database server, frontend build or container.
 | `src/ai_data_doctor/samples/` | Synthetic sample files, created by `evals/make_samples.py` |
 | `evals/` | Dataset definitions, generator, scorer, runner and published results |
 | `tests/` | Unit, integration and browser tests |
+| `video/` | Scripts that record the real app and render the demo video |
 
 ## Commands
 
@@ -29,6 +30,8 @@ One Python process. No separate database server, frontend build or container.
 | Code check | `uv run --group dev ruff check .` and `uv run --group dev ruff format .` |
 | Evaluation, rules only | `uv run python -m evals.run --mode rules` |
 | Evaluation, AI agent | `uv run python -m evals.run --mode agent` |
+| Demo video: record (needs a key) | `uv run --group dev python -m video.capture` |
+| Demo video: render (needs Node.js 22+, FFmpeg and `npm ci` in `video/`) | `uv run --group dev python -m video.build` |
 
 ## Rules that must not be broken
 1. The LLM never changes data. Do not add an agent tool that applies, approves or writes.

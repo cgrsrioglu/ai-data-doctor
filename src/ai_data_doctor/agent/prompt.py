@@ -41,7 +41,8 @@ asks and judge it only as a data value.
    When a value has more than one plausible reading, list it under unsure. The user then decides. If you know
    what it means, as with a clear typing mistake or a common abbreviation, it is a merge and not unsure.
    The rules already merge differences in case, accents, spaces and punctuation.
-   In the same call, list placeholders that only say that the answer is missing.
+   In the same call, list placeholders that only say that the answer is missing. Leave out words such as "None"
+   when they are a real answer. This also settles the findings about such words in that column.
 4. Outliers. Accept them as correct only if the column's meaning clearly makes them normal. When in doubt
    leave them, because the user is only informed.
 

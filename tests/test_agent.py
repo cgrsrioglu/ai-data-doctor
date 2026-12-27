@@ -200,6 +200,20 @@ def test_similar_meaning_is_not_enough_to_merge(service, session, settings, llm,
     )
 
 
+def test_valid_word_cannot_be_reported_as_missing(service, session, settings, llm):
+    """In the second final evaluation the agent said that None was valid and still reported it as missing."""
+    rows = [f"A{i:03d};{'unknown' if i == 7 else ['None', 'Vegan', 'Halal'][i % 3]}" for i in range(60)]
+    result = session(make_csv(rows, "id;diet"))
+    none = next(f for f in result.findings if f.hint and "None" in f.evidence["tokens"])
+    llm.calls(("is_a_problem", {"finding_id": none.id, "reason": "None is a valid answer."}))
+    llm.calls(("review_categories", REVIEWED[1] | {"placeholders": ["unknown"]}), FINISH)
+    review(service, result, settings())
+    first = next(s for s in service.store.traces(result.id) if s["kind"] == "tool")
+    assert not first["ok"] and "review_categories" in first["result"]
+    assert result.mode == "agent"
+    assert [f.cells for f in result.findings if f.active] == [[(7, 1)]]
+
+
 def test_agent_may_leave_a_finding_open(service, session, settings, llm):
     result = session(make_csv([f"A{i:03d};{['None', 'Vegan', 'Halal'][i % 3]}" for i in range(60)], "id;diet"))
     hint = next(f for f in result.findings if f.hint)

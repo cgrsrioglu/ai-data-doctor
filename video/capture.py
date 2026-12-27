@@ -21,7 +21,7 @@ from ai_data_doctor.config import Settings
 from ai_data_doctor.web.app import create_app
 
 WORK = Path(__file__).parent / ".work"
-SIZE = {"width": 1280, "height": 720}
+SIZE = {"width": 1120, "height": 630}  # Small, so that the text is large in the video.
 
 
 class Recorder:
@@ -64,7 +64,9 @@ def record(page: Page) -> list[dict]:
     r.shot("ask", start, click=True)
     page.click(start)
     page.wait_for_selector("dialog pre")
-    r.shot("privacy", "#send", click=True)
+    r.shot("privacy", "dialog fieldset")
+    page.locator("#send").scroll_into_view_if_needed()
+    r.shot("send", "#send", click=True)
     page.click("#send")
     page.wait_for_selector(".steps li:has-text('Tool')", timeout=60000)
     r.scroll_to("#ai")
@@ -95,6 +97,10 @@ def record(page: Page) -> list[dict]:
     page.wait_for_selector("text=The repaired file passed its check")
     r.scroll_to("#check")
     r.shot("verified", "text=Download repaired file")
+
+    comparison = "section:has(h2:text-is('Before and after'))"
+    r.scroll_to(comparison, 20)
+    r.shot("compare", f"{comparison} tbody tr:nth-child(3) .after")
 
     page.click("#home")
     book = "li:has-text('Product workbook') button"

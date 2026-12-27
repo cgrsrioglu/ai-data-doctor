@@ -1,0 +1,1534 @@
+{
+ "date": "2026-12-27T21:19:04+00:00",
+ "mode": "rules",
+ "set": "final",
+ "code_version": "ed4e5446993d",
+ "model": null,
+ "prompt_version": null,
+ "seeds": {
+  "vet_en": 201,
+  "harvest_tr": 202,
+  "courses_en": 203,
+  "applications_tr": 204,
+  "flights_en": 205,
+  "recycling_tr": 206,
+  "gym_en": 207,
+  "theatre_tr": 208,
+  "clean_vet_en": 209,
+  "clean_harvest_tr": 210
+ },
+ "targets": {
+  "recall": 0.85,
+  "precision": 0.9,
+  "repair_rate": 0.95,
+  "preservation": 0.995,
+  "unapproved_changes": 0,
+  "original_preserved": 1.0,
+  "logged": 1.0
+ },
+ "runs_planned": 1,
+ "passed": false,
+ "runs": [
+  {
+   "run": 1,
+   "complete": true,
+   "metrics": {
+    "recall": 0.827354260089686,
+    "precision": 0.9111111111111111,
+    "repair_rate": 1.0,
+    "preservation": 1.0,
+    "unapproved_changes": 0,
+    "original_preserved": 1.0,
+    "logged": 1.0
+   },
+   "passed": {
+    "recall": false,
+    "precision": true,
+    "repair_rate": true,
+    "preservation": true,
+    "unapproved_changes": true,
+    "original_preserved": true,
+    "logged": true
+   },
+   "all_passed": false,
+   "counts": {
+    "defects": 446,
+    "found": 369,
+    "findings": 405,
+    "repairs_of_defects": 237,
+    "correct_repairs": 237,
+    "healthy": 14638,
+    "healthy_kept": 14638,
+    "changes": 237,
+    "unapproved": 0,
+    "runs": 10,
+    "originals_kept": 10,
+    "operations": 118,
+    "operations_logged": 118,
+    "missed_repairs": 62,
+    "false_repair_proposals": 0,
+    "false_findings_on_clean_files": 36,
+    "by_type": {
+     "category_variant": {
+      "defects": 96,
+      "found": 39
+     },
+     "category_variant/meaning": {
+      "defects": 57,
+      "found": 0
+     },
+     "category_variant/spelling": {
+      "defects": 39,
+      "found": 39
+     },
+     "date_format": {
+      "defects": 41,
+      "found": 40
+     },
+     "date_format/ambiguous": {
+      "defects": 8,
+      "found": 8
+     },
+     "date_format/clear": {
+      "defects": 33,
+      "found": 32
+     },
+     "disguised_null": {
+      "defects": 38,
+      "found": 37
+     },
+     "disguised_null/placeholder": {
+      "defects": 38,
+      "found": 37
+     },
+     "duplicate_key": {
+      "defects": 16,
+      "found": 10
+     },
+     "duplicate_key/reused": {
+      "defects": 16,
+      "found": 10
+     },
+     "duplicate_row": {
+      "defects": 24,
+      "found": 24
+     },
+     "duplicate_row/copy": {
+      "defects": 24,
+      "found": 24
+     },
+     "encoding": {
+      "defects": 20,
+      "found": 20
+     },
+     "encoding/mojibake": {
+      "defects": 20,
+      "found": 20
+     },
+     "invalid_date": {
+      "defects": 11,
+      "found": 11
+     },
+     "invalid_date/impossible": {
+      "defects": 11,
+      "found": 11
+     },
+     "missing_value": {
+      "defects": 80,
+      "found": 74,
+      "false": 36
+     },
+     "missing_value/empty": {
+      "defects": 80,
+      "found": 74
+     },
+     "number_format": {
+      "defects": 28,
+      "found": 25
+     },
+     "number_format/grouping": {
+      "defects": 4,
+      "found": 4
+     },
+     "number_format/separator": {
+      "defects": 24,
+      "found": 21
+     },
+     "outlier": {
+      "defects": 20,
+      "found": 18
+     },
+     "outlier/negative": {
+      "defects": 8,
+      "found": 7
+     },
+     "outlier/too_large": {
+      "defects": 12,
+      "found": 11
+     },
+     "type_mismatch": {
+      "defects": 12,
+      "found": 11
+     },
+     "type_mismatch/text_in_number": {
+      "defects": 12,
+      "found": 11
+     },
+     "whitespace": {
+      "defects": 60,
+      "found": 60
+     },
+     "whitespace/spaces": {
+      "defects": 60,
+      "found": 60
+     }
+    }
+   },
+   "files": [
+    {
+     "file": "vet_en.csv",
+     "metrics": {
+      "recall": 0.8253968253968254,
+      "precision": 1.0,
+      "repair_rate": 1.0,
+      "preservation": 1.0,
+      "unapproved_changes": 0,
+      "original_preserved": 1.0,
+      "logged": 1.0
+     },
+     "counts": {
+      "defects": 63,
+      "found": 52,
+      "findings": 52,
+      "repairs_of_defects": 33,
+      "correct_repairs": 33,
+      "healthy": 1920,
+      "healthy_kept": 1920,
+      "changes": 33,
+      "unapproved": 0,
+      "runs": 1,
+      "originals_kept": 1,
+      "operations": 17,
+      "operations_logged": 17,
+      "missed_repairs": 9,
+      "false_repair_proposals": 0,
+      "false_findings_on_clean_files": 0,
+      "by_type": {
+       "category_variant": {
+        "defects": 13,
+        "found": 4
+       },
+       "category_variant/meaning": {
+        "defects": 9,
+        "found": 0
+       },
+       "category_variant/spelling": {
+        "defects": 4,
+        "found": 4
+       },
+       "date_format": {
+        "defects": 6,
+        "found": 6
+       },
+       "date_format/clear": {
+        "defects": 6,
+        "found": 6
+       },
+       "disguised_null": {
+        "defects": 6,
+        "found": 6
+       },
+       "disguised_null/placeholder": {
+        "defects": 6,
+        "found": 6
+       },
+       "duplicate_key": {
+        "defects": 2,
+        "found": 2
+       },
+       "duplicate_key/reused": {
+        "defects": 2,
+        "found": 2
+       },
+       "duplicate_row": {
+        "defects": 3,
+        "found": 3
+       },
+       "duplicate_row/copy": {
+        "defects": 3,
+        "found": 3
+       },
+       "invalid_date": {
+        "defects": 2,
+        "found": 2
+       },
+       "invalid_date/impossible": {
+        "defects": 2,
+        "found": 2
+       },
+       "missing_value": {
+        "defects": 14,
+        "found": 12
+       },
+       "missing_value/empty": {
+        "defects": 14,
+        "found": 12
+       },
+       "number_format": {
+        "defects": 4,
+        "found": 4
+       },
+       "number_format/grouping": {
+        "defects": 1,
+        "found": 1
+       },
+       "number_format/separator": {
+        "defects": 3,
+        "found": 3
+       },
+       "outlier": {
+        "defects": 2,
+        "found": 2
+       },
+       "outlier/negative": {
+        "defects": 1,
+        "found": 1
+       },
+       "outlier/too_large": {
+        "defects": 1,
+        "found": 1
+       },
+       "type_mismatch": {
+        "defects": 1,
+        "found": 1
+       },
+       "type_mismatch/text_in_number": {
+        "defects": 1,
+        "found": 1
+       },
+       "whitespace": {
+        "defects": 10,
+        "found": 10
+       },
+       "whitespace/spaces": {
+        "defects": 10,
+        "found": 10
+       }
+      }
+     },
+     "wrong": {
+      "missed": [
+       "category_variant: row 18, animal='Canine'",
+       "category_variant: row 45, animal='Bunny'",
+       "category_variant: row 70, clinic='Harbour St.'",
+       "category_variant: row 74, clinic='Harbour St.'",
+       "category_variant: row 82, clinic='Harbour St.'",
+       "category_variant: row 130, animal='Bunny'",
+       "missing_value: row 141, discharged on=''",
+       "category_variant: row 149, animal='Hors'",
+       "category_variant: row 151, animal='Hors'",
+       "category_variant: row 171, animal='Hors'",
+       "missing_value: row 181, discharged on=''"
+      ],
+      "false": []
+     },
+     "left_to_user": 0
+    },
+    {
+     "file": "harvest_tr.csv",
+     "metrics": {
+      "recall": 0.8793103448275862,
+      "precision": 1.0,
+      "repair_rate": 1.0,
+      "preservation": 1.0,
+      "unapproved_changes": 0,
+      "original_preserved": 1.0,
+      "logged": 1.0
+     },
+     "counts": {
+      "defects": 58,
+      "found": 51,
+      "findings": 51,
+      "repairs_of_defects": 32,
+      "correct_repairs": 32,
+      "healthy": 1485,
+      "healthy_kept": 1485,
+      "changes": 32,
+      "unapproved": 0,
+      "runs": 1,
+      "originals_kept": 1,
+      "operations": 16,
+      "operations_logged": 16,
+      "missed_repairs": 7,
+      "false_repair_proposals": 0,
+      "false_findings_on_clean_files": 0,
+      "by_type": {
+       "category_variant": {
+        "defects": 13,
+        "found": 6
+       },
+       "category_variant/meaning": {
+        "defects": 7,
+        "found": 0
+       },
+       "category_variant/spelling": {
+        "defects": 6,
+        "found": 6
+       },
+       "date_format": {
+        "defects": 4,
+        "found": 4
+       },
+       "date_format/ambiguous": {
+        "defects": 1,
+        "found": 1
+       },
+       "date_format/clear": {
+        "defects": 3,
+        "found": 3
+       },
+       "disguised_null": {
+        "defects": 5,
+        "found": 5
+       },
+       "disguised_null/placeholder": {
+        "defects": 5,
+        "found": 5
+       },
+       "duplicate_key": {
+        "defects": 2,
+        "found": 2
+       },
+       "duplicate_key/reused": {
+        "defects": 2,
+        "found": 2
+       },
+       "duplicate_row": {
+        "defects": 3,
+        "found": 3
+       },
+       "duplicate_row/copy": {
+        "defects": 3,
+        "found": 3
+       },
+       "encoding": {
+        "defects": 4,
+        "found": 4
+       },
+       "encoding/mojibake": {
+        "defects": 4,
+        "found": 4
+       },
+       "invalid_date": {
+        "defects": 1,
+        "found": 1
+       },
+       "invalid_date/impossible": {
+        "defects": 1,
+        "found": 1
+       },
+       "missing_value": {
+        "defects": 10,
+        "found": 10
+       },
+       "missing_value/empty": {
+        "defects": 10,
+        "found": 10
+       },
+       "number_format": {
+        "defects": 3,
+        "found": 3
+       },
+       "number_format/separator": {
+        "defects": 3,
+        "found": 3
+       },
+       "outlier": {
+        "defects": 3,
+        "found": 3
+       },
+       "outlier/negative": {
+        "defects": 1,
+        "found": 1
+       },
+       "outlier/too_large": {
+        "defects": 2,
+        "found": 2
+       },
+       "type_mismatch": {
+        "defects": 2,
+        "found": 2
+       },
+       "type_mismatch/text_in_number": {
+        "defects": 2,
+        "found": 2
+       },
+       "whitespace": {
+        "defects": 8,
+        "found": 8
+       },
+       "whitespace/spaces": {
+        "defects": 8,
+        "found": 8
+       }
+      }
+     },
+     "wrong": {
+      "missed": [
+       "category_variant: row 19, ürün='Patlcan'",
+       "category_variant: row 109, ürün='Hıyar'",
+       "category_variant: row 110, ürün='Hıyar'",
+       "category_variant: row 148, ürün='Tomato'",
+       "category_variant: row 160, ürün='Patlcan'",
+       "category_variant: row 163, ürün='Hıyar'",
+       "category_variant: row 186, ürün='Tomato'"
+      ],
+      "false": []
+     },
+     "left_to_user": 0
+    },
+    {
+     "file": "courses_en.xlsx",
+     "metrics": {
+      "recall": 0.8571428571428571,
+      "precision": 1.0,
+      "repair_rate": 1.0,
+      "preservation": 1.0,
+      "unapproved_changes": 0,
+      "original_preserved": 1.0,
+      "logged": 1.0
+     },
+     "counts": {
+      "defects": 49,
+      "found": 42,
+      "findings": 42,
+      "repairs_of_defects": 27,
+      "correct_repairs": 27,
+      "healthy": 1154,
+      "healthy_kept": 1154,
+      "changes": 27,
+      "unapproved": 0,
+      "runs": 1,
+      "originals_kept": 1,
+      "operations": 14,
+      "operations_logged": 14,
+      "missed_repairs": 5,
+      "false_repair_proposals": 0,
+      "false_findings_on_clean_files": 0,
+      "by_type": {
+       "category_variant": {
+        "defects": 9,
+        "found": 4
+       },
+       "category_variant/meaning": {
+        "defects": 5,
+        "found": 0
+       },
+       "category_variant/spelling": {
+        "defects": 4,
+        "found": 4
+       },
+       "date_format": {
+        "defects": 4,
+        "found": 4
+       },
+       "date_format/ambiguous": {
+        "defects": 1,
+        "found": 1
+       },
+       "date_format/clear": {
+        "defects": 3,
+        "found": 3
+       },
+       "disguised_null": {
+        "defects": 5,
+        "found": 5
+       },
+       "disguised_null/placeholder": {
+        "defects": 5,
+        "found": 5
+       },
+       "duplicate_key": {
+        "defects": 2,
+        "found": 0
+       },
+       "duplicate_key/reused": {
+        "defects": 2,
+        "found": 0
+       },
+       "duplicate_row": {
+        "defects": 3,
+        "found": 3
+       },
+       "duplicate_row/copy": {
+        "defects": 3,
+        "found": 3
+       },
+       "invalid_date": {
+        "defects": 1,
+        "found": 1
+       },
+       "invalid_date/impossible": {
+        "defects": 1,
+        "found": 1
+       },
+       "missing_value": {
+        "defects": 10,
+        "found": 10
+       },
+       "missing_value/empty": {
+        "defects": 10,
+        "found": 10
+       },
+       "number_format": {
+        "defects": 4,
+        "found": 4
+       },
+       "number_format/grouping": {
+        "defects": 1,
+        "found": 1
+       },
+       "number_format/separator": {
+        "defects": 3,
+        "found": 3
+       },
+       "outlier": {
+        "defects": 2,
+        "found": 2
+       },
+       "outlier/negative": {
+        "defects": 1,
+        "found": 1
+       },
+       "outlier/too_large": {
+        "defects": 1,
+        "found": 1
+       },
+       "type_mismatch": {
+        "defects": 1,
+        "found": 1
+       },
+       "type_mismatch/text_in_number": {
+        "defects": 1,
+        "found": 1
+       },
+       "whitespace": {
+        "defects": 8,
+        "found": 8
+       },
+       "whitespace/spaces": {
+        "defects": 8,
+        "found": 8
+       }
+      }
+     },
+     "wrong": {
+      "missed": [
+       "duplicate_key: row 19",
+       "category_variant: row 26, format='In person'",
+       "category_variant: row 114, format='In person'",
+       "category_variant: row 115, language='Español'",
+       "category_variant: row 121, language='Español'",
+       "category_variant: row 140, language='Italan'",
+       "duplicate_key: row 171"
+      ],
+      "false": []
+     },
+     "left_to_user": 0
+    },
+    {
+     "file": "applications_tr.csv",
+     "metrics": {
+      "recall": 0.8088235294117647,
+      "precision": 1.0,
+      "repair_rate": 1.0,
+      "preservation": 1.0,
+      "unapproved_changes": 0,
+      "original_preserved": 1.0,
+      "logged": 1.0
+     },
+     "counts": {
+      "defects": 68,
+      "found": 55,
+      "findings": 55,
+      "repairs_of_defects": 36,
+      "correct_repairs": 36,
+      "healthy": 1475,
+      "healthy_kept": 1475,
+      "changes": 36,
+      "unapproved": 0,
+      "runs": 1,
+      "originals_kept": 1,
+      "operations": 17,
+      "operations_logged": 17,
+      "missed_repairs": 11,
+      "false_repair_proposals": 0,
+      "false_findings_on_clean_files": 0,
+      "by_type": {
+       "category_variant": {
+        "defects": 17,
+        "found": 6
+       },
+       "category_variant/meaning": {
+        "defects": 11,
+        "found": 0
+       },
+       "category_variant/spelling": {
+        "defects": 6,
+        "found": 6
+       },
+       "date_format": {
+        "defects": 8,
+        "found": 8
+       },
+       "date_format/ambiguous": {
+        "defects": 2,
+        "found": 2
+       },
+       "date_format/clear": {
+        "defects": 6,
+        "found": 6
+       },
+       "disguised_null": {
+        "defects": 5,
+        "found": 5
+       },
+       "disguised_null/placeholder": {
+        "defects": 5,
+        "found": 5
+       },
+       "duplicate_key": {
+        "defects": 2,
+        "found": 2
+       },
+       "duplicate_key/reused": {
+        "defects": 2,
+        "found": 2
+       },
+       "duplicate_row": {
+        "defects": 3,
+        "found": 3
+       },
+       "duplicate_row/copy": {
+        "defects": 3,
+        "found": 3
+       },
+       "encoding": {
+        "defects": 4,
+        "found": 4
+       },
+       "encoding/mojibake": {
+        "defects": 4,
+        "found": 4
+       },
+       "invalid_date": {
+        "defects": 2,
+        "found": 2
+       },
+       "invalid_date/impossible": {
+        "defects": 2,
+        "found": 2
+       },
+       "missing_value": {
+        "defects": 12,
+        "found": 10
+       },
+       "missing_value/empty": {
+        "defects": 12,
+        "found": 10
+       },
+       "number_format": {
+        "defects": 4,
+        "found": 4
+       },
+       "number_format/grouping": {
+        "defects": 1,
+        "found": 1
+       },
+       "number_format/separator": {
+        "defects": 3,
+        "found": 3
+       },
+       "outlier": {
+        "defects": 2,
+        "found": 2
+       },
+       "outlier/negative": {
+        "defects": 1,
+        "found": 1
+       },
+       "outlier/too_large": {
+        "defects": 1,
+        "found": 1
+       },
+       "type_mismatch": {
+        "defects": 1,
+        "found": 1
+       },
+       "type_mismatch/text_in_number": {
+        "defects": 1,
+        "found": 1
+       },
+       "whitespace": {
+        "defects": 8,
+        "found": 8
+       },
+       "whitespace/spaces": {
+        "defects": 8,
+        "found": 8
+       }
+      }
+     },
+     "wrong": {
+      "missed": [
+       "category_variant: row 13, departman='Lojistk'",
+       "category_variant: row 46, departman='İK'",
+       "category_variant: row 50, departman='İK'",
+       "category_variant: row 70, departman='Lojistk'",
+       "missing_value: row 123, karar_günü=''",
+       "category_variant: row 140, öğrenim='Bachelor'",
+       "category_variant: row 144, departman='Lojistk'",
+       "category_variant: row 156, öğrenim='Bachelor'",
+       "category_variant: row 161, öğrenim='Master'",
+       "category_variant: row 167, öğrenim='Master'",
+       "missing_value: row 196, karar_günü=''",
+       "category_variant: row 208, öğrenim='Master'",
+       "category_variant: row 221, departman='İK'"
+      ],
+      "false": []
+     },
+     "left_to_user": 0
+    },
+    {
+     "file": "flights_en.csv",
+     "metrics": {
+      "recall": 0.75,
+      "precision": 1.0,
+      "repair_rate": 1.0,
+      "preservation": 1.0,
+      "unapproved_changes": 0,
+      "original_preserved": 1.0,
+      "logged": 1.0
+     },
+     "counts": {
+      "defects": 52,
+      "found": 39,
+      "findings": 39,
+      "repairs_of_defects": 25,
+      "correct_repairs": 25,
+      "healthy": 1491,
+      "healthy_kept": 1491,
+      "changes": 25,
+      "unapproved": 0,
+      "runs": 1,
+      "originals_kept": 1,
+      "operations": 12,
+      "operations_logged": 12,
+      "missed_repairs": 11,
+      "false_repair_proposals": 0,
+      "false_findings_on_clean_files": 0,
+      "by_type": {
+       "category_variant": {
+        "defects": 14,
+        "found": 5
+       },
+       "category_variant/meaning": {
+        "defects": 9,
+        "found": 0
+       },
+       "category_variant/spelling": {
+        "defects": 5,
+        "found": 5
+       },
+       "date_format": {
+        "defects": 3,
+        "found": 2
+       },
+       "date_format/clear": {
+        "defects": 3,
+        "found": 2
+       },
+       "disguised_null": {
+        "defects": 4,
+        "found": 3
+       },
+       "disguised_null/placeholder": {
+        "defects": 4,
+        "found": 3
+       },
+       "duplicate_key": {
+        "defects": 2,
+        "found": 0
+       },
+       "duplicate_key/reused": {
+        "defects": 2,
+        "found": 0
+       },
+       "duplicate_row": {
+        "defects": 3,
+        "found": 3
+       },
+       "duplicate_row/copy": {
+        "defects": 3,
+        "found": 3
+       },
+       "encoding": {
+        "defects": 2,
+        "found": 2
+       },
+       "encoding/mojibake": {
+        "defects": 2,
+        "found": 2
+       },
+       "invalid_date": {
+        "defects": 1,
+        "found": 1
+       },
+       "invalid_date/impossible": {
+        "defects": 1,
+        "found": 1
+       },
+       "missing_value": {
+        "defects": 8,
+        "found": 8
+       },
+       "missing_value/empty": {
+        "defects": 8,
+        "found": 8
+       },
+       "number_format": {
+        "defects": 4,
+        "found": 4
+       },
+       "number_format/grouping": {
+        "defects": 1,
+        "found": 1
+       },
+       "number_format/separator": {
+        "defects": 3,
+        "found": 3
+       },
+       "outlier": {
+        "defects": 3,
+        "found": 3
+       },
+       "outlier/negative": {
+        "defects": 1,
+        "found": 1
+       },
+       "outlier/too_large": {
+        "defects": 2,
+        "found": 2
+       },
+       "type_mismatch": {
+        "defects": 2,
+        "found": 2
+       },
+       "type_mismatch/text_in_number": {
+        "defects": 2,
+        "found": 2
+       },
+       "whitespace": {
+        "defects": 6,
+        "found": 6
+       },
+       "whitespace/spaces": {
+        "defects": 6,
+        "found": 6
+       }
+      }
+     },
+     "wrong": {
+      "missed": [
+       "category_variant: row 39, destination='München'",
+       "date_format: row 41, departs='2024/09/09'",
+       "category_variant: row 48, destination='Lisbn'",
+       "category_variant: row 68, cabin='Coach class'",
+       "category_variant: row 73, cabin='Eco'",
+       "category_variant: row 93, destination='CPH'",
+       "category_variant: row 96, destination='Lisbn'",
+       "category_variant: row 100, cabin='Eco'",
+       "duplicate_key: row 115",
+       "disguised_null: row 127, cabin='unknown'",
+       "category_variant: row 146, cabin='Coach class'",
+       "duplicate_key: row 152",
+       "category_variant: row 156, destination='CPH'"
+      ],
+      "false": []
+     },
+     "left_to_user": 0
+    },
+    {
+     "file": "recycling_tr.xlsx",
+     "metrics": {
+      "recall": 0.9019607843137255,
+      "precision": 1.0,
+      "repair_rate": 1.0,
+      "preservation": 1.0,
+      "unapproved_changes": 0,
+      "original_preserved": 1.0,
+      "logged": 1.0
+     },
+     "counts": {
+      "defects": 51,
+      "found": 46,
+      "findings": 46,
+      "repairs_of_defects": 29,
+      "correct_repairs": 29,
+      "healthy": 1152,
+      "healthy_kept": 1152,
+      "changes": 29,
+      "unapproved": 0,
+      "runs": 1,
+      "originals_kept": 1,
+      "operations": 14,
+      "operations_logged": 14,
+      "missed_repairs": 5,
+      "false_repair_proposals": 0,
+      "false_findings_on_clean_files": 0,
+      "by_type": {
+       "category_variant": {
+        "defects": 11,
+        "found": 6
+       },
+       "category_variant/meaning": {
+        "defects": 5,
+        "found": 0
+       },
+       "category_variant/spelling": {
+        "defects": 6,
+        "found": 6
+       },
+       "date_format": {
+        "defects": 4,
+        "found": 4
+       },
+       "date_format/ambiguous": {
+        "defects": 1,
+        "found": 1
+       },
+       "date_format/clear": {
+        "defects": 3,
+        "found": 3
+       },
+       "disguised_null": {
+        "defects": 4,
+        "found": 4
+       },
+       "disguised_null/placeholder": {
+        "defects": 4,
+        "found": 4
+       },
+       "duplicate_key": {
+        "defects": 2,
+        "found": 2
+       },
+       "duplicate_key/reused": {
+        "defects": 2,
+        "found": 2
+       },
+       "duplicate_row": {
+        "defects": 3,
+        "found": 3
+       },
+       "duplicate_row/copy": {
+        "defects": 3,
+        "found": 3
+       },
+       "encoding": {
+        "defects": 4,
+        "found": 4
+       },
+       "encoding/mojibake": {
+        "defects": 4,
+        "found": 4
+       },
+       "invalid_date": {
+        "defects": 1,
+        "found": 1
+       },
+       "invalid_date/impossible": {
+        "defects": 1,
+        "found": 1
+       },
+       "missing_value": {
+        "defects": 8,
+        "found": 8
+       },
+       "missing_value/empty": {
+        "defects": 8,
+        "found": 8
+       },
+       "number_format": {
+        "defects": 3,
+        "found": 3
+       },
+       "number_format/separator": {
+        "defects": 3,
+        "found": 3
+       },
+       "outlier": {
+        "defects": 3,
+        "found": 3
+       },
+       "outlier/negative": {
+        "defects": 1,
+        "found": 1
+       },
+       "outlier/too_large": {
+        "defects": 2,
+        "found": 2
+       },
+       "type_mismatch": {
+        "defects": 2,
+        "found": 2
+       },
+       "type_mismatch/text_in_number": {
+        "defects": 2,
+        "found": 2
+       },
+       "whitespace": {
+        "defects": 6,
+        "found": 6
+       },
+       "whitespace/spaces": {
+        "defects": 6,
+        "found": 6
+       }
+      }
+     },
+     "wrong": {
+      "missed": [
+       "category_variant: row 21, Malzeme='Glass'",
+       "category_variant: row 25, Malzeme='Plastk'",
+       "category_variant: row 87, Malzeme='Paper'",
+       "category_variant: row 110, Malzeme='Paper'",
+       "category_variant: row 130, Malzeme='Paper'"
+      ],
+      "false": []
+     },
+     "left_to_user": 0
+    },
+    {
+     "file": "gym_en.csv",
+     "metrics": {
+      "recall": 0.74,
+      "precision": 1.0,
+      "repair_rate": 1.0,
+      "preservation": 1.0,
+      "unapproved_changes": 0,
+      "original_preserved": 1.0,
+      "logged": 1.0
+     },
+     "counts": {
+      "defects": 50,
+      "found": 37,
+      "findings": 37,
+      "repairs_of_defects": 21,
+      "correct_repairs": 21,
+      "healthy": 1493,
+      "healthy_kept": 1493,
+      "changes": 21,
+      "unapproved": 0,
+      "runs": 1,
+      "originals_kept": 1,
+      "operations": 11,
+      "operations_logged": 11,
+      "missed_repairs": 8,
+      "false_repair_proposals": 0,
+      "false_findings_on_clean_files": 0,
+      "by_type": {
+       "category_variant": {
+        "defects": 7,
+        "found": 2
+       },
+       "category_variant/meaning": {
+        "defects": 5,
+        "found": 0
+       },
+       "category_variant/spelling": {
+        "defects": 2,
+        "found": 2
+       },
+       "date_format": {
+        "defects": 8,
+        "found": 8
+       },
+       "date_format/ambiguous": {
+        "defects": 2,
+        "found": 2
+       },
+       "date_format/clear": {
+        "defects": 6,
+        "found": 6
+       },
+       "disguised_null": {
+        "defects": 4,
+        "found": 4
+       },
+       "disguised_null/placeholder": {
+        "defects": 4,
+        "found": 4
+       },
+       "duplicate_key": {
+        "defects": 2,
+        "found": 2
+       },
+       "duplicate_key/reused": {
+        "defects": 2,
+        "found": 2
+       },
+       "duplicate_row": {
+        "defects": 3,
+        "found": 3
+       },
+       "duplicate_row/copy": {
+        "defects": 3,
+        "found": 3
+       },
+       "invalid_date": {
+        "defects": 2,
+        "found": 2
+       },
+       "invalid_date/impossible": {
+        "defects": 2,
+        "found": 2
+       },
+       "missing_value": {
+        "defects": 10,
+        "found": 8
+       },
+       "missing_value/empty": {
+        "defects": 10,
+        "found": 8
+       },
+       "number_format": {
+        "defects": 3,
+        "found": 0
+       },
+       "number_format/separator": {
+        "defects": 3,
+        "found": 0
+       },
+       "outlier": {
+        "defects": 3,
+        "found": 1
+       },
+       "outlier/negative": {
+        "defects": 1,
+        "found": 0
+       },
+       "outlier/too_large": {
+        "defects": 2,
+        "found": 1
+       },
+       "type_mismatch": {
+        "defects": 2,
+        "found": 1
+       },
+       "type_mismatch/text_in_number": {
+        "defects": 2,
+        "found": 1
+       },
+       "whitespace": {
+        "defects": 6,
+        "found": 6
+       },
+       "whitespace/spaces": {
+        "defects": 6,
+        "found": 6
+       }
+      }
+     },
+     "wrong": {
+      "missed": [
+       "category_variant: row 7, plan='Yearly'",
+       "outlier: row 19, paid='592800,00'",
+       "category_variant: row 44, plan='Montly'",
+       "number_format: row 50, paid='313.67'",
+       "number_format: row 88, paid='143.42'",
+       "outlier: row 90, paid='-279,54'",
+       "type_mismatch: row 91, paid='ask later'",
+       "category_variant: row 96, plan='Yearly'",
+       "number_format: row 106, paid='262.80'",
+       "category_variant: row 107, plan='Montly'",
+       "missing_value: row 110, ended on=''",
+       "missing_value: row 133, ended on=''",
+       "category_variant: row 210, plan='Montly'"
+      ],
+      "false": []
+     },
+     "left_to_user": 0
+    },
+    {
+     "file": "theatre_tr.csv",
+     "metrics": {
+      "recall": 0.8545454545454545,
+      "precision": 1.0,
+      "repair_rate": 1.0,
+      "preservation": 1.0,
+      "unapproved_changes": 0,
+      "original_preserved": 1.0,
+      "logged": 1.0
+     },
+     "counts": {
+      "defects": 55,
+      "found": 47,
+      "findings": 47,
+      "repairs_of_defects": 34,
+      "correct_repairs": 34,
+      "healthy": 1268,
+      "healthy_kept": 1268,
+      "changes": 34,
+      "unapproved": 0,
+      "runs": 1,
+      "originals_kept": 1,
+      "operations": 17,
+      "operations_logged": 17,
+      "missed_repairs": 6,
+      "false_repair_proposals": 0,
+      "false_findings_on_clean_files": 0,
+      "by_type": {
+       "category_variant": {
+        "defects": 12,
+        "found": 6
+       },
+       "category_variant/meaning": {
+        "defects": 6,
+        "found": 0
+       },
+       "category_variant/spelling": {
+        "defects": 6,
+        "found": 6
+       },
+       "date_format": {
+        "defects": 4,
+        "found": 4
+       },
+       "date_format/ambiguous": {
+        "defects": 1,
+        "found": 1
+       },
+       "date_format/clear": {
+        "defects": 3,
+        "found": 3
+       },
+       "disguised_null": {
+        "defects": 5,
+        "found": 5
+       },
+       "disguised_null/placeholder": {
+        "defects": 5,
+        "found": 5
+       },
+       "duplicate_key": {
+        "defects": 2,
+        "found": 0
+       },
+       "duplicate_key/reused": {
+        "defects": 2,
+        "found": 0
+       },
+       "duplicate_row": {
+        "defects": 3,
+        "found": 3
+       },
+       "duplicate_row/copy": {
+        "defects": 3,
+        "found": 3
+       },
+       "encoding": {
+        "defects": 6,
+        "found": 6
+       },
+       "encoding/mojibake": {
+        "defects": 6,
+        "found": 6
+       },
+       "invalid_date": {
+        "defects": 1,
+        "found": 1
+       },
+       "invalid_date/impossible": {
+        "defects": 1,
+        "found": 1
+       },
+       "missing_value": {
+        "defects": 8,
+        "found": 8
+       },
+       "missing_value/empty": {
+        "defects": 8,
+        "found": 8
+       },
+       "number_format": {
+        "defects": 3,
+        "found": 3
+       },
+       "number_format/separator": {
+        "defects": 3,
+        "found": 3
+       },
+       "outlier": {
+        "defects": 2,
+        "found": 2
+       },
+       "outlier/negative": {
+        "defects": 1,
+        "found": 1
+       },
+       "outlier/too_large": {
+        "defects": 1,
+        "found": 1
+       },
+       "type_mismatch": {
+        "defects": 1,
+        "found": 1
+       },
+       "type_mismatch/text_in_number": {
+        "defects": 1,
+        "found": 1
+       },
+       "whitespace": {
+        "defects": 8,
+        "found": 8
+       },
+       "whitespace/spaces": {
+        "defects": 8,
+        "found": 8
+       }
+      }
+     },
+     "wrong": {
+      "missed": [
+       "category_variant: row 26, bilet_türü='Student'",
+       "category_variant: row 42, bilet_türü='Davetl'",
+       "category_variant: row 57, bilet_türü='Davetl'",
+       "category_variant: row 60, bilet_türü='Öğr.'",
+       "category_variant: row 110, bilet_türü='Davetl'",
+       "category_variant: row 130, bilet_türü='Student'",
+       "duplicate_key: row 153",
+       "duplicate_key: row 188"
+      ],
+      "false": []
+     },
+     "left_to_user": 0
+    },
+    {
+     "file": "clean_vet_en.csv",
+     "metrics": {
+      "recall": null,
+      "precision": 0.0,
+      "repair_rate": null,
+      "preservation": null,
+      "unapproved_changes": null,
+      "original_preserved": 1.0,
+      "logged": null
+     },
+     "counts": {
+      "defects": 0,
+      "found": 0,
+      "findings": 36,
+      "repairs_of_defects": 0,
+      "correct_repairs": 0,
+      "healthy": 1800,
+      "healthy_kept": 1800,
+      "changes": 0,
+      "unapproved": 0,
+      "runs": 1,
+      "originals_kept": 1,
+      "operations": 0,
+      "operations_logged": 0,
+      "missed_repairs": 0,
+      "false_repair_proposals": 0,
+      "false_findings_on_clean_files": 36,
+      "by_type": {
+       "missing_value": {
+        "false": 36
+       }
+      }
+     },
+     "wrong": {
+      "missed": [],
+      "false": [
+       "missing_value: row 4, discharged on=''",
+       "missing_value: row 9, discharged on=''",
+       "missing_value: row 24, discharged on=''",
+       "missing_value: row 30, discharged on=''",
+       "missing_value: row 33, discharged on=''",
+       "missing_value: row 35, discharged on=''",
+       "missing_value: row 36, discharged on=''",
+       "missing_value: row 46, discharged on=''",
+       "missing_value: row 50, discharged on=''",
+       "missing_value: row 55, discharged on=''",
+       "missing_value: row 59, discharged on=''",
+       "missing_value: row 67, discharged on=''",
+       "missing_value: row 69, discharged on=''",
+       "missing_value: row 72, discharged on=''",
+       "missing_value: row 76, discharged on=''",
+       "missing_value: row 81, discharged on=''",
+       "missing_value: row 84, discharged on=''",
+       "missing_value: row 88, discharged on=''",
+       "missing_value: row 97, discharged on=''",
+       "missing_value: row 104, discharged on=''",
+       "missing_value: row 109, discharged on=''",
+       "missing_value: row 113, discharged on=''",
+       "missing_value: row 114, discharged on=''",
+       "missing_value: row 118, discharged on=''",
+       "missing_value: row 126, discharged on=''",
+       "missing_value: row 132, discharged on=''",
+       "missing_value: row 139, discharged on=''",
+       "missing_value: row 140, discharged on=''",
+       "missing_value: row 146, discharged on=''",
+       "missing_value: row 148, discharged on=''",
+       "missing_value: row 149, discharged on=''",
+       "missing_value: row 158, discharged on=''",
+       "missing_value: row 173, discharged on=''",
+       "missing_value: row 191, discharged on=''",
+       "missing_value: row 192, discharged on=''",
+       "missing_value: row 196, discharged on=''"
+      ]
+     },
+     "left_to_user": 0
+    },
+    {
+     "file": "clean_harvest_tr.csv",
+     "metrics": {
+      "recall": null,
+      "precision": null,
+      "repair_rate": null,
+      "preservation": null,
+      "unapproved_changes": null,
+      "original_preserved": 1.0,
+      "logged": null
+     },
+     "counts": {
+      "defects": 0,
+      "found": 0,
+      "findings": 0,
+      "repairs_of_defects": 0,
+      "correct_repairs": 0,
+      "healthy": 1400,
+      "healthy_kept": 1400,
+      "changes": 0,
+      "unapproved": 0,
+      "runs": 1,
+      "originals_kept": 1,
+      "operations": 0,
+      "operations_logged": 0,
+      "missed_repairs": 0,
+      "false_repair_proposals": 0,
+      "false_findings_on_clean_files": 0,
+      "by_type": {}
+     },
+     "wrong": {
+      "missed": [],
+      "false": []
+     },
+     "left_to_user": 0
+    }
+   ],
+   "incomplete": []
+  }
+ ]
+}
