@@ -1,0 +1,144 @@
+ticket_id,country,escalation,opened_on,status,closed_on,cost,subject
+T1000,France,Team lead,2025-06-03,Closed,2025-06-27,212.76,Café login 759
+T1001,France,None,2025-01-25,Closed,2025-01-29,314.93,Résumé upload 165
+T1002,Australia,Manager,2025-10-10,Closed,2025-11-02,53.95,Invoice copy 203
+T1003,Germany,None,2024-09-04,Open,,61.17,Naïve filter 357
+T1004,Austria,None,2025-02-01,Closed,2025-02-08,37.85,Naïve filter 133
+T1005,Australia,None,2025-02-11,Closed,2025-02-27,133.89,Password reset 479
+T1006,Germany,Manager,2025-08-14,Open,,93.40,Password reset 265
+T1007,Germany,None,2024-11-08,Open,,255.89,Invoice copy 783
+T1008,Germany,Team lead,2024-01-24,Closed,2024-01-27,14.30,Password reset 950
+T1009,Germany,None,2025-11-05,Closed,2025-11-24,200.66,?
+T1010, Australia,None,2024-07-09,Closed,2024-07-17,142.97,Café login 660
+T1011,Austria,Manager,2024-05-24,Open,,384.47,Résumé upload 727
+T1012,Spain,None,2025-09-07,Closed,2025-09-23,439.93,Naïve filter 586
+T1013,Germany,Manager,2024-08-13,Open,,386.41,Invoice copy 181
+T1014,Australia, None,2024-05-06,Closed,2024-05-30,507.65,Invoice copy 385
+T1015,Germany,Team lead,2024-01-13,Closed,2024-01-30,563.83,Password reset 440  
+T1016,Germany,Manager,2025-06-24,Closed,2025-07-06,304.19,Naïve filter 452
+T1017,Germany,Manager,2025-05-04,Closed,2025-05-05,326.36,Invoice copy 482
+T1018,France,Team lead,2025-05-02,Closed,2025-05-14,33.34,Naïve filter 619
+T1019,Austria,Manager,2025-05-03,Closed,2025-05-25,unknown,Café login 788
+T1020,France,Manager,2024-11-06,Closed,2024-11-10,23.63,Résumé upload 795
+T1021,Germany,Team lead,2024-09-18,Closed,2024-09-27,101.33,Café login 259
+T1022,Austria,None,2025-01-15,Open,,146.54,Password reset 927
+T1023,Deutschland,None,2025-07-14,Closed,2025-07-23,377.53,Invoice copy 922
+T1024,Australia,Manager,2025-09-18,Closed,2025-10-09,53.24,Password reset 753
+T1025,Australia,None,2025-07-23,Closed,2025-08-05,683.99,Café login 217
+T1026,Australia,Team lead,2025-05-09,Open,,,Naïve filter 495
+T1027,Germany,Team lead,2025-09-13,Open,,410.64,Café login 445
+T1028,Australia,None,2025-02-22,Closed,2025-02-28,,Naïve filter 395
+T1029,Spain,None,2024-12-09,Closed,2024-12-15,129.72,Café login 715
+T1030,Germany,None,2025-08-04,Closed,2025-08-18,279.71,Résumé upload 149
+T1031,France,None,2024-04-07,Closed,2024-04-21,62.91,Password reset 296
+T1032,France,None,2025-02-01,Closed,2025-02-18,320.67,Naïve filter 164
+T1033,France,Team lead,2024-11-28,Closed,2024-12-10,88.75,Café login 997
+T1034,Germany,None,2025-01-22,Closed,2025-02-13,299.03,Password reset 100
+T1035,France,Manager,2024-07-07,Open,,30.68,Résumé upload 610
+T1036,Germany,Team lead,2025-10-06,Open,,158.07,Naïve filter 519
+T1037,Austria,Manager,2025-09-13,Closed,2025-10-04,"379,26",Naïve filter 866
+T1038,germany,None,2025-08-31,Open,,238.59,Password reset 249
+T1039,Australia,Team lead,2025-05-04,Closed,2025-05-13,114.03,Résumé upload 457
+T1040,France,None,2024-08-08,Open,,184.17,Café login 254
+T1041,Germany,Manager,2025-04-28,Closed,2025-05-20,228.04,Invoice copy 421
+T1042,Australia,None,2024-07-11,Closed,2024-07-18,424.49,Invoice copy 531
+T1043,Australia,None,2024-11-26,Closed,2024-12-12,143.64,Invoice copy 448
+T1003,Deutschland,None,2024-10-30,Closed,2024-11-23,186.03,Naïve filter 526
+T1045,Austria  ,Manager,2025-01-11,Closed,2025-01-16,462.53,Invoice copy 923
+T1046,Germany,None,2024-08-03,Open,,201.97,Café login 684
+T1047,Spain,Team lead,2025-07-05,Closed,2025-07-08,78.62,Résumé upload 612
+T1048,Germany,None,2025-06-24,Closed,2025-07-05,249.24,Password reset 924
+T1049,Spain,Manager,2025-08-12,Closed,2025-08-28,335.42,Invoice copy 809
+T1050,Spain,None,2024-07-22,Closed,2024-08-05,405.15,Café login 554
+T1051,France,None,2025-06-03,Closed,2025-06-07,157.27,Café login 268
+T1052,Australia,None,2025-09-14,Closed,2025-09-30,326.27,Café login 904
+T1053,France,None,2024-09-01,Closed,2024-09-07,134.99,Café login 820
+T1054,Germany,None,21 January 2025,Open,,344.35,Naïve filter 356
+T1001,Spain,None,2024-12-05,Closed,2024-12-20,290.20,Password reset 505
+T1056,Germany,None,2025-10-04,Closed,2025-10-10,"117,39",Résumé upload 619
+T1057,null,Manager,2024-06-29,Closed,2024-07-18,232.94,Naïve filter 988
+T1058,France,None,2024-03-02,,2024-03-06,63.49,Naïve filter 738
+T1059,Spain,None,2024-06-10,Closed,2024-06-28,426.21,Café login 402
+T1060,Australia,None,2024-11-23,Closed,2024-12-02,179.54,Password reset 299
+T1061,Spain,None,2024-01-16,Closed,2024-01-23,185.30,Invoice copy 379
+T1062,France,Team lead,2025-02-16,Closed,2025-03-08,27.60,Password reset 707
+T1063,France,Manager,2025-11-01,Closed,2025-11-10,93.46,NaÃ¯ve filter 287
+T1064,,None,2024-02-22,Closed,2024-03-11,217.43,Invoice copy 245
+T1065,Australia,Manager,2024-06-01,Closed,2024-06-19,399.33,Invoice copy 240
+T1066,Spain,Manager,2024-01-22,Open,,131.18,Naïve filter 373
+T1067,Australia,,2024-11-04,Closed,2024-11-11,279.41,Café login 793
+T1068,Germany,Manager,2024-06-16,Open,,153.70,Café login 431
+T1069,Spain,Manager,2025-07-01,Closed,2025-07-07,156.62,Invoice copy 340
+T1070,France,None,2025-10-07,Closed,2025-10-21,24.78,Naïve filter 724
+T1071,Germany,None,2024-05-20,null,2024-06-13,48.67,Invoice copy 610
+T1072,Spain,,2024-11-29,Closed,2024-12-22,95.91,Invoice copy 122
+T1073,France,Team lead,2025-08-28,Closed,2025-09-07,352.16,Résumé upload 112
+T1074,Germany,None,2024-01-07,Closed,2024-01-25,539.11,Password reset 328
+T1075,Austria,None,2024-05-13,Closed,2024-05-27,146.68,Résumé upload 219
+T1076,France,-,2025-02-16,Closed,2025-03-10,"50,32",Password reset 111
+T1077,Germany,Team lead,2025-09-18,Closed,2025-09-25,131.09,Naïve filter 482
+T1078,Spain,Manager,2024-08-17,Closed,2024-08-27,276.67,Résumé upload 794
+T1079,Austria,Manager,2024-06-16,Closed,2024-06-21,-129.07,RÃ©sumÃ© upload 698
+T1080,Austria,None,2024-12-01,Closed,2024-12-19,549.44,Naïve filter 120
+T1081,Austria,None,2024/10/09, Closed,2024-10-17,296.06,Password reset 737
+T1082,Germany,None,2025-05-14,Closed,2025-06-02,340.49,Café login 725
+T1083,France,Team lead,2024-03-11,Closed,2024-03-18,337.52,Café login 469
+T1084,Germany,None,2024-10-24,Closed,2024-11-12,304.21,Naïve filter 694
+T1085,Germany,Team lead,2024-01-20,Closed,2024-01-27,236.94,Naïve filter 242
+T1086,Spain,Team lead,2025-08-21,Closed,2025-08-28,243.30,Password reset 696
+T1087,Spain,Team lead,2024-09-15,Closed,2024-09-21,272.15,Invoice copy 318
+T1088,Australia,None,2025-02-10,Open,,233.88,Café login 152
+T1089,Germany,None,2025-06-17,Closed,2025-07-01,216.29,Naïve filter 418
+T1090,Spain,None,2024-05-19,Open,,12.05,Résumé upload 966
+T1091,Austria,Team lead,2024-09-18,Closed,2024-10-03,75.77,Password reset 622
+T1092,Australia,None,2025-06-29,Closed,2025-07-22,291.95,Résumé upload 574
+T1093,France,Manager,2025-04-24,Closed,2025-05-07,198.47,Résumé upload 126
+T1094,Germany,None,2025-06-30,Closed,2025-07-10,65.96,Café login 426
+T1095,Spain,None,2025-04-04,,,ask later,Invoice copy 501
+T1096,Germany,None,2025-08-21,Closed,2025-09-08,126.18,Naïve filter 799
+T1097,Spain,Manager,2024-05-19,Closed,2024-06-04,127.09,Password reset 796
+T1098,France,Team lead,2024-07-03,Closed,2024-07-04,571.45,Naïve filter 620
+T1099,Spain,None,2025-11-04,Closed,2025-11-28,80.86,Naïve filter 577
+T1100,Australia,Team lead,2024-12-30,Closed,2025-01-22,120.37,Résumé upload 245
+T1101,France,Manager,2024-01-13,Closed,2024-01-22,99.38,Password reset 123
+T1102,DE,Manager,2024-03-19,Closed,2025-02-30,298.50,Naïve filter 152
+T1103,AUSTRIA,Team lead,2025-08-06,Closed,07/08/2025,113.46,Résumé upload 981
+T1082,Germany,None,2025-05-14,Closed,2025-06-02,340.49,Café login 725
+T1104,Spain,Team lead,2024-10-29,Closed,,133.29, Invoice copy 388
+T1105,,Team  lead,2024-11-26,Closed,2024-12-13,337.04,Invoice copy 335
+T1106,France,Team lead,2024-09-15,Closed,2024-09-19,210.22,Invoice copy 612
+T1107,Germany,None,2025-11-17,Closed,26 November 2025,133.24,Résumé upload 318
+T1108,Spain,None,2025-05-31,Closed,2025-06-01,453.08,Naïve filter 860
+T1109,Germany,Team lead,2025-03-28,Closed,2025-04-07,83.95,Invoice copy 355
+T1110,France,None,2024-12-07,Closed,2024-12-23,265.92,Invoice copy 685
+T1111,Austria,Manager,2025-05-02,Closed,2025-05-12,115.75,Password reset 278
+T1112,Austria,Manager,2024-12-09,Closed,2024-12-19,141.53,Résumé upload 135
+T1113,Australia,None,2025-11-03,Closed,2025-11-18,594.82,Résumé upload 529
+T1114,Germany,Manager,2025-06-18,Closed,2025-06-25,95.73,Invoice copy 276
+T1115,Germany,Team lead,2024-02-13,Open,,94.44,Invoice copy 319
+T1116,Austria,Team lead,2024-08-30,Open,,405.00,Café login 901
+T1117,France,Manager,2024-08-23,Open,,154.43,Naïve filter 697
+T1118,Austria,None,,Open,,222.84,Invoice copy 599
+T1119,France,None,2025-04-02,Closed,2025-04-15,283.24,Invoice copy 736
+T1120,Austria,None,27.03.2024, Closed,2024-03-29,138.63,Résumé upload 971
+T1121,Germany,Team lead,2025-09-26,Closed,2025-10-03,124.25,Café login 820
+T1122,Germany,None,2025-07-11,Closed,2025/07/15,583.05,Password reset 983
+T1123,Spain,Team lead,2024-12-03,Closed,,367600.00,Invoice copy 939
+T1124,Germany,Manager,2025-08-12,Open,,57.09,Café login 721
+T1125  ,Germany,Team lead,2024-01-29,Closed,2024-02-14,129.58,Naïve filter 658
+T1126,Germany,None,2025-11-17,Closed,2025-11-20,82.92,Résumé upload 493
+T1127,France,None,2025-10-04,Closed,2025-10-05,237.25,Password reset 635
+T1128,Germany,Manager,2025-08-09,Open,,90.22,Naïve filter 716
+T1091,Austria,Team lead,2024-09-18,Closed,2024-10-03,75.77,Password reset 622
+T1129,Germany,None,2024-08-26,Closed,2024-09-05,133.00,Naïve filter 669
+T1130,Germany,None,,Closed,2024-01-12,38.03,Café login 174
+T1127,France,None,2025-10-04,Closed,2025-10-05,237.25,Password reset 635
+T1131,Australia,None,-,Closed,2024-09-25,155.49,Invoice copy 310
+T1132,Spain,Team lead,2025-07-16,Open,,272.82,Password reset 547
+ T1133,France,None,12/02/2024,Closed,18.02.2024,314.23,Résumé upload 845
+T1134,Germany,Team lead,2025-02-22,Open,,452.70,Café login 833
+T1135,Australia,Team lead,2025-03-07,Closed,2025-03-27,129.08,Résumé upload 628
+T1136,Austria,None,2024-07-11,Closed,2024-07-31,379.71,Invoice copy 354
+T1137,Frnace,None,2024-08-05,Closed,2024-08-28,378.74,Invoice copy 852
+T1138,Germany,Manager,2024-04-18,Closed,2024-05-07,256.32,Password reset 384
+T1139,Germany,Team lead,2025-02-30,Closed,2025-05-11,404.48,Café login 733
