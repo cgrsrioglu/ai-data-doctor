@@ -260,6 +260,7 @@ def main() -> int:
     parser.add_argument("--publish", action="store_true", help="store the result in evals/results")
     parser.add_argument("--show-errors", action="store_true")
     args = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Some Windows consoles cannot show every character.
     settings = Settings(llm_fallback_models="")  # One model per evaluation, so results stay comparable.
     if args.mode == "agent" and not settings.agent_available:
         print("Agent mode needs LLM_API_KEY. Rules-only results are not a substitute, so nothing was run.")

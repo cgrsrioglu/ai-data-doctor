@@ -26,7 +26,8 @@ You decide.
 uv run ai-data-doctor
 ```
 
-Your browser opens at `http://127.0.0.1:8765`. Choose one of the sample files to try it.
+Your browser opens at `http://127.0.0.1:8765`. The first start downloads the packages and can take a minute or two.
+Choose one of the sample files to try it.
 
 ### Turn on the AI review (optional)
 

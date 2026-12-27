@@ -1,5 +1,10 @@
 """The scorer is tested too, because a wrong scorer would make every published number wrong."""
 
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 
 from evals.generate import Case, Defect, generate
@@ -85,3 +90,10 @@ def test_final_set_is_large_and_separate():
     assert sum(len(c.defects) for c in cases) >= 200
     development = {c.name for s in (*DEVELOPMENT, *FIRST_FINAL, *SECOND_FINAL) for c in s.columns}
     assert not development & {c.name for s in FINAL for c in s.columns}
+
+
+def test_command_works_in_a_console_without_unicode(tmp_path):
+    env = os.environ | {"PYTHONUTF8": "0", "PYTHONIOENCODING": "cp1252"}
+    command = [sys.executable, "-m", "evals.run", "--mode", "rules", "--only", "dev_products_en"]
+    done = subprocess.run(command, capture_output=True, env=env, cwd=Path(__file__).parent.parent)  # noqa: S603
+    assert "≥ 85.0%" in done.stdout.decode("utf-8"), done.stderr.decode(errors="replace")

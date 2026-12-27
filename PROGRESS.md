@@ -437,6 +437,13 @@ without a clear main format (`gym_en`, column `paid`).
 enough for the video and one regression run, but not for three runs of set 3 (about 155 requests). Set 3 therefore waits
 for the next quota day, which starts at 11:00 in Türkiye.
 
+**Published on 2026-12-28.** All Git objects were scanned before the push: no key, no company data, no personal data.
+`pip-audit` found no known vulnerability. A copy cloned from GitHub started with the README command.
+
+| Problem | Cause | Solution |
+|---|---|---|
+| First GitHub Actions run failed on Windows | The evaluation command could not print `≥` in a console without UTF-8. The development computer had UTF-8 switched on, which hid it. | The command writes UTF-8 itself; a test covers it. Scoring is unchanged. |
+| The first start of a cloned copy took more than 40 seconds, a later one 21 | Packages are installed and compiled at the first start | Noted in the README |
+
 ### Remaining work
-1. Measure the third set and update the README and the video.
-2. Secret scan, public repository, check of a fresh copy and of GitHub Actions.
+1. Measure the third set after the quota reset at 11:00 in Türkiye, then update the README and the video.
