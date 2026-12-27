@@ -11,6 +11,7 @@ from ai_data_doctor.service import SessionError
 from .conftest import make_csv, orders
 
 DAMAGED = orders(r3="S003;İST;103,50;04.04.2026", r4="S004; İzmir;104,50;05.04.2026", r5="S005;İST;105,50;06.04.2026")
+REVIEWED = ("review_categories", {"column": 1, "merges": [], "placeholders": [], "reason": "All differ."})
 FINISH = ("finish", {"summary": "Two short city names were found."})
 
 
@@ -21,8 +22,8 @@ def review(service, session, settings, withheld=None):
 
 def test_agent_finds_an_abbreviation_and_changes_nothing(service, session, settings, llm):
     result = session(DAMAGED)
-    merge = {"operation": "merge_categories", "column": 1, "merges": [{"old": "İST", "new": "İstanbul"}]}
-    llm.calls(("propose_repair", merge | {"reason": "İST is short for İstanbul."}))
+    merges = [{"old": "İST", "new": "İstanbul"}]
+    llm.calls(("review_categories", REVIEWED[1] | {"merges": merges, "reason": "İST is short for İstanbul."}))
     llm.calls(FINISH)
     review(service, result, settings())
     assert result.mode == "agent"
@@ -43,19 +44,18 @@ def test_there_is_no_tool_that_changes_data():
 
 def test_bad_tool_calls_are_refused_and_reported(service, session, settings, llm):
     result = session(DAMAGED)
-    merge = {"operation": "merge_categories", "column": 1, "reason": "test"}
     llm.calls(
         ("apply_repair", {}),
-        ("propose_repair", merge | {"merges": [{"old": "Paris", "new": "İzmir"}]}),
-        ("propose_repair", merge | {"operation": "standardize_dates"}),
-        ("dismiss_finding", {"finding_id": "nope", "reason": "test"}),
+        ("review_categories", REVIEWED[1] | {"merges": [{"old": "Paris", "new": "İzmir"}]}),
+        ("review_categories", REVIEWED[1] | {"merges": [{"old": "İstanbul", "new": "İST"}]}),
+        ("not_a_problem", {"finding_id": "nope", "reason": "test"}),
         ("inspect_column", {"column": 99}),
         ("inspect_column", {"column": "x"}),
     )
-    llm.calls(FINISH)
+    llm.calls(REVIEWED, FINISH)
     review(service, result, settings())
     steps = [s for s in service.store.traces(result.id) if s["kind"] == "tool"]
-    assert [s["ok"] for s in steps] == [False] * 6 + [True]
+    assert [s["ok"] for s in steps] == [False] * 6 + [True, True]
     assert not any(f.source == "agent" for f in result.findings)
 
 
@@ -67,16 +67,70 @@ def test_missing_values_with_a_reason_are_dismissed_in_part(service, session, se
     gap = next(f for f in result.findings if f.problem == "missing_value")
     llm.calls(("run_check", {"check": "missing_by_category", "column": 2, "other_column": 1}))
     where = {"finding_id": gap.id, "where_column": 1, "where_values": ["Out"], "reason": "Not returned yet."}
-    llm.calls(("dismiss_finding", where), FINISH)
+    llm.calls(("not_a_problem", where), REVIEWED, FINISH)
     review(service, result, settings())
     assert gap.cells == [(5, 2)]
     assert '"value":"Out","rows":10,"empty":10' in service.store.traces(result.id)[2]["result"]
 
 
+def test_agent_cannot_finish_with_open_decisions(service, session, settings, llm):
+    rows = [f"A{i:03d};{['None', 'Vegan', 'Halal'][i % 3]}" for i in range(60)]
+    result = session(make_csv(rows, "id;diet"))
+    hint = next(f for f in result.findings if f.hint)
+    llm.calls(FINISH)
+    llm.calls(("not_a_problem", {"finding_id": hint.id, "reason": "None is an answer."}), REVIEWED, FINISH)
+    review(service, result, settings())
+    steps = [s for s in service.store.traces(result.id) if s["kind"] == "tool"]
+    assert not steps[0]["ok"] and hint.id in steps[0]["result"] and "[1]" in steps[0]["result"]
+    assert result.mode == "agent" and not any(f.active for f in result.findings)
+
+
+def test_values_the_rules_already_handle_are_skipped(service, session, settings, llm):
+    result = session(
+        orders(r3="S003;İST;103,50;04.04.2026", r5="S005;?;1,50;06.04.2026", r6="S006;ankara;1,50;07.04.2026")
+    )
+    merges = [{"old": "İST", "new": "İstanbul"}, {"old": "ankara", "new": "Ankara"}]
+    decision = {"column": 1, "merges": merges, "placeholders": ["?"], "reason": "Same places."}
+    llm.calls(("review_categories", decision), FINISH)
+    review(service, result, settings())
+    assert result.mode == "agent"
+    assert [f.cells for f in result.findings if f.source == "agent"] == [[(3, 1)]]
+
+
+def test_decisions_that_contradict_the_data_are_refused(service, session, settings, llm):
+    rows = [
+        f"L{i:03d};{'Out' if i % 3 == 0 else 'Back'};{'' if i % 3 == 0 or i == 5 else '2026-01-05'};" for i in range(90)
+    ]
+    rows = [r + ("call first" if i % 4 == 0 else "") for i, r in enumerate(rows)]
+    result = session(make_csv(rows, "id;state;returned;note"))
+    gap, note = [f for f in result.findings if f.hint and f.problem == "missing_value"]
+    llm.calls(
+        ("is_a_problem", {"finding_id": gap.id, "reason": "Empty."}),
+        ("is_a_problem", {"finding_id": note.id, "reason": "Empty."}),
+    )
+    llm.calls(("not_a_problem", {"finding_id": gap.id, "reason": "Not returned yet."}))
+    where = {"where_column": 1, "where_values": ["Back"]}
+    llm.calls(
+        ("is_a_problem", where | {"finding_id": gap.id, "reason": "Returned items need a date."}),
+        ("not_a_problem", {"finding_id": note.id, "reason": "Notes are optional."}),
+        *[
+            ("review_categories", REVIEWED[1] | {"column": c.index})
+            for c in result.columns["data"]
+            if c.kind == "category"
+        ],
+        FINISH,
+    )
+    review(service, result, settings())
+    steps = [s for s in service.store.traces(result.id) if s["kind"] == "tool"]
+    assert [s["ok"] for s in steps[:3]] == [False] * 3 and "Out" in steps[0]["result"]
+    assert result.mode == "agent"
+    assert [f.cells for f in result.findings if f.active] == [[(5, 2)]]
+
+
 def test_failure_keeps_rules_results_and_is_labelled(service, session, settings, llm):
     result = session(DAMAGED)
     before = [f.id for f in result.findings], [p.status for p in result.proposals]
-    llm.calls(("dismiss_finding", {"finding_id": result.findings[0].id, "reason": "test"}))
+    llm.calls(("not_a_problem", {"finding_id": result.findings[0].id, "reason": "test"}))
     llm.error(401, "bad key")
     review(service, result, settings())
     assert result.mode == "rules_fallback"
@@ -104,7 +158,7 @@ def test_errors_that_retrying_cannot_fix(service, session, settings, llm, status
 def test_short_limits_are_waited_out(service, session, settings, llm):
     result = session(DAMAGED)
     llm.error(429, "Too many requests per minute", **{"retry-after": "0.1"})
-    llm.calls(FINISH)
+    llm.calls(REVIEWED, FINISH)
     review(service, result, settings())
     assert result.mode == "agent"
     assert any("Trying again" in s.get("text", "") for s in service.store.traces(result.id))
@@ -120,7 +174,7 @@ def test_timeout_and_lost_connection(service, session, settings, llm, monkeypatc
 def test_next_model_is_used_when_a_quota_is_empty(service, session, settings, llm):
     result = session(DAMAGED)
     llm.error(429, "per day quota exceeded")
-    llm.calls(FINISH)
+    llm.calls(REVIEWED, FINISH)
     review(service, result, settings(llm_fallback_models="fake-b"))
     assert [r["model"] for r in llm.requests] == ["fake-a", "fake-b"]
     assert (result.mode, result.agent["models"]) == ("agent", ["fake-b"])
@@ -140,7 +194,7 @@ def test_endless_agent_is_stopped(service, session, settings, llm):
         llm.calls(("inspect_column", {"column": 1}))
     review(service, result, settings())
     assert (result.mode, result.agent["error_kind"]) == ("rules_fallback", "stopped")
-    assert len(llm.requests) == 8
+    assert len(llm.requests) == 10
 
 
 def test_no_key_means_no_agent(service, session, settings):
@@ -161,7 +215,8 @@ PRIVATE = make_csv(
 def test_only_what_was_shown_is_sent(service, session, settings, llm):
     result = session(PRIVATE)
     shown = Agent(service, settings()).preview(result)["messages"][0]["content"]
-    llm.calls(("inspect_column", {"column": 1}), ("inspect_column", {"column": 2}), FINISH)
+    llm.calls(("inspect_column", {"column": 1}), ("inspect_column", {"column": 2}))
+    llm.calls((REVIEWED[0], REVIEWED[1] | {"column": 4}), FINISH)
     review(service, result, settings())
     assert llm.requests[0]["messages"][1]["content"] == shown
     everything = json.dumps(llm.requests, ensure_ascii=False)

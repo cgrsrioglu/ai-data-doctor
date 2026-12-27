@@ -11,7 +11,7 @@ from .privacy import PrivacyGate, digest
 from .prompt import PROMPT_VERSION, SYSTEM_PROMPT
 from .tools import ToolBox, tool_schemas
 
-MAX_STEPS = 8  # LLM requests per sheet
+MAX_STEPS = 10  # LLM requests per sheet
 MAX_CALLS = 40  # tool calls per sheet
 MAX_TOKENS = 150_000  # input and output per sheet
 

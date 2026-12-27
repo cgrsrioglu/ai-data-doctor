@@ -98,8 +98,8 @@ def test_upload_to_download_with_ai_review(open_app, llm, tmp_path):
     shot(page, "2_findings")
     assert page.inner_text("#mode") == "Rules only"
 
-    merge = {"operation": "merge_categories", "column": 1, "merges": [{"old": "İST", "new": "İstanbul"}]}
-    llm.calls(("propose_repair", merge | {"reason": "İST is a common short form of İstanbul."}))
+    review = {"column": 1, "merges": [{"old": "İST", "new": "İstanbul"}], "placeholders": []}
+    llm.calls(("review_categories", review | {"reason": "İST is a common short form of İstanbul."}))
     llm.calls(("finish", {"summary": "One city is written in two ways."}))
     page.click("text=Start AI review")
     page.wait_for_selector("dialog pre")

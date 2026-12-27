@@ -74,6 +74,9 @@ class PrivacyGate:
         if finding.column is not None:
             info["column"] = finding.column
         evidence = finding.evidence
+        filled = len(self.table.df) - (self.columns[finding.column].missing if finding.column is not None else 0)
+        if finding.hint and finding.problem == Problem.DISGUISED_NULL:
+            info["share_of_filled_cells"] = f"{len(finding.cells) / max(filled, 1):.0%}"
         if finding.hint:
             info["needs_judgement"] = True
         for key in ("share", "usual_range", "median", "main_format", "reading", "tokens"):

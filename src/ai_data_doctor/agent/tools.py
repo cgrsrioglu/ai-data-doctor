@@ -6,9 +6,9 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from ..engine.detect import Column, _numbers, base_text
+from ..engine.detect import Column, _numbers, base_text, category_counts
 from ..engine.models import Finding, Problem
-from ..engine.repairs import RepairError, preview, risk_of
+from ..engine.repairs import RepairError
 from ..engine.table import is_empty
 from ..service import Service, Session, SessionError
 from .privacy import PrivacyGate, mask
@@ -60,31 +60,33 @@ class Merge(_Args):
     new: str
 
 
-class PreviewRepair(_Args):
-    """Show how many cells a repair would change, without proposing it."""
+class ReviewCategories(_Args):
+    """Give your decision about one category column. Required once for every column that has categories.
+    Use empty lists when nothing is wrong. Merges and placeholders become repairs that the user decides on."""
 
-    operation: Literal["merge_categories", "nulls_to_empty"]
     column: int
-    merges: list[Merge] | None = Field(None, description="For merge_categories: replace each old value with new")
-    tokens: list[str] | None = Field(None, description="For nulls_to_empty: placeholder values")
-
-
-class ProposeRepair(PreviewRepair):
-    """Report a problem and propose its repair. The user decides."""
-
+    merges: list[Merge] = Field(
+        max_length=60,
+        description="Values with the same meaning: replace each old value with new, the more frequent one",
+    )
+    placeholders: list[str] = Field(max_length=20, description="Values that only say that the answer is missing")
     reason: str = Reason
 
 
-class ConfirmHint(_Args):
-    """Turn a finding that needs judgement into a real finding."""
+class IsAProblem(_Args):
+    """Decide that the cells of a finding with needs_judgement are WRONG or missing and must be reported.
+    With where_column and where_values, only rows where that column has one of those values are reported, and
+    all other cells of the finding are accepted as correct."""
 
     finding_id: str
     reason: str = Reason
+    where_column: int | None = None
+    where_values: list[str] | None = None
 
 
-class DismissFinding(_Args):
-    """Mark a finding as not a problem. With where_column and where_values, only the cells in rows where
-    that column has one of those values are dismissed, and the rest of the finding stays."""
+class NotAProblem(_Args):
+    """Decide that the cells of a finding are CORRECT as they are. With where_column and where_values, this
+    applies only to rows where that column has one of those values, and the rest of the finding stays."""
 
     finding_id: str
     reason: str = Reason
@@ -102,7 +104,7 @@ class ReportOutliers(_Args):
 
 
 class Finish(_Args):
-    """End the review."""
+    """End the review. Refused while a decision is still open."""
 
     summary: str = Field(min_length=3, max_length=800)
 
@@ -112,10 +114,9 @@ TOOLS: dict[str, type[_Args]] = {
     "run_check": RunCheck,
     "test_key": TestKey,
     "recall_preferences": RecallPreferences,
-    "preview_repair": PreviewRepair,
-    "propose_repair": ProposeRepair,
-    "confirm_hint": ConfirmHint,
-    "dismiss_finding": DismissFinding,
+    "review_categories": ReviewCategories,
+    "is_a_problem": IsAProblem,
+    "not_a_problem": NotAProblem,
     "report_outliers": ReportOutliers,
     "finish": Finish,
 }
@@ -153,6 +154,7 @@ class ToolBox:
         self.service, self.session, self.gate = service, session, gate
         self.table, self.columns = gate.table, gate.columns
         self.finished: str | None = None
+        self.reviewed: set[int] = set()
 
     def call(self, name: str, raw: str) -> tuple[dict, str, bool]:
         """Run one tool call. Returns the arguments, the text for the model and whether it worked."""
@@ -193,25 +195,14 @@ class ToolBox:
         return shown
 
     def _finding(self, finding_id: str) -> Finding:
-        finding = self.session.finding(finding_id)
+        finding = next((f for f in self.session.findings if f.id == finding_id), None)
+        if finding is None:
+            raise ToolError("This finding does not exist or is already settled by your other decisions.")
         if finding.sheet != self.gate.sheet:
             raise ToolError("This finding belongs to another sheet.")
         if finding.dismissed_reason is not None:
             raise ToolError("This finding is already dismissed.")
         return finding
-
-    def _params(self, args: PreviewRepair) -> dict:
-        real = self._real_values(self._shared(args.column))
-        if args.operation == "merge_categories":
-            if not args.merges:
-                raise ToolError("merge_categories needs merges.")
-            return {"mapping": {real.get(m.old, m.old): real.get(m.new, m.new) for m in args.merges}}
-        if not args.tokens:
-            raise ToolError("nulls_to_empty needs tokens.")
-        missing = [t for t in args.tokens if t not in real]
-        if missing:
-            raise ToolError(f"These values do not exist in the column: {missing[:5]}")
-        return {"tokens": [real[t] for t in args.tokens]}
 
     # --- reading ---------------------------------------------------------------
 
@@ -261,35 +252,50 @@ class ToolBox:
 
     # --- suggesting ------------------------------------------------------------
 
-    def preview_repair(self, args: PreviewRepair) -> dict:
-        params = self._params(args)
-        table = self.session.tables[self.gate.sheet]
-        changes = preview(table, self.columns, args.operation, args.column, params)
-        return {
-            "cells": len(changes),
-            "risk": risk_of(args.operation, params, self.columns[args.column], table),
-        }
+    def review_categories(self, args: ReviewCategories) -> dict:
+        column = self._shared(args.column)
+        real, counts = self._real_values(column), category_counts(self.table, column.index)
+        wanted = [v for m in args.merges for v in (m.old, m.new)] + args.placeholders
+        if unknown := [v for v in wanted if v not in real]:
+            raise ToolError(f"These values do not exist in the column: {unknown[:5]}")
+        # Values that the rules already merge or empty are not needed again, so they are skipped, not refused.
+        handled: dict[str, str] = {}
+        emptied: set[str] = set()
+        for proposal in self.session.proposals:
+            if proposal.sheet == self.gate.sheet and proposal.column == column.index:
+                handled |= proposal.options[0].params.get("mapping", {})
+                emptied |= {base_text(t) for t in proposal.options[0].params.get("tokens", [])}
+        mapping = {}
+        for merge in args.merges:
+            old, new = real[merge.old], handled.get(real[merge.new], real[merge.new])
+            if old in handled or old == new:
+                continue
+            if counts[old] > counts[new]:
+                raise ToolError(f'"{merge.old}" occurs more often than "{merge.new}". Merge into the frequent value.')
+            mapping[old] = new
+        out: dict[str, Any] = {"reviewed": column.index}
+        for operation, params, name in (
+            ("merge_categories", {"mapping": mapping}, "merged"),
+            (
+                "nulls_to_empty",
+                {"tokens": [real[t] for t in args.placeholders if real[t] not in emptied]},
+                "placeholders",
+            ),
+        ):
+            if next(iter(params.values())):
+                finding, proposal = self.service.add_agent_repair(
+                    self.session, self.gate.sheet, operation, column.index, params, args.reason
+                )
+                out[name] = {"finding_id": finding.id, "cells": len(finding.cells), "risk": proposal.risk}
+        self.reviewed.add(column.index)
+        return out
 
-    def propose_repair(self, args: ProposeRepair) -> dict:
-        finding, proposal = self.service.add_agent_repair(
-            self.session, self.gate.sheet, args.operation, args.column, self._params(args), args.reason
-        )
-        return {"finding_id": finding.id, "cells": len(finding.cells), "risk": proposal.risk, "status": "for the user"}
-
-    def confirm_hint(self, args: ConfirmHint) -> dict:
-        finding = self._finding(args.finding_id)
-        if not finding.hint:
-            raise ToolError("This is already a finding. No confirmation is needed.")
-        self.service.confirm_hint(self.session, finding, args.reason)
-        return {"confirmed": finding.id, "cells": len(finding.cells)}
-
-    def dismiss_finding(self, args: DismissFinding) -> dict:
-        finding = self._finding(args.finding_id)
+    def _matching(self, finding: Finding, args: IsAProblem | NotAProblem) -> set[int] | None:
+        """Rows of the finding that meet the condition, or None when there is no condition."""
         if (args.where_column is None) != (not args.where_values):
             raise ToolError("Give both where_column and where_values, or neither.")
         if args.where_column is None:
-            self.service.dismiss(self.session, finding.id, args.reason)
-            return {"dismissed": finding.id, "cells": len(finding.cells)}
+            return None
         other = self._shared(args.where_column)
         real = self._real_values(other)
         wanted = {real.get(v, v) for v in args.where_values}
@@ -297,8 +303,63 @@ class ToolBox:
         rows = {r for r, _ in finding.cells if not is_empty(groups[r]) and base_text(str(groups[r])) in wanted}
         if not rows:
             raise ToolError("No cell of this finding matches that condition.")
+        return rows
+
+    def _explained_gaps(self, finding: Finding) -> dict[int, list[str]]:
+        """Categories whose rows are almost always empty in this column, which suggests a reason."""
+        out: dict[int, list[str]] = {}
+        gaps = {r for r, _ in finding.cells}
+        for other in self.columns:
+            if other.index == finding.column or not self.gate.shares_values(other):
+                continue
+            total, empty = Counter(), Counter()
+            for row, value in self.table.df[other.index].items():
+                if not is_empty(value):
+                    total[base_text(str(value))] += 1
+                    empty[base_text(str(value))] += row in gaps
+            names = [v for v, n in total.items() if n >= 5 and empty[v] >= 0.9 * n]
+            if names and sum(empty[v] for v in names) >= 0.5 * len(gaps):
+                out[other.index] = [mask(v) for v in names]
+        return out
+
+    def is_a_problem(self, args: IsAProblem) -> dict:
+        finding = self._finding(args.finding_id)
+        if not finding.hint:
+            raise ToolError("This is already reported as a problem. Nothing more is needed.")
+        rows = self._matching(finding, args)
+        if rows is None and finding.problem == Problem.MISSING:
+            # The decision must agree with what the data shows.
+            if explained := self._explained_gaps(finding):
+                raise ToolError(
+                    f"Most of these cells are empty for a reason. Column and values that explain them: {explained}. "
+                    "Report only the other rows by giving where_column and where_values, or call not_a_problem."
+                )
+            if len(finding.cells) > 0.5 * len(self.table.df):
+                raise ToolError("Most rows are empty here, so the column looks optional. Call not_a_problem.")
+        rest = {r for r, _ in finding.cells} - rows if rows is not None else set()
+        if rest:
+            self.service.dismiss_part(self.session, finding, rest, args.reason)
+        self.service.confirm_hint(self.session, finding, args.reason)
+        return {"reported_cells": len(finding.cells), "accepted_as_correct": len(rest)}
+
+    def not_a_problem(self, args: NotAProblem) -> dict:
+        finding = self._finding(args.finding_id)
+        rows = self._matching(finding, args)
+        if rows is None and finding.problem == Problem.MISSING:
+            # Real gaps must not disappear together with the gaps that have a reason.
+            for index, names in self._explained_gaps(finding).items():
+                groups = self.table.df[index]
+                rest = sum(mask(base_text(str(groups[r]))) not in names for r, _ in finding.cells)
+                if rest:
+                    raise ToolError(
+                        f"Column {index} with the values {names} explains only part of these empty cells. "
+                        f"{rest} others remain. Give where_column and where_values to decide about each part."
+                    )
+        if rows is None:
+            self.service.dismiss(self.session, finding.id, args.reason)
+            return {"accepted_as_correct": finding.id, "cells": len(finding.cells)}
         part = self.service.dismiss_part(self.session, finding, rows, args.reason)
-        return {"dismissed_cells": len(part.cells), "remaining_cells": len(finding.cells) if finding is not part else 0}
+        return {"accepted_cells": len(part.cells), "remaining_cells": len(finding.cells) if finding is not part else 0}
 
     def report_outliers(self, args: ReportOutliers) -> dict:
         column = self._column(args.column)
@@ -311,6 +372,15 @@ class ToolBox:
         return {"finding_id": finding.id, "cells": len(finding.cells)}
 
     def finish(self, args: Finish) -> dict:
+        open_findings = [
+            f.id for f in self.session.findings if f.sheet == self.gate.sheet and f.hint and not f.dismissed_reason
+        ]
+        open_columns = [c.index for c in self.columns if self.gate.shares_values(c) and c.index not in self.reviewed]
+        if open_findings or open_columns:
+            raise ToolError(
+                "Not finished. Decide with is_a_problem or not_a_problem: "
+                f"{open_findings or 'none left'}. Call review_categories for columns: {open_columns or 'none left'}."
+            )
         self.finished = args.summary
         return {"status": "done"}
 

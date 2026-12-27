@@ -46,6 +46,8 @@ def evaluate(service: Service, agent: Agent | None, case: Case) -> tuple[Counts,
     service.analyze(session)
     if agent:
         agent.start(session, agent.preview(session)["digest"], wait=True)
+        trace = json.dumps(service.store.traces(session.id), ensure_ascii=False, indent=1)
+        (WORK / f"trace_{case.spec.name}.json").write_text(trace, encoding="utf-8")
         if session.mode != "agent":
             raise Incomplete(session.agent["message"])
     found = {(r, c, str(f.problem)) for f in session.findings if f.active for r, c in f.cells}

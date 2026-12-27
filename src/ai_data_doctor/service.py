@@ -252,6 +252,12 @@ class Service:
                 table, columns, session.file_hash, finding, session.new_id("p"), operation, column,
                 [(label, params, True)], reason, source,
             )  # fmt: skip
+            covered = set(finding.cells)
+            session.findings = [
+                f
+                for f in session.findings
+                if not (f.hint and f.sheet == sheet and f.problem == finding.problem and covered.issuperset(f.cells))
+            ]
             session.findings.append(finding)
             session.proposals.append(proposal)
             return finding, proposal
