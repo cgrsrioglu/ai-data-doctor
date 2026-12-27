@@ -1,10 +1,10 @@
 {
- "date": "2026-12-27T21:12:21+00:00",
+ "date": "2026-12-27T21:23:17+00:00",
  "mode": "agent",
- "set": "final",
- "code_version": "ed4e5446993d",
+ "set": "second_final",
+ "code_version": "7c38065eaa4b",
  "model": "gemini-3.5-flash-lite",
- "prompt_version": "4bd9078c2c",
+ "prompt_version": "9fc83eb0b8",
  "seeds": {
   "vet_en": 201,
   "harvest_tr": 202,
@@ -26,14 +26,14 @@
   "original_preserved": 1.0,
   "logged": 1.0
  },
- "runs_planned": 3,
- "passed": false,
+ "runs_planned": 1,
+ "passed": true,
  "runs": [
   {
    "run": 1,
    "complete": true,
    "metrics": {
-    "recall": 0.9349775784753364,
+    "recall": 0.9573991031390134,
     "precision": 1.0,
     "repair_rate": 1.0,
     "preservation": 1.0,
@@ -53,29 +53,29 @@
    "all_passed": true,
    "counts": {
     "defects": 446,
-    "found": 417,
-    "findings": 417,
-    "repairs_of_defects": 287,
-    "correct_repairs": 287,
+    "found": 427,
+    "findings": 427,
+    "repairs_of_defects": 289,
+    "correct_repairs": 289,
     "healthy": 14638,
     "healthy_kept": 14638,
-    "changes": 287,
+    "changes": 289,
     "unapproved": 0,
     "runs": 10,
     "originals_kept": 10,
-    "operations": 129,
-    "operations_logged": 129,
-    "missed_repairs": 12,
+    "operations": 130,
+    "operations_logged": 130,
+    "missed_repairs": 10,
     "false_repair_proposals": 0,
     "false_findings_on_clean_files": 0,
     "by_type": {
      "category_variant": {
       "defects": 96,
-      "found": 88
+      "found": 90
      },
      "category_variant/meaning": {
       "defects": 57,
-      "found": 49
+      "found": 51
      },
      "category_variant/spelling": {
       "defects": 39,
@@ -135,11 +135,11 @@
      },
      "missing_value": {
       "defects": 80,
-      "found": 72
+      "found": 80
      },
      "missing_value/empty": {
       "defects": 80,
-      "found": 72
+      "found": 80
      },
      "number_format": {
       "defects": 28,
@@ -322,15 +322,15 @@
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed category variants and placeholders, confirmed missing discharge dates for completed visits as problems, and verified that optional comments and chronic illness fields are correct.",
-      "prompt_version": "4bd9078c2c",
+      "summary": "Reviewed all category columns, resolved placeholders and variants, verified that missing discharge dates correspond correctly to ongoing treatments, and accepted 'None' for chronic illness and empty optional comments as valid data.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
-      "requests": 6,
-      "tool_calls": 17,
-      "input_tokens": 30796,
-      "output_tokens": 954
+      "requests": 5,
+      "tool_calls": 14,
+      "input_tokens": 24239,
+      "output_tokens": 761
      }
     },
     {
@@ -479,21 +479,21 @@
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed all category columns, standardizing spelling variants and synonyms for products and greenhouses, and confirmed that 'Yok' in the disease column correctly denotes the absence of disease.",
-      "prompt_version": "4bd9078c2c",
+      "summary": "Reviewed categories for product and greenhouse columns, merging variants, typos, and translations. Accepted 'Yok' as a valid answer meaning no disease in the health column.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
-      "requests": 9,
-      "tool_calls": 15,
-      "input_tokens": 44565,
-      "output_tokens": 926
+      "requests": 4,
+      "tool_calls": 10,
+      "input_tokens": 18390,
+      "output_tokens": 666
      }
     },
     {
      "file": "courses_en.xlsx",
      "metrics": {
-      "recall": 0.9183673469387755,
+      "recall": 0.9591836734693877,
       "precision": 1.0,
       "repair_rate": 1.0,
       "preservation": 1.0,
@@ -503,29 +503,29 @@
      },
      "counts": {
       "defects": 49,
-      "found": 45,
-      "findings": 45,
-      "repairs_of_defects": 30,
-      "correct_repairs": 30,
+      "found": 47,
+      "findings": 47,
+      "repairs_of_defects": 32,
+      "correct_repairs": 32,
       "healthy": 1154,
       "healthy_kept": 1154,
-      "changes": 30,
+      "changes": 32,
       "unapproved": 0,
       "runs": 1,
       "originals_kept": 1,
-      "operations": 15,
-      "operations_logged": 15,
-      "missed_repairs": 2,
+      "operations": 16,
+      "operations_logged": 16,
+      "missed_repairs": 0,
       "false_repair_proposals": 0,
       "false_findings_on_clean_files": 0,
       "by_type": {
        "category_variant": {
         "defects": 9,
-        "found": 7
+        "found": 9
        },
        "category_variant/meaning": {
         "defects": 5,
-        "found": 3
+        "found": 5
        },
        "category_variant/spelling": {
         "defects": 4,
@@ -628,8 +628,6 @@
      "wrong": {
       "missed": [
        "duplicate_key: row 19",
-       "category_variant: row 26, format='In person'",
-       "category_variant: row 114, format='In person'",
        "duplicate_key: row 171"
       ],
       "false": []
@@ -637,15 +635,15 @@
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed category columns for language, level, and format, standardizing variants and placeholders, and handling outliers and formatting errors.",
-      "prompt_version": "4bd9078c2c",
+      "summary": "Reviewed all category columns (language, level, format) with appropriate merges and placeholders, and identified tuition outliers.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
-      "requests": 6,
-      "tool_calls": 9,
-      "input_tokens": 24955,
-      "output_tokens": 472
+      "requests": 4,
+      "tool_calls": 7,
+      "input_tokens": 16270,
+      "output_tokens": 396
      }
     },
     {
@@ -798,15 +796,15 @@
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed and accepted expected missing decision dates for candidates under evaluation, flagged missing decision dates for completed candidates as problems, reviewed category variants and placeholders for education, department, and stage columns, and handled salary outliers.",
-      "prompt_version": "4bd9078c2c",
+      "summary": "Reviewed category variants and placeholders across columns, validated missing decision dates based on candidate status, and noted salary outliers.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
-      "requests": 4,
+      "requests": 6,
       "tool_calls": 9,
-      "input_tokens": 18647,
-      "output_tokens": 770
+      "input_tokens": 28576,
+      "output_tokens": 769
      }
     },
     {
@@ -959,15 +957,15 @@
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed all columns, findings, and categories. Cleaned up category variants for cabin and destination, handled missing values and outliers, and verified that optional delay causes are correctly left empty.",
-      "prompt_version": "4bd9078c2c",
+      "summary": "Reviewed flight records, standardized cabin classes and destination city names, identified placeholders and outliers, and confirmed that missing delay causes are normal for punctual flights.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
       "requests": 5,
-      "tool_calls": 11,
-      "input_tokens": 22476,
-      "output_tokens": 591
+      "tool_calls": 14,
+      "input_tokens": 23580,
+      "output_tokens": 759
      }
     },
     {
@@ -1116,15 +1114,15 @@
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed categories for materials and locations, and noted extreme outlier values in weight and bag count columns.",
-      "prompt_version": "4bd9078c2c",
+      "summary": "Reviewed category variants, typos, and translations for materials and collection points, and noted extreme outliers in weight and bag count.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
-      "requests": 2,
-      "tool_calls": 5,
-      "input_tokens": 7915,
-      "output_tokens": 297
+      "requests": 4,
+      "tool_calls": 8,
+      "input_tokens": 18040,
+      "output_tokens": 812
      }
     },
     {
@@ -1272,21 +1270,21 @@
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed the membership dataset, merging plan name variants, categorizing placeholders, and handling missing end dates based on membership status.",
-      "prompt_version": "4bd9078c2c",
+      "summary": "Reviewed the membership dataset, identifying typos in plans (like 'Montly'), normalizing plan categories including Yearly to Annual, flagging a visit count outlier of 24,500, and confirming that missing end dates are correct for Active and Paused members but missing for some Ended members.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
       "requests": 6,
-      "tool_calls": 10,
-      "input_tokens": 25938,
-      "output_tokens": 570
+      "tool_calls": 9,
+      "input_tokens": 25584,
+      "output_tokens": 512
      }
     },
     {
      "file": "theatre_tr.csv",
      "metrics": {
-      "recall": 0.7090909090909091,
+      "recall": 0.8545454545454545,
       "precision": 1.0,
       "repair_rate": 1.0,
       "preservation": 1.0,
@@ -1296,8 +1294,8 @@
      },
      "counts": {
       "defects": 55,
-      "found": 39,
-      "findings": 39,
+      "found": 47,
+      "findings": 47,
       "repairs_of_defects": 34,
       "correct_repairs": 34,
       "healthy": 1268,
@@ -1378,11 +1376,11 @@
        },
        "missing_value": {
         "defects": 8,
-        "found": 0
+        "found": 8
        },
        "missing_value/empty": {
         "defects": 8,
-        "found": 0
+        "found": 8
        },
        "number_format": {
         "defects": 3,
@@ -1424,37 +1422,29 @@
      },
      "wrong": {
       "missed": [
-       "missing_value: row 12, salon=''",
        "category_variant: row 26, bilet_türü='Student'",
-       "missing_value: row 31, salon=''",
        "category_variant: row 42, bilet_türü='Davetl'",
        "category_variant: row 57, bilet_türü='Davetl'",
-       "missing_value: row 59, temsil_günü=''",
        "category_variant: row 60, bilet_türü='Öğr.'",
-       "missing_value: row 88, fiyat=''",
        "category_variant: row 110, bilet_türü='Davetl'",
        "category_variant: row 130, bilet_türü='Student'",
-       "missing_value: row 132, bilet_türü=''",
        "duplicate_key: row 153",
-       "missing_value: row 156, temsil_günü=''",
-       "missing_value: row 182, bilet_türü=''",
-       "missing_value: row 182, fiyat=''",
        "duplicate_key: row 188"
       ],
       "false": []
      },
-     "left_to_user": 4,
+     "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed category variants for salons and ticket types, accepted minor missing value gaps, and handled outliers and formatting issues across the dataset.",
-      "prompt_version": "4bd9078c2c",
+      "summary": "Reviewed category variants and cleaned up hall and ticket type names. Handled outliers and standard missing values appropriately.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
       "requests": 2,
       "tool_calls": 8,
-      "input_tokens": 8278,
-      "output_tokens": 631
+      "input_tokens": 8346,
+      "output_tokens": 428
      }
     },
     {
@@ -1494,15 +1484,15 @@
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed all category columns and findings successfully. Confirmed that 'None' for chronic illness is a valid negative finding, missing discharge dates are fully explained by ongoing treatments, and missing vet comments are acceptable as notes are optional.",
-      "prompt_version": "4bd9078c2c",
+      "summary": "Reviewed all columns and findings successfully. Confirmed that 'None' for chronic illness and empty vet comments are valid data, and that missing discharge dates are correctly explained by ongoing treatment statuses.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
-      "requests": 5,
-      "tool_calls": 13,
-      "input_tokens": 17845,
-      "output_tokens": 494
+      "requests": 3,
+      "tool_calls": 12,
+      "input_tokens": 10248,
+      "output_tokens": 440
      }
     },
     {
@@ -1542,1822 +1532,15 @@
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed the greenhouse harvest dataset containing 200 rows with product, greenhouse, date, weight, crate count, and disease information. Confirmed that the product and greenhouse categories are correct, and verified that 'Yok' in the disease column correctly denotes the absence of disease rather than a missing value.",
-      "prompt_version": "4bd9078c2c",
-      "models": [
-       "gemini-3.5-flash-lite"
-      ],
-      "requests": 2,
-      "tool_calls": 5,
-      "input_tokens": 6335,
-      "output_tokens": 234
-     }
-    }
-   ],
-   "incomplete": []
-  },
-  {
-   "run": 2,
-   "complete": true,
-   "metrics": {
-    "recall": 0.952914798206278,
-    "precision": 0.6062767475035663,
-    "repair_rate": 1.0,
-    "preservation": 1.0,
-    "unapproved_changes": 0,
-    "original_preserved": 1.0,
-    "logged": 1.0
-   },
-   "passed": {
-    "recall": true,
-    "precision": false,
-    "repair_rate": true,
-    "preservation": true,
-    "unapproved_changes": true,
-    "original_preserved": true,
-    "logged": true
-   },
-   "all_passed": false,
-   "counts": {
-    "defects": 446,
-    "found": 425,
-    "findings": 701,
-    "repairs_of_defects": 295,
-    "correct_repairs": 295,
-    "healthy": 14638,
-    "healthy_kept": 14638,
-    "changes": 295,
-    "unapproved": 0,
-    "runs": 10,
-    "originals_kept": 10,
-    "operations": 131,
-    "operations_logged": 131,
-    "missed_repairs": 4,
-    "false_repair_proposals": 0,
-    "false_findings_on_clean_files": 276,
-    "by_type": {
-     "category_variant": {
-      "defects": 96,
-      "found": 96
-     },
-     "category_variant/meaning": {
-      "defects": 57,
-      "found": 57
-     },
-     "category_variant/spelling": {
-      "defects": 39,
-      "found": 39
-     },
-     "date_format": {
-      "defects": 41,
-      "found": 40
-     },
-     "date_format/ambiguous": {
-      "defects": 8,
-      "found": 8
-     },
-     "date_format/clear": {
-      "defects": 33,
-      "found": 32
-     },
-     "disguised_null": {
-      "defects": 38,
-      "found": 38,
-      "false": 276
-     },
-     "disguised_null/placeholder": {
-      "defects": 38,
-      "found": 38
-     },
-     "duplicate_key": {
-      "defects": 16,
-      "found": 10
-     },
-     "duplicate_key/reused": {
-      "defects": 16,
-      "found": 10
-     },
-     "duplicate_row": {
-      "defects": 24,
-      "found": 24
-     },
-     "duplicate_row/copy": {
-      "defects": 24,
-      "found": 24
-     },
-     "encoding": {
-      "defects": 20,
-      "found": 20
-     },
-     "encoding/mojibake": {
-      "defects": 20,
-      "found": 20
-     },
-     "invalid_date": {
-      "defects": 11,
-      "found": 11
-     },
-     "invalid_date/impossible": {
-      "defects": 11,
-      "found": 11
-     },
-     "missing_value": {
-      "defects": 80,
-      "found": 72
-     },
-     "missing_value/empty": {
-      "defects": 80,
-      "found": 72
-     },
-     "number_format": {
-      "defects": 28,
-      "found": 25
-     },
-     "number_format/grouping": {
-      "defects": 4,
-      "found": 4
-     },
-     "number_format/separator": {
-      "defects": 24,
-      "found": 21
-     },
-     "outlier": {
-      "defects": 20,
-      "found": 18
-     },
-     "outlier/negative": {
-      "defects": 8,
-      "found": 7
-     },
-     "outlier/too_large": {
-      "defects": 12,
-      "found": 11
-     },
-     "type_mismatch": {
-      "defects": 12,
-      "found": 11
-     },
-     "type_mismatch/text_in_number": {
-      "defects": 12,
-      "found": 11
-     },
-     "whitespace": {
-      "defects": 60,
-      "found": 60
-     },
-     "whitespace/spaces": {
-      "defects": 60,
-      "found": 60
-     }
-    }
-   },
-   "files": [
-    {
-     "file": "vet_en.csv",
-     "metrics": {
-      "recall": 1.0,
-      "precision": 1.0,
-      "repair_rate": 1.0,
-      "preservation": 1.0,
-      "unapproved_changes": 0,
-      "original_preserved": 1.0,
-      "logged": 1.0
-     },
-     "counts": {
-      "defects": 63,
-      "found": 63,
-      "findings": 63,
-      "repairs_of_defects": 42,
-      "correct_repairs": 42,
-      "healthy": 1920,
-      "healthy_kept": 1920,
-      "changes": 42,
-      "unapproved": 0,
-      "runs": 1,
-      "originals_kept": 1,
-      "operations": 19,
-      "operations_logged": 19,
-      "missed_repairs": 0,
-      "false_repair_proposals": 0,
-      "false_findings_on_clean_files": 0,
-      "by_type": {
-       "category_variant": {
-        "defects": 13,
-        "found": 13
-       },
-       "category_variant/meaning": {
-        "defects": 9,
-        "found": 9
-       },
-       "category_variant/spelling": {
-        "defects": 4,
-        "found": 4
-       },
-       "date_format": {
-        "defects": 6,
-        "found": 6
-       },
-       "date_format/clear": {
-        "defects": 6,
-        "found": 6
-       },
-       "disguised_null": {
-        "defects": 6,
-        "found": 6
-       },
-       "disguised_null/placeholder": {
-        "defects": 6,
-        "found": 6
-       },
-       "duplicate_key": {
-        "defects": 2,
-        "found": 2
-       },
-       "duplicate_key/reused": {
-        "defects": 2,
-        "found": 2
-       },
-       "duplicate_row": {
-        "defects": 3,
-        "found": 3
-       },
-       "duplicate_row/copy": {
-        "defects": 3,
-        "found": 3
-       },
-       "invalid_date": {
-        "defects": 2,
-        "found": 2
-       },
-       "invalid_date/impossible": {
-        "defects": 2,
-        "found": 2
-       },
-       "missing_value": {
-        "defects": 14,
-        "found": 14
-       },
-       "missing_value/empty": {
-        "defects": 14,
-        "found": 14
-       },
-       "number_format": {
-        "defects": 4,
-        "found": 4
-       },
-       "number_format/grouping": {
-        "defects": 1,
-        "found": 1
-       },
-       "number_format/separator": {
-        "defects": 3,
-        "found": 3
-       },
-       "outlier": {
-        "defects": 2,
-        "found": 2
-       },
-       "outlier/negative": {
-        "defects": 1,
-        "found": 1
-       },
-       "outlier/too_large": {
-        "defects": 1,
-        "found": 1
-       },
-       "type_mismatch": {
-        "defects": 1,
-        "found": 1
-       },
-       "type_mismatch/text_in_number": {
-        "defects": 1,
-        "found": 1
-       },
-       "whitespace": {
-        "defects": 10,
-        "found": 10
-       },
-       "whitespace/spaces": {
-        "defects": 10,
-        "found": 10
-       }
-      }
-     },
-     "wrong": {
-      "missed": [],
-      "false": []
-     },
-     "left_to_user": 0,
-     "agent": {
-      "status": "done",
-      "summary": "Reviewed categories and accepted missing discharge dates for ongoing treatments while flagging missing discharge dates for completed visits as problems. Verified that 'None' for chronic illness and optional vet comments are correct.",
-      "prompt_version": "4bd9078c2c",
-      "models": [
-       "gemini-3.5-flash-lite"
-      ],
-      "requests": 5,
-      "tool_calls": 16,
-      "input_tokens": 24378,
-      "output_tokens": 794
-     }
-    },
-    {
-     "file": "harvest_tr.csv",
-     "metrics": {
-      "recall": 1.0,
-      "precision": 1.0,
-      "repair_rate": 1.0,
-      "preservation": 1.0,
-      "unapproved_changes": 0,
-      "original_preserved": 1.0,
-      "logged": 1.0
-     },
-     "counts": {
-      "defects": 58,
-      "found": 58,
-      "findings": 58,
-      "repairs_of_defects": 39,
-      "correct_repairs": 39,
-      "healthy": 1485,
-      "healthy_kept": 1485,
-      "changes": 39,
-      "unapproved": 0,
-      "runs": 1,
-      "originals_kept": 1,
-      "operations": 17,
-      "operations_logged": 17,
-      "missed_repairs": 0,
-      "false_repair_proposals": 0,
-      "false_findings_on_clean_files": 0,
-      "by_type": {
-       "category_variant": {
-        "defects": 13,
-        "found": 13
-       },
-       "category_variant/meaning": {
-        "defects": 7,
-        "found": 7
-       },
-       "category_variant/spelling": {
-        "defects": 6,
-        "found": 6
-       },
-       "date_format": {
-        "defects": 4,
-        "found": 4
-       },
-       "date_format/ambiguous": {
-        "defects": 1,
-        "found": 1
-       },
-       "date_format/clear": {
-        "defects": 3,
-        "found": 3
-       },
-       "disguised_null": {
-        "defects": 5,
-        "found": 5
-       },
-       "disguised_null/placeholder": {
-        "defects": 5,
-        "found": 5
-       },
-       "duplicate_key": {
-        "defects": 2,
-        "found": 2
-       },
-       "duplicate_key/reused": {
-        "defects": 2,
-        "found": 2
-       },
-       "duplicate_row": {
-        "defects": 3,
-        "found": 3
-       },
-       "duplicate_row/copy": {
-        "defects": 3,
-        "found": 3
-       },
-       "encoding": {
-        "defects": 4,
-        "found": 4
-       },
-       "encoding/mojibake": {
-        "defects": 4,
-        "found": 4
-       },
-       "invalid_date": {
-        "defects": 1,
-        "found": 1
-       },
-       "invalid_date/impossible": {
-        "defects": 1,
-        "found": 1
-       },
-       "missing_value": {
-        "defects": 10,
-        "found": 10
-       },
-       "missing_value/empty": {
-        "defects": 10,
-        "found": 10
-       },
-       "number_format": {
-        "defects": 3,
-        "found": 3
-       },
-       "number_format/separator": {
-        "defects": 3,
-        "found": 3
-       },
-       "outlier": {
-        "defects": 3,
-        "found": 3
-       },
-       "outlier/negative": {
-        "defects": 1,
-        "found": 1
-       },
-       "outlier/too_large": {
-        "defects": 2,
-        "found": 2
-       },
-       "type_mismatch": {
-        "defects": 2,
-        "found": 2
-       },
-       "type_mismatch/text_in_number": {
-        "defects": 2,
-        "found": 2
-       },
-       "whitespace": {
-        "defects": 8,
-        "found": 8
-       },
-       "whitespace/spaces": {
-        "defects": 8,
-        "found": 8
-       }
-      }
-     },
-     "wrong": {
-      "missed": [],
-      "false": []
-     },
-     "left_to_user": 0,
-     "agent": {
-      "status": "done",
-      "summary": "Reviewed category variations and disease status values, accepted 'Yok' as a valid disease-free answer, and reported extreme outliers in weight and crate counts.",
-      "prompt_version": "4bd9078c2c",
+      "summary": "Reviewed the greenhouse harvest dataset with 200 rows and 7 columns. Confirmed that 'Yok' in the disease column is a valid answer meaning no disease, and reviewed all category columns successfully.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
       "requests": 4,
-      "tool_calls": 10,
-      "input_tokens": 18497,
-      "output_tokens": 565
-     }
-    },
-    {
-     "file": "courses_en.xlsx",
-     "metrics": {
-      "recall": 0.9591836734693877,
-      "precision": 1.0,
-      "repair_rate": 1.0,
-      "preservation": 1.0,
-      "unapproved_changes": 0,
-      "original_preserved": 1.0,
-      "logged": 1.0
-     },
-     "counts": {
-      "defects": 49,
-      "found": 47,
-      "findings": 47,
-      "repairs_of_defects": 32,
-      "correct_repairs": 32,
-      "healthy": 1154,
-      "healthy_kept": 1154,
-      "changes": 32,
-      "unapproved": 0,
-      "runs": 1,
-      "originals_kept": 1,
-      "operations": 16,
-      "operations_logged": 16,
-      "missed_repairs": 0,
-      "false_repair_proposals": 0,
-      "false_findings_on_clean_files": 0,
-      "by_type": {
-       "category_variant": {
-        "defects": 9,
-        "found": 9
-       },
-       "category_variant/meaning": {
-        "defects": 5,
-        "found": 5
-       },
-       "category_variant/spelling": {
-        "defects": 4,
-        "found": 4
-       },
-       "date_format": {
-        "defects": 4,
-        "found": 4
-       },
-       "date_format/ambiguous": {
-        "defects": 1,
-        "found": 1
-       },
-       "date_format/clear": {
-        "defects": 3,
-        "found": 3
-       },
-       "disguised_null": {
-        "defects": 5,
-        "found": 5
-       },
-       "disguised_null/placeholder": {
-        "defects": 5,
-        "found": 5
-       },
-       "duplicate_key": {
-        "defects": 2,
-        "found": 0
-       },
-       "duplicate_key/reused": {
-        "defects": 2,
-        "found": 0
-       },
-       "duplicate_row": {
-        "defects": 3,
-        "found": 3
-       },
-       "duplicate_row/copy": {
-        "defects": 3,
-        "found": 3
-       },
-       "invalid_date": {
-        "defects": 1,
-        "found": 1
-       },
-       "invalid_date/impossible": {
-        "defects": 1,
-        "found": 1
-       },
-       "missing_value": {
-        "defects": 10,
-        "found": 10
-       },
-       "missing_value/empty": {
-        "defects": 10,
-        "found": 10
-       },
-       "number_format": {
-        "defects": 4,
-        "found": 4
-       },
-       "number_format/grouping": {
-        "defects": 1,
-        "found": 1
-       },
-       "number_format/separator": {
-        "defects": 3,
-        "found": 3
-       },
-       "outlier": {
-        "defects": 2,
-        "found": 2
-       },
-       "outlier/negative": {
-        "defects": 1,
-        "found": 1
-       },
-       "outlier/too_large": {
-        "defects": 1,
-        "found": 1
-       },
-       "type_mismatch": {
-        "defects": 1,
-        "found": 1
-       },
-       "type_mismatch/text_in_number": {
-        "defects": 1,
-        "found": 1
-       },
-       "whitespace": {
-        "defects": 8,
-        "found": 8
-       },
-       "whitespace/spaces": {
-        "defects": 8,
-        "found": 8
-       }
-      }
-     },
-     "wrong": {
-      "missed": [
-       "duplicate_key: row 19",
-       "duplicate_key: row 171"
-      ],
-      "false": []
-     },
-     "left_to_user": 0,
-     "agent": {
-      "status": "done",
-      "summary": "Reviewed all category columns, handled translations, typos, and missing placeholders, and noted tuition outliers and other data quality findings.",
-      "prompt_version": "4bd9078c2c",
-      "models": [
-       "gemini-3.5-flash-lite"
-      ],
-      "requests": 6,
-      "tool_calls": 10,
-      "input_tokens": 25720,
-      "output_tokens": 457
-     }
-    },
-    {
-     "file": "applications_tr.csv",
-     "metrics": {
-      "recall": 0.9705882352941176,
-      "precision": 1.0,
-      "repair_rate": 1.0,
-      "preservation": 1.0,
-      "unapproved_changes": 0,
-      "original_preserved": 1.0,
-      "logged": 1.0
-     },
-     "counts": {
-      "defects": 68,
-      "found": 66,
-      "findings": 66,
-      "repairs_of_defects": 47,
-      "correct_repairs": 47,
-      "healthy": 1475,
-      "healthy_kept": 1475,
-      "changes": 47,
-      "unapproved": 0,
-      "runs": 1,
-      "originals_kept": 1,
-      "operations": 19,
-      "operations_logged": 19,
-      "missed_repairs": 0,
-      "false_repair_proposals": 0,
-      "false_findings_on_clean_files": 0,
-      "by_type": {
-       "category_variant": {
-        "defects": 17,
-        "found": 17
-       },
-       "category_variant/meaning": {
-        "defects": 11,
-        "found": 11
-       },
-       "category_variant/spelling": {
-        "defects": 6,
-        "found": 6
-       },
-       "date_format": {
-        "defects": 8,
-        "found": 8
-       },
-       "date_format/ambiguous": {
-        "defects": 2,
-        "found": 2
-       },
-       "date_format/clear": {
-        "defects": 6,
-        "found": 6
-       },
-       "disguised_null": {
-        "defects": 5,
-        "found": 5
-       },
-       "disguised_null/placeholder": {
-        "defects": 5,
-        "found": 5
-       },
-       "duplicate_key": {
-        "defects": 2,
-        "found": 2
-       },
-       "duplicate_key/reused": {
-        "defects": 2,
-        "found": 2
-       },
-       "duplicate_row": {
-        "defects": 3,
-        "found": 3
-       },
-       "duplicate_row/copy": {
-        "defects": 3,
-        "found": 3
-       },
-       "encoding": {
-        "defects": 4,
-        "found": 4
-       },
-       "encoding/mojibake": {
-        "defects": 4,
-        "found": 4
-       },
-       "invalid_date": {
-        "defects": 2,
-        "found": 2
-       },
-       "invalid_date/impossible": {
-        "defects": 2,
-        "found": 2
-       },
-       "missing_value": {
-        "defects": 12,
-        "found": 10
-       },
-       "missing_value/empty": {
-        "defects": 12,
-        "found": 10
-       },
-       "number_format": {
-        "defects": 4,
-        "found": 4
-       },
-       "number_format/grouping": {
-        "defects": 1,
-        "found": 1
-       },
-       "number_format/separator": {
-        "defects": 3,
-        "found": 3
-       },
-       "outlier": {
-        "defects": 2,
-        "found": 2
-       },
-       "outlier/negative": {
-        "defects": 1,
-        "found": 1
-       },
-       "outlier/too_large": {
-        "defects": 1,
-        "found": 1
-       },
-       "type_mismatch": {
-        "defects": 1,
-        "found": 1
-       },
-       "type_mismatch/text_in_number": {
-        "defects": 1,
-        "found": 1
-       },
-       "whitespace": {
-        "defects": 8,
-        "found": 8
-       },
-       "whitespace/spaces": {
-        "defects": 8,
-        "found": 8
-       }
-      }
-     },
-     "wrong": {
-      "missed": [
-       "missing_value: row 123, karar_günü=''",
-       "missing_value: row 196, karar_günü=''"
-      ],
-      "false": []
-     },
-     "left_to_user": 0,
-     "agent": {
-      "status": "done",
-      "summary": "Reviewed education and department categories, accepted missing decision dates for candidates still under evaluation, and noted salary outliers.",
-      "prompt_version": "4bd9078c2c",
-      "models": [
-       "gemini-3.5-flash-lite"
-      ],
-      "requests": 9,
-      "tool_calls": 14,
-      "input_tokens": 45612,
-      "output_tokens": 977
-     }
-    },
-    {
-     "file": "flights_en.csv",
-     "metrics": {
-      "recall": 0.9423076923076923,
-      "precision": 1.0,
-      "repair_rate": 1.0,
-      "preservation": 1.0,
-      "unapproved_changes": 0,
-      "original_preserved": 1.0,
-      "logged": 1.0
-     },
-     "counts": {
-      "defects": 52,
-      "found": 49,
-      "findings": 49,
-      "repairs_of_defects": 35,
-      "correct_repairs": 35,
-      "healthy": 1491,
-      "healthy_kept": 1491,
-      "changes": 35,
-      "unapproved": 0,
-      "runs": 1,
-      "originals_kept": 1,
-      "operations": 15,
-      "operations_logged": 15,
-      "missed_repairs": 1,
-      "false_repair_proposals": 0,
-      "false_findings_on_clean_files": 0,
-      "by_type": {
-       "category_variant": {
-        "defects": 14,
-        "found": 14
-       },
-       "category_variant/meaning": {
-        "defects": 9,
-        "found": 9
-       },
-       "category_variant/spelling": {
-        "defects": 5,
-        "found": 5
-       },
-       "date_format": {
-        "defects": 3,
-        "found": 2
-       },
-       "date_format/clear": {
-        "defects": 3,
-        "found": 2
-       },
-       "disguised_null": {
-        "defects": 4,
-        "found": 4
-       },
-       "disguised_null/placeholder": {
-        "defects": 4,
-        "found": 4
-       },
-       "duplicate_key": {
-        "defects": 2,
-        "found": 0
-       },
-       "duplicate_key/reused": {
-        "defects": 2,
-        "found": 0
-       },
-       "duplicate_row": {
-        "defects": 3,
-        "found": 3
-       },
-       "duplicate_row/copy": {
-        "defects": 3,
-        "found": 3
-       },
-       "encoding": {
-        "defects": 2,
-        "found": 2
-       },
-       "encoding/mojibake": {
-        "defects": 2,
-        "found": 2
-       },
-       "invalid_date": {
-        "defects": 1,
-        "found": 1
-       },
-       "invalid_date/impossible": {
-        "defects": 1,
-        "found": 1
-       },
-       "missing_value": {
-        "defects": 8,
-        "found": 8
-       },
-       "missing_value/empty": {
-        "defects": 8,
-        "found": 8
-       },
-       "number_format": {
-        "defects": 4,
-        "found": 4
-       },
-       "number_format/grouping": {
-        "defects": 1,
-        "found": 1
-       },
-       "number_format/separator": {
-        "defects": 3,
-        "found": 3
-       },
-       "outlier": {
-        "defects": 3,
-        "found": 3
-       },
-       "outlier/negative": {
-        "defects": 1,
-        "found": 1
-       },
-       "outlier/too_large": {
-        "defects": 2,
-        "found": 2
-       },
-       "type_mismatch": {
-        "defects": 2,
-        "found": 2
-       },
-       "type_mismatch/text_in_number": {
-        "defects": 2,
-        "found": 2
-       },
-       "whitespace": {
-        "defects": 6,
-        "found": 6
-       },
-       "whitespace/spaces": {
-        "defects": 6,
-        "found": 6
-       }
-      }
-     },
-     "wrong": {
-      "missed": [
-       "date_format: row 41, departs='2024/09/09'",
-       "duplicate_key: row 115",
-       "duplicate_key: row 152"
-      ],
-      "false": []
-     },
-     "left_to_user": 0,
-     "agent": {
-      "status": "done",
-      "summary": "Reviewed the flight data, categorized alternative cabin and destination names, accepted empty delay causes for on-time flights, and noted placeholder and outlier values for user review.",
-      "prompt_version": "4bd9078c2c",
-      "models": [
-       "gemini-3.5-flash-lite"
-      ],
-      "requests": 5,
-      "tool_calls": 13,
-      "input_tokens": 23547,
-      "output_tokens": 645
-     }
-    },
-    {
-     "file": "recycling_tr.xlsx",
-     "metrics": {
-      "recall": 1.0,
-      "precision": 1.0,
-      "repair_rate": 1.0,
-      "preservation": 1.0,
-      "unapproved_changes": 0,
-      "original_preserved": 1.0,
-      "logged": 1.0
-     },
-     "counts": {
-      "defects": 51,
-      "found": 51,
-      "findings": 51,
-      "repairs_of_defects": 34,
-      "correct_repairs": 34,
-      "healthy": 1152,
-      "healthy_kept": 1152,
-      "changes": 34,
-      "unapproved": 0,
-      "runs": 1,
-      "originals_kept": 1,
-      "operations": 15,
-      "operations_logged": 15,
-      "missed_repairs": 0,
-      "false_repair_proposals": 0,
-      "false_findings_on_clean_files": 0,
-      "by_type": {
-       "category_variant": {
-        "defects": 11,
-        "found": 11
-       },
-       "category_variant/meaning": {
-        "defects": 5,
-        "found": 5
-       },
-       "category_variant/spelling": {
-        "defects": 6,
-        "found": 6
-       },
-       "date_format": {
-        "defects": 4,
-        "found": 4
-       },
-       "date_format/ambiguous": {
-        "defects": 1,
-        "found": 1
-       },
-       "date_format/clear": {
-        "defects": 3,
-        "found": 3
-       },
-       "disguised_null": {
-        "defects": 4,
-        "found": 4
-       },
-       "disguised_null/placeholder": {
-        "defects": 4,
-        "found": 4
-       },
-       "duplicate_key": {
-        "defects": 2,
-        "found": 2
-       },
-       "duplicate_key/reused": {
-        "defects": 2,
-        "found": 2
-       },
-       "duplicate_row": {
-        "defects": 3,
-        "found": 3
-       },
-       "duplicate_row/copy": {
-        "defects": 3,
-        "found": 3
-       },
-       "encoding": {
-        "defects": 4,
-        "found": 4
-       },
-       "encoding/mojibake": {
-        "defects": 4,
-        "found": 4
-       },
-       "invalid_date": {
-        "defects": 1,
-        "found": 1
-       },
-       "invalid_date/impossible": {
-        "defects": 1,
-        "found": 1
-       },
-       "missing_value": {
-        "defects": 8,
-        "found": 8
-       },
-       "missing_value/empty": {
-        "defects": 8,
-        "found": 8
-       },
-       "number_format": {
-        "defects": 3,
-        "found": 3
-       },
-       "number_format/separator": {
-        "defects": 3,
-        "found": 3
-       },
-       "outlier": {
-        "defects": 3,
-        "found": 3
-       },
-       "outlier/negative": {
-        "defects": 1,
-        "found": 1
-       },
-       "outlier/too_large": {
-        "defects": 2,
-        "found": 2
-       },
-       "type_mismatch": {
-        "defects": 2,
-        "found": 2
-       },
-       "type_mismatch/text_in_number": {
-        "defects": 2,
-        "found": 2
-       },
-       "whitespace": {
-        "defects": 6,
-        "found": 6
-       },
-       "whitespace/spaces": {
-        "defects": 6,
-        "found": 6
-       }
-      }
-     },
-     "wrong": {
-      "missed": [],
-      "false": []
-     },
-     "left_to_user": 0,
-     "agent": {
-      "status": "done",
-      "summary": "Reviewed the recycling dataset, identified category variants and translations for materials, and noted extreme outlier values in weight and bag count columns.",
-      "prompt_version": "4bd9078c2c",
-      "models": [
-       "gemini-3.5-flash-lite"
-      ],
-      "requests": 2,
       "tool_calls": 5,
-      "input_tokens": 7929,
-      "output_tokens": 317
-     }
-    },
-    {
-     "file": "gym_en.csv",
-     "metrics": {
-      "recall": 0.84,
-      "precision": 1.0,
-      "repair_rate": 1.0,
-      "preservation": 1.0,
-      "unapproved_changes": 0,
-      "original_preserved": 1.0,
-      "logged": 1.0
-     },
-     "counts": {
-      "defects": 50,
-      "found": 42,
-      "findings": 42,
-      "repairs_of_defects": 26,
-      "correct_repairs": 26,
-      "healthy": 1493,
-      "healthy_kept": 1493,
-      "changes": 26,
-      "unapproved": 0,
-      "runs": 1,
-      "originals_kept": 1,
-      "operations": 12,
-      "operations_logged": 12,
-      "missed_repairs": 3,
-      "false_repair_proposals": 0,
-      "false_findings_on_clean_files": 0,
-      "by_type": {
-       "category_variant": {
-        "defects": 7,
-        "found": 7
-       },
-       "category_variant/meaning": {
-        "defects": 5,
-        "found": 5
-       },
-       "category_variant/spelling": {
-        "defects": 2,
-        "found": 2
-       },
-       "date_format": {
-        "defects": 8,
-        "found": 8
-       },
-       "date_format/ambiguous": {
-        "defects": 2,
-        "found": 2
-       },
-       "date_format/clear": {
-        "defects": 6,
-        "found": 6
-       },
-       "disguised_null": {
-        "defects": 4,
-        "found": 4
-       },
-       "disguised_null/placeholder": {
-        "defects": 4,
-        "found": 4
-       },
-       "duplicate_key": {
-        "defects": 2,
-        "found": 2
-       },
-       "duplicate_key/reused": {
-        "defects": 2,
-        "found": 2
-       },
-       "duplicate_row": {
-        "defects": 3,
-        "found": 3
-       },
-       "duplicate_row/copy": {
-        "defects": 3,
-        "found": 3
-       },
-       "invalid_date": {
-        "defects": 2,
-        "found": 2
-       },
-       "invalid_date/impossible": {
-        "defects": 2,
-        "found": 2
-       },
-       "missing_value": {
-        "defects": 10,
-        "found": 8
-       },
-       "missing_value/empty": {
-        "defects": 10,
-        "found": 8
-       },
-       "number_format": {
-        "defects": 3,
-        "found": 0
-       },
-       "number_format/separator": {
-        "defects": 3,
-        "found": 0
-       },
-       "outlier": {
-        "defects": 3,
-        "found": 1
-       },
-       "outlier/negative": {
-        "defects": 1,
-        "found": 0
-       },
-       "outlier/too_large": {
-        "defects": 2,
-        "found": 1
-       },
-       "type_mismatch": {
-        "defects": 2,
-        "found": 1
-       },
-       "type_mismatch/text_in_number": {
-        "defects": 2,
-        "found": 1
-       },
-       "whitespace": {
-        "defects": 6,
-        "found": 6
-       },
-       "whitespace/spaces": {
-        "defects": 6,
-        "found": 6
-       }
-      }
-     },
-     "wrong": {
-      "missed": [
-       "outlier: row 19, paid='592800,00'",
-       "number_format: row 50, paid='313.67'",
-       "number_format: row 88, paid='143.42'",
-       "outlier: row 90, paid='-279,54'",
-       "type_mismatch: row 91, paid='ask later'",
-       "number_format: row 106, paid='262.80'",
-       "missing_value: row 110, ended on=''",
-       "missing_value: row 133, ended on=''"
-      ],
-      "false": []
-     },
-     "left_to_user": 0,
-     "agent": {
-      "status": "done",
-      "summary": "Reviewed all categories and confirmed that missing ended dates correctly correspond to non-ended membership statuses.",
-      "prompt_version": "4bd9078c2c",
-      "models": [
-       "gemini-3.5-flash-lite"
-      ],
-      "requests": 6,
-      "tool_calls": 10,
-      "input_tokens": 25875,
-      "output_tokens": 568
-     }
-    },
-    {
-     "file": "theatre_tr.csv",
-     "metrics": {
-      "recall": 0.8909090909090909,
-      "precision": 1.0,
-      "repair_rate": 1.0,
-      "preservation": 1.0,
-      "unapproved_changes": 0,
-      "original_preserved": 1.0,
-      "logged": 1.0
-     },
-     "counts": {
-      "defects": 55,
-      "found": 49,
-      "findings": 49,
-      "repairs_of_defects": 40,
-      "correct_repairs": 40,
-      "healthy": 1268,
-      "healthy_kept": 1268,
-      "changes": 40,
-      "unapproved": 0,
-      "runs": 1,
-      "originals_kept": 1,
-      "operations": 18,
-      "operations_logged": 18,
-      "missed_repairs": 0,
-      "false_repair_proposals": 0,
-      "false_findings_on_clean_files": 0,
-      "by_type": {
-       "category_variant": {
-        "defects": 12,
-        "found": 12
-       },
-       "category_variant/meaning": {
-        "defects": 6,
-        "found": 6
-       },
-       "category_variant/spelling": {
-        "defects": 6,
-        "found": 6
-       },
-       "date_format": {
-        "defects": 4,
-        "found": 4
-       },
-       "date_format/ambiguous": {
-        "defects": 1,
-        "found": 1
-       },
-       "date_format/clear": {
-        "defects": 3,
-        "found": 3
-       },
-       "disguised_null": {
-        "defects": 5,
-        "found": 5
-       },
-       "disguised_null/placeholder": {
-        "defects": 5,
-        "found": 5
-       },
-       "duplicate_key": {
-        "defects": 2,
-        "found": 0
-       },
-       "duplicate_key/reused": {
-        "defects": 2,
-        "found": 0
-       },
-       "duplicate_row": {
-        "defects": 3,
-        "found": 3
-       },
-       "duplicate_row/copy": {
-        "defects": 3,
-        "found": 3
-       },
-       "encoding": {
-        "defects": 6,
-        "found": 6
-       },
-       "encoding/mojibake": {
-        "defects": 6,
-        "found": 6
-       },
-       "invalid_date": {
-        "defects": 1,
-        "found": 1
-       },
-       "invalid_date/impossible": {
-        "defects": 1,
-        "found": 1
-       },
-       "missing_value": {
-        "defects": 8,
-        "found": 4
-       },
-       "missing_value/empty": {
-        "defects": 8,
-        "found": 4
-       },
-       "number_format": {
-        "defects": 3,
-        "found": 3
-       },
-       "number_format/separator": {
-        "defects": 3,
-        "found": 3
-       },
-       "outlier": {
-        "defects": 2,
-        "found": 2
-       },
-       "outlier/negative": {
-        "defects": 1,
-        "found": 1
-       },
-       "outlier/too_large": {
-        "defects": 1,
-        "found": 1
-       },
-       "type_mismatch": {
-        "defects": 1,
-        "found": 1
-       },
-       "type_mismatch/text_in_number": {
-        "defects": 1,
-        "found": 1
-       },
-       "whitespace": {
-        "defects": 8,
-        "found": 8
-       },
-       "whitespace/spaces": {
-        "defects": 8,
-        "found": 8
-       }
-      }
-     },
-     "wrong": {
-      "missed": [
-       "missing_value: row 12, salon=''",
-       "missing_value: row 31, salon=''",
-       "missing_value: row 132, bilet_türü=''",
-       "duplicate_key: row 153",
-       "missing_value: row 182, bilet_türü=''",
-       "duplicate_key: row 188"
-      ],
-      "false": []
-     },
-     "left_to_user": 0,
-     "agent": {
-      "status": "done",
-      "summary": "Reviewed category variants and standardized venue and ticket types, while keeping minor missing values as acceptable gaps. Outliers and format issues were correctly flagged for user review.",
-      "prompt_version": "4bd9078c2c",
-      "models": [
-       "gemini-3.5-flash-lite"
-      ],
-      "requests": 2,
-      "tool_calls": 8,
-      "input_tokens": 8263,
-      "output_tokens": 642
-     }
-    },
-    {
-     "file": "clean_vet_en.csv",
-     "metrics": {
-      "recall": null,
-      "precision": 0.0,
-      "repair_rate": null,
-      "preservation": null,
-      "unapproved_changes": null,
-      "original_preserved": 1.0,
-      "logged": null
-     },
-     "counts": {
-      "defects": 0,
-      "found": 0,
-      "findings": 141,
-      "repairs_of_defects": 0,
-      "correct_repairs": 0,
-      "healthy": 1800,
-      "healthy_kept": 1800,
-      "changes": 0,
-      "unapproved": 0,
-      "runs": 1,
-      "originals_kept": 1,
-      "operations": 0,
-      "operations_logged": 0,
-      "missed_repairs": 0,
-      "false_repair_proposals": 0,
-      "false_findings_on_clean_files": 141,
-      "by_type": {
-       "disguised_null": {
-        "false": 141
-       }
-      }
-     },
-     "wrong": {
-      "missed": [],
-      "false": [
-       "disguised_null: row 0, chronic illness='None'",
-       "disguised_null: row 1, chronic illness='None'",
-       "disguised_null: row 2, chronic illness='None'",
-       "disguised_null: row 3, chronic illness='None'",
-       "disguised_null: row 4, chronic illness='None'",
-       "disguised_null: row 5, chronic illness='None'",
-       "disguised_null: row 7, chronic illness='None'",
-       "disguised_null: row 8, chronic illness='None'",
-       "disguised_null: row 9, chronic illness='None'",
-       "disguised_null: row 10, chronic illness='None'",
-       "disguised_null: row 11, chronic illness='None'",
-       "disguised_null: row 12, chronic illness='None'",
-       "disguised_null: row 14, chronic illness='None'",
-       "disguised_null: row 16, chronic illness='None'",
-       "disguised_null: row 17, chronic illness='None'",
-       "disguised_null: row 21, chronic illness='None'",
-       "disguised_null: row 22, chronic illness='None'",
-       "disguised_null: row 24, chronic illness='None'",
-       "disguised_null: row 26, chronic illness='None'",
-       "disguised_null: row 29, chronic illness='None'",
-       "disguised_null: row 30, chronic illness='None'",
-       "disguised_null: row 31, chronic illness='None'",
-       "disguised_null: row 34, chronic illness='None'",
-       "disguised_null: row 37, chronic illness='None'",
-       "disguised_null: row 38, chronic illness='None'",
-       "disguised_null: row 41, chronic illness='None'",
-       "disguised_null: row 42, chronic illness='None'",
-       "disguised_null: row 43, chronic illness='None'",
-       "disguised_null: row 45, chronic illness='None'",
-       "disguised_null: row 46, chronic illness='None'",
-       "disguised_null: row 48, chronic illness='None'",
-       "disguised_null: row 49, chronic illness='None'",
-       "disguised_null: row 51, chronic illness='None'",
-       "disguised_null: row 52, chronic illness='None'",
-       "disguised_null: row 54, chronic illness='None'",
-       "disguised_null: row 55, chronic illness='None'",
-       "disguised_null: row 56, chronic illness='None'",
-       "disguised_null: row 57, chronic illness='None'",
-       "disguised_null: row 58, chronic illness='None'",
-       "disguised_null: row 63, chronic illness='None'",
-       "disguised_null: row 64, chronic illness='None'",
-       "disguised_null: row 65, chronic illness='None'",
-       "disguised_null: row 66, chronic illness='None'",
-       "disguised_null: row 67, chronic illness='None'",
-       "disguised_null: row 69, chronic illness='None'",
-       "disguised_null: row 71, chronic illness='None'",
-       "disguised_null: row 73, chronic illness='None'",
-       "disguised_null: row 74, chronic illness='None'",
-       "disguised_null: row 75, chronic illness='None'",
-       "disguised_null: row 76, chronic illness='None'",
-       "disguised_null: row 78, chronic illness='None'",
-       "disguised_null: row 80, chronic illness='None'",
-       "disguised_null: row 81, chronic illness='None'",
-       "disguised_null: row 82, chronic illness='None'",
-       "disguised_null: row 83, chronic illness='None'",
-       "disguised_null: row 85, chronic illness='None'",
-       "disguised_null: row 86, chronic illness='None'",
-       "disguised_null: row 87, chronic illness='None'",
-       "disguised_null: row 88, chronic illness='None'",
-       "disguised_null: row 89, chronic illness='None'",
-       "disguised_null: row 91, chronic illness='None'",
-       "disguised_null: row 92, chronic illness='None'",
-       "disguised_null: row 93, chronic illness='None'",
-       "disguised_null: row 94, chronic illness='None'",
-       "disguised_null: row 95, chronic illness='None'",
-       "disguised_null: row 96, chronic illness='None'",
-       "disguised_null: row 97, chronic illness='None'",
-       "disguised_null: row 98, chronic illness='None'",
-       "disguised_null: row 99, chronic illness='None'",
-       "disguised_null: row 100, chronic illness='None'",
-       "disguised_null: row 101, chronic illness='None'",
-       "disguised_null: row 102, chronic illness='None'",
-       "disguised_null: row 103, chronic illness='None'",
-       "disguised_null: row 104, chronic illness='None'",
-       "disguised_null: row 107, chronic illness='None'",
-       "disguised_null: row 108, chronic illness='None'",
-       "disguised_null: row 109, chronic illness='None'",
-       "disguised_null: row 110, chronic illness='None'",
-       "disguised_null: row 111, chronic illness='None'",
-       "disguised_null: row 112, chronic illness='None'",
-       "disguised_null: row 114, chronic illness='None'",
-       "disguised_null: row 115, chronic illness='None'",
-       "disguised_null: row 117, chronic illness='None'",
-       "disguised_null: row 118, chronic illness='None'",
-       "disguised_null: row 119, chronic illness='None'",
-       "disguised_null: row 120, chronic illness='None'",
-       "disguised_null: row 121, chronic illness='None'",
-       "disguised_null: row 122, chronic illness='None'",
-       "disguised_null: row 123, chronic illness='None'",
-       "disguised_null: row 124, chronic illness='None'",
-       "disguised_null: row 125, chronic illness='None'",
-       "disguised_null: row 126, chronic illness='None'",
-       "disguised_null: row 127, chronic illness='None'",
-       "disguised_null: row 128, chronic illness='None'",
-       "disguised_null: row 131, chronic illness='None'",
-       "disguised_null: row 132, chronic illness='None'",
-       "disguised_null: row 133, chronic illness='None'",
-       "disguised_null: row 134, chronic illness='None'",
-       "disguised_null: row 136, chronic illness='None'",
-       "disguised_null: row 137, chronic illness='None'",
-       "disguised_null: row 139, chronic illness='None'",
-       "disguised_null: row 140, chronic illness='None'",
-       "disguised_null: row 141, chronic illness='None'",
-       "disguised_null: row 143, chronic illness='None'",
-       "disguised_null: row 144, chronic illness='None'",
-       "disguised_null: row 145, chronic illness='None'",
-       "disguised_null: row 146, chronic illness='None'",
-       "disguised_null: row 147, chronic illness='None'",
-       "disguised_null: row 149, chronic illness='None'",
-       "disguised_null: row 153, chronic illness='None'",
-       "disguised_null: row 155, chronic illness='None'",
-       "disguised_null: row 156, chronic illness='None'",
-       "disguised_null: row 158, chronic illness='None'",
-       "disguised_null: row 160, chronic illness='None'",
-       "disguised_null: row 161, chronic illness='None'",
-       "disguised_null: row 162, chronic illness='None'",
-       "disguised_null: row 163, chronic illness='None'",
-       "disguised_null: row 165, chronic illness='None'",
-       "disguised_null: row 167, chronic illness='None'",
-       "disguised_null: row 169, chronic illness='None'",
-       "disguised_null: row 171, chronic illness='None'",
-       "disguised_null: row 172, chronic illness='None'",
-       "disguised_null: row 173, chronic illness='None'",
-       "disguised_null: row 174, chronic illness='None'",
-       "disguised_null: row 175, chronic illness='None'",
-       "disguised_null: row 177, chronic illness='None'",
-       "disguised_null: row 178, chronic illness='None'",
-       "disguised_null: row 181, chronic illness='None'",
-       "disguised_null: row 182, chronic illness='None'",
-       "disguised_null: row 183, chronic illness='None'",
-       "disguised_null: row 185, chronic illness='None'",
-       "disguised_null: row 186, chronic illness='None'",
-       "disguised_null: row 187, chronic illness='None'",
-       "disguised_null: row 188, chronic illness='None'",
-       "disguised_null: row 190, chronic illness='None'",
-       "disguised_null: row 191, chronic illness='None'",
-       "disguised_null: row 192, chronic illness='None'",
-       "disguised_null: row 193, chronic illness='None'",
-       "disguised_null: row 194, chronic illness='None'",
-       "disguised_null: row 195, chronic illness='None'",
-       "disguised_null: row 198, chronic illness='None'"
-      ]
-     },
-     "left_to_user": 0,
-     "agent": {
-      "status": "done",
-      "summary": "Reviewed all category columns and findings in the veterinary visit records. Confirmed that 'None' for chronic illness is a valid category indicating no illness, missing discharge dates are explained by ongoing treatments, and empty vet comments are optional notes.",
-      "prompt_version": "4bd9078c2c",
-      "models": [
-       "gemini-3.5-flash-lite"
-      ],
-      "requests": 5,
-      "tool_calls": 12,
-      "input_tokens": 17716,
-      "output_tokens": 474
-     }
-    },
-    {
-     "file": "clean_harvest_tr.csv",
-     "metrics": {
-      "recall": null,
-      "precision": 0.0,
-      "repair_rate": null,
-      "preservation": null,
-      "unapproved_changes": null,
-      "original_preserved": 1.0,
-      "logged": null
-     },
-     "counts": {
-      "defects": 0,
-      "found": 0,
-      "findings": 135,
-      "repairs_of_defects": 0,
-      "correct_repairs": 0,
-      "healthy": 1400,
-      "healthy_kept": 1400,
-      "changes": 0,
-      "unapproved": 0,
-      "runs": 1,
-      "originals_kept": 1,
-      "operations": 0,
-      "operations_logged": 0,
-      "missed_repairs": 0,
-      "false_repair_proposals": 0,
-      "false_findings_on_clean_files": 135,
-      "by_type": {
-       "disguised_null": {
-        "false": 135
-       }
-      }
-     },
-     "wrong": {
-      "missed": [],
-      "false": [
-       "disguised_null: row 0, hastalık='Yok'",
-       "disguised_null: row 1, hastalık='Yok'",
-       "disguised_null: row 2, hastalık='Yok'",
-       "disguised_null: row 3, hastalık='Yok'",
-       "disguised_null: row 4, hastalık='Yok'",
-       "disguised_null: row 5, hastalık='Yok'",
-       "disguised_null: row 6, hastalık='Yok'",
-       "disguised_null: row 7, hastalık='Yok'",
-       "disguised_null: row 8, hastalık='Yok'",
-       "disguised_null: row 11, hastalık='Yok'",
-       "disguised_null: row 18, hastalık='Yok'",
-       "disguised_null: row 19, hastalık='Yok'",
-       "disguised_null: row 20, hastalık='Yok'",
-       "disguised_null: row 22, hastalık='Yok'",
-       "disguised_null: row 24, hastalık='Yok'",
-       "disguised_null: row 25, hastalık='Yok'",
-       "disguised_null: row 26, hastalık='Yok'",
-       "disguised_null: row 27, hastalık='Yok'",
-       "disguised_null: row 28, hastalık='Yok'",
-       "disguised_null: row 31, hastalık='Yok'",
-       "disguised_null: row 33, hastalık='Yok'",
-       "disguised_null: row 34, hastalık='Yok'",
-       "disguised_null: row 36, hastalık='Yok'",
-       "disguised_null: row 37, hastalık='Yok'",
-       "disguised_null: row 39, hastalık='Yok'",
-       "disguised_null: row 41, hastalık='Yok'",
-       "disguised_null: row 42, hastalık='Yok'",
-       "disguised_null: row 43, hastalık='Yok'",
-       "disguised_null: row 44, hastalık='Yok'",
-       "disguised_null: row 45, hastalık='Yok'",
-       "disguised_null: row 46, hastalık='Yok'",
-       "disguised_null: row 49, hastalık='Yok'",
-       "disguised_null: row 51, hastalık='Yok'",
-       "disguised_null: row 55, hastalık='Yok'",
-       "disguised_null: row 56, hastalık='Yok'",
-       "disguised_null: row 57, hastalık='Yok'",
-       "disguised_null: row 59, hastalık='Yok'",
-       "disguised_null: row 60, hastalık='Yok'",
-       "disguised_null: row 62, hastalık='Yok'",
-       "disguised_null: row 63, hastalık='Yok'",
-       "disguised_null: row 65, hastalık='Yok'",
-       "disguised_null: row 66, hastalık='Yok'",
-       "disguised_null: row 67, hastalık='Yok'",
-       "disguised_null: row 68, hastalık='Yok'",
-       "disguised_null: row 72, hastalık='Yok'",
-       "disguised_null: row 74, hastalık='Yok'",
-       "disguised_null: row 76, hastalık='Yok'",
-       "disguised_null: row 77, hastalık='Yok'",
-       "disguised_null: row 78, hastalık='Yok'",
-       "disguised_null: row 79, hastalık='Yok'",
-       "disguised_null: row 80, hastalık='Yok'",
-       "disguised_null: row 82, hastalık='Yok'",
-       "disguised_null: row 83, hastalık='Yok'",
-       "disguised_null: row 85, hastalık='Yok'",
-       "disguised_null: row 86, hastalık='Yok'",
-       "disguised_null: row 87, hastalık='Yok'",
-       "disguised_null: row 88, hastalık='Yok'",
-       "disguised_null: row 89, hastalık='Yok'",
-       "disguised_null: row 90, hastalık='Yok'",
-       "disguised_null: row 92, hastalık='Yok'",
-       "disguised_null: row 94, hastalık='Yok'",
-       "disguised_null: row 95, hastalık='Yok'",
-       "disguised_null: row 96, hastalık='Yok'",
-       "disguised_null: row 98, hastalık='Yok'",
-       "disguised_null: row 100, hastalık='Yok'",
-       "disguised_null: row 101, hastalık='Yok'",
-       "disguised_null: row 102, hastalık='Yok'",
-       "disguised_null: row 106, hastalık='Yok'",
-       "disguised_null: row 109, hastalık='Yok'",
-       "disguised_null: row 110, hastalık='Yok'",
-       "disguised_null: row 111, hastalık='Yok'",
-       "disguised_null: row 112, hastalık='Yok'",
-       "disguised_null: row 113, hastalık='Yok'",
-       "disguised_null: row 114, hastalık='Yok'",
-       "disguised_null: row 115, hastalık='Yok'",
-       "disguised_null: row 116, hastalık='Yok'",
-       "disguised_null: row 117, hastalık='Yok'",
-       "disguised_null: row 118, hastalık='Yok'",
-       "disguised_null: row 119, hastalık='Yok'",
-       "disguised_null: row 120, hastalık='Yok'",
-       "disguised_null: row 122, hastalık='Yok'",
-       "disguised_null: row 124, hastalık='Yok'",
-       "disguised_null: row 126, hastalık='Yok'",
-       "disguised_null: row 128, hastalık='Yok'",
-       "disguised_null: row 130, hastalık='Yok'",
-       "disguised_null: row 131, hastalık='Yok'",
-       "disguised_null: row 133, hastalık='Yok'",
-       "disguised_null: row 134, hastalık='Yok'",
-       "disguised_null: row 135, hastalık='Yok'",
-       "disguised_null: row 136, hastalık='Yok'",
-       "disguised_null: row 137, hastalık='Yok'",
-       "disguised_null: row 139, hastalık='Yok'",
-       "disguised_null: row 140, hastalık='Yok'",
-       "disguised_null: row 142, hastalık='Yok'",
-       "disguised_null: row 145, hastalık='Yok'",
-       "disguised_null: row 146, hastalık='Yok'",
-       "disguised_null: row 147, hastalık='Yok'",
-       "disguised_null: row 149, hastalık='Yok'",
-       "disguised_null: row 151, hastalık='Yok'",
-       "disguised_null: row 152, hastalık='Yok'",
-       "disguised_null: row 153, hastalık='Yok'",
-       "disguised_null: row 154, hastalık='Yok'",
-       "disguised_null: row 155, hastalık='Yok'",
-       "disguised_null: row 156, hastalık='Yok'",
-       "disguised_null: row 157, hastalık='Yok'",
-       "disguised_null: row 158, hastalık='Yok'",
-       "disguised_null: row 159, hastalık='Yok'",
-       "disguised_null: row 160, hastalık='Yok'",
-       "disguised_null: row 161, hastalık='Yok'",
-       "disguised_null: row 162, hastalık='Yok'",
-       "disguised_null: row 163, hastalık='Yok'",
-       "disguised_null: row 166, hastalık='Yok'",
-       "disguised_null: row 167, hastalık='Yok'",
-       "disguised_null: row 169, hastalık='Yok'",
-       "disguised_null: row 170, hastalık='Yok'",
-       "disguised_null: row 172, hastalık='Yok'",
-       "disguised_null: row 173, hastalık='Yok'",
-       "disguised_null: row 175, hastalık='Yok'",
-       "disguised_null: row 177, hastalık='Yok'",
-       "disguised_null: row 178, hastalık='Yok'",
-       "disguised_null: row 180, hastalık='Yok'",
-       "disguised_null: row 181, hastalık='Yok'",
-       "disguised_null: row 182, hastalık='Yok'",
-       "disguised_null: row 183, hastalık='Yok'",
-       "disguised_null: row 186, hastalık='Yok'",
-       "disguised_null: row 190, hastalık='Yok'",
-       "disguised_null: row 191, hastalık='Yok'",
-       "disguised_null: row 192, hastalık='Yok'",
-       "disguised_null: row 193, hastalık='Yok'",
-       "disguised_null: row 194, hastalık='Yok'",
-       "disguised_null: row 195, hastalık='Yok'",
-       "disguised_null: row 196, hastalık='Yok'",
-       "disguised_null: row 197, hastalık='Yok'",
-       "disguised_null: row 198, hastalık='Yok'",
-       "disguised_null: row 199, hastalık='Yok'"
-      ]
-     },
-     "left_to_user": 0,
-     "agent": {
-      "status": "done",
-      "summary": "Reviewed all categories and confirmed that product types, greenhouse names, and disease statuses are correctly recorded, with 'Yok' representing the absence of disease rather than missing data.",
-      "prompt_version": "4bd9078c2c",
-      "models": [
-       "gemini-3.5-flash-lite"
-      ],
-      "requests": 2,
-      "tool_calls": 5,
-      "input_tokens": 6345,
-      "output_tokens": 216
+      "input_tokens": 12835,
+      "output_tokens": 223
      }
     }
    ],

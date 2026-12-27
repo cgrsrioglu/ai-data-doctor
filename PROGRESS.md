@@ -9,10 +9,10 @@ A running record of plans, decisions, failures and results. Updated as work happ
 | 1. Idea and `INTENT.md` | Approved 2026-12-27 |
 | 2. Architecture and plan | Approved 2026-12-27 |
 | 3. Project setup | Done |
-| 4. Development | Code complete; **the agent has not been tested with a real LLM** |
-| 5. Testing and evaluation | Tests pass; agent and final evaluation not run |
-| 6. AI video demo | Tool check passed; video not started |
-| 7. GitHub and delivery | Not started |
+| 4. Development | Done, tested with the real model |
+| 5. Testing and evaluation | Tests pass. Two evaluations on unseen files failed. The third set is ready but not run |
+| 6. AI video demo | Recorded with the real app and model |
+| 7. GitHub and delivery | In progress |
 
 Sections 1 to 13 are the approved plan. Where the product now differs, the change is listed in section 14.
 
@@ -22,11 +22,11 @@ Sections 1 to 13 are the approved plan. Where the product now differs, the chang
 |---|---|---|
 | MUST-01 Real need | Met | |
 | MUST-02 Product with 3+ components | Met | |
-| MUST-03 Context, Action, Control | Built | Prove the agent with a real LLM |
-| MUST-04 Others can run it | Partly | Make the video |
-| MUST-05 Measured result | Partly | Run the agent and final evaluations |
-| MUST-06 Documentation | Partly | Final results; public repository |
-| MUST-07 Security | Built | Secret scan before the first push |
+| MUST-03 Context, Action, Control | Met | |
+| MUST-04 Others can run it | Met | Check a copy downloaded from GitHub |
+| MUST-05 Measured result | Met: measured, stored and summarised, including the failures | Third set |
+| MUST-06 Documentation | Met | Update after the third set |
+| MUST-07 Security | Built | Final scan before the push |
 
 ---
 
@@ -364,7 +364,7 @@ generator, and both sets are damaged by the same functions. It is not independen
 | Unit, integration and scorer tests | 125 passed |
 | Browser tests with Microsoft Edge, upload to download | 5 passed |
 | Clean copy started with `uv run ai-data-doctor`, sample opened | Passed; ready in 23 seconds with packages already in the uv cache |
-| Agent | Tested against a local fake LLM server only |
+| Agent | At this point tested against a local fake LLM server only |
 | Linux and GitHub Actions | Not run yet |
 
 ### 2026-12-27 and 28: real model, failed final evaluation and rework
@@ -400,7 +400,7 @@ stopped to save the daily quota. The output and all ten traces of run 1 are kept
 | The first final set is now the regression test `first_final` | Its results were used for changes, so it is no longer unseen |
 | A new final set has other subjects, columns and seeds, 446 defects against 448 | An unseen set is needed for the published result |
 | The new set is harder: it has rare but correct values close to a frequent one, such as Pony and Horse | It tests that the agent does not merge everything that is similar |
-| The new set is not changed after the first scoring, and the runner refuses to replace a published final agent result | Test data must not be fitted to the agent |
+| A final set is not changed after the first scoring, and the runner refuses to replace a published final agent result | Test data must not be fitted to the agent |
 | The agent may answer "cannot decide" or list values as unsure. The user sees them without a repair | No forced repairs. Undecided cells count as not found, so this lowers recall and cannot improve it |
 | A merge needs an exact relation, matching numbers, plausible spelling for typing mistakes and a clearly rarer value | Similar meaning alone is not enough |
 | Targets stay as approved in `INTENT.md` | |
@@ -408,19 +408,35 @@ stopped to save the daily quota. The output and all ten traces of run 1 are kept
 
 **Limit of independence:** the same author wrote the rules, the generator and both final sets.
 
-**Quota plan** for the free tier (500 requests a day; the day changes at midnight Pacific time)
+**Merge caution, first attempt:** with a free "unsure" list the agent also listed clear cases ("ANK is short for Ankara"),
+and recall on the development set fell to 92.8%. An unsure value now needs at least two possible meanings.
 
-| Use | Requests |
+**Regression test on set 1:** all targets met in one run: recall 96.2%, precision 100%, no false findings in clean files.
+
+**Second evaluation on unseen files: failed** (code frozen in `61ce873`). Run 1 met all targets with recall 93.5% and
+precision 100%. Run 2 had recall 95.3% but precision 60.6%, so the evaluation stopped. Both runs, with all 20 traces,
+are kept in `evals/results/second_final_agent_failed/`.
+
+| Cause | Change |
 |---|---|
-| Used until the first final evaluation was stopped | 208 |
-| Development and regression sets, once each | about 80 |
-| New final set, three runs | about 170 |
-| Demo video | about 10 |
-| Expected total | about 470 |
+| In two clean files the agent wrote "None is a legitimate value rather than a missing value" and then called `is_a_problem`. The same question was asked in two tools with similar names. | The placeholder list of `review_categories` now settles this question. The second tool refuses it and points there. |
+
+**Third set** (written before the change was measured, code frozen in `3f5e0fb`): other subjects, columns and seeds, the
+same structure and the same kinds of traps. Decisions agreed with the project owner on 2026-12-28:
+- The scenarios and difficulty of the third set are not changed.
+- It is measured once, with three runs, and the result is published whatever it is.
+- No further improvement round follows. Delivery has priority: video, security check, documents and GitHub.
+
+**After the change, one run each, on files that are no longer unseen:** development set recall 98.8% and precision 100%;
+set 2 recall 95.7% and precision 100%, with no false findings in clean files.
+
+**Known gaps, not fixed because delivery has priority:** some repeated identifiers, and mixed number formats in a column
+without a clear main format (`gym_en`, column `paid`).
+
+**Quota on 2026-12-27, Pacific time** (limit 500): 386 requests were used after the second evaluation. The rest is
+enough for the video and one regression run, but not for three runs of set 3 (about 155 requests). Set 3 therefore waits
+for the next quota day, which starts at 11:00 in Türkiye.
 
 ### Remaining work
-1. Test tool calling with the real model. Needs the owner's key in `.env`.
-2. Run and tune the agent on the development set.
-3. Run the final evaluation three times.
-4. Make the video demo.
-5. Secret scan, public repository and final check of all criteria.
+1. Measure the third set and update the README and the video.
+2. Secret scan, public repository, check of a fresh copy and of GitHub Actions.

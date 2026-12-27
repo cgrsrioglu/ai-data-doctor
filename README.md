@@ -3,8 +3,9 @@
 An AI data quality and repair agent for CSV and Excel files. It finds problems, shows the evidence, proposes repairs
 and applies only what you approve. Your original file is never changed.
 
-> **Status: in development.** The app, the rules and the tests work. The AI agent has been tested only against a local
-> fake LLM server. It has **not yet been tested or measured with a real model**, and the video demo has not been made.
+![Demo of AI Data Doctor](docs/preview.png)
+
+**[Watch the video demo](video/ai-data-doctor-demo.mp4)** (95 seconds, with captions and music)
 
 ## The problem
 
@@ -101,21 +102,58 @@ The harness creates clean synthetic files, damages them in recorded ways and run
 answers are known, scoring is automatic. Every suggested repair is approved, including wrong ones, so mistakes show up as
 damage. Definitions and targets were fixed in [INTENT.md](INTENT.md) before development.
 
-**Results so far:** the final evaluation has not been run. During development, the **rules without AI** reached this on
-the small development set (4 files, 167 defects). It was used for tuning, so it is not a final result.
+**Targets apply to every run, so one weak run means that the evaluation failed.**
 
-| Metric | Target | Rules only, development set |
-|---|---|---|
-| Recall | ≥ 85% | 85.0% (142/167) |
-| Precision | ≥ 90% | 100% (142/142) |
-| Correct repairs | ≥ 95% | 100% (87/87) |
-| Healthy cells preserved | ≥ 99.5% | 100% (4,522/4,522) |
-| Unapproved changes | 0 | 0 |
-| Original preserved | 100% | 100% (4/4) |
-| Operations logged | 100% | 100% (42/42) |
+### Results on unseen files
 
-The rules found **none** of the 19 category values that need understanding, such as abbreviations and translations.
-That is the agent's job.
+A set counts as unseen only until its first result. When a result led to a change, that set became a regression test and
+a new set with other subjects, columns and seeds was made. No earlier result was removed.
+
+| Metric | Target | Set 1, run 1 | Set 2, run 1 | Set 2, run 2 |
+|---|---|---|---|---|
+| Recall | ≥ 85% | above 94% in every file | 93.5% (417/446) | 95.3% (425/446) |
+| Precision | ≥ 90% | **missed**: 30.8% in the weakest damaged file | 100% (417/417) | **60.6% (425/701), missed** |
+| Correct repairs | ≥ 95% | above 92% in every file | 100% (287/287) | 100% (295/295) |
+| Healthy cells preserved | ≥ 99.5% | 100% in every file | 100% | 100% |
+| Unapproved changes | 0 | 0 | 0 | 0 |
+| Original preserved | 100% | not stored | 100% | 100% |
+| Operations logged | 100% | 100% | 100% | 100% |
+| **Result** | | **failed** | all targets met | **failed** |
+
+Each set has 10 synthetic files and about 447 planted defects. The model was `gemini-3.5-flash-lite`. The evaluation
+stops after a failed run to save the free quota, so set 1 has no totals.
+
+<!-- set-3 -->
+**Set 3 has not been run yet.** It is ready and will be measured with the current code when the daily quota allows it.
+
+**What went wrong**
+
+- *Set 1:* the agent reported optional empty cells as missing, and once merged a value into the wrong category.
+- *Set 2:* in the second run the agent wrote that `None` and `Yok` were valid answers, but chose the tool that reports
+  them as missing. All 276 false findings were in the two clean files. No repair was suggested for them.
+
+Both causes were changed in the design, not only in the prompt. [PROGRESS.md](PROGRESS.md) has the details.
+
+### Results on files that were used for improvement
+
+These files are no longer unseen, so the results show that the changes work, not how the agent handles new files.
+
+| Set | Mode | Recall | Precision | Correct repairs | Preserved | Unapproved |
+|---|---|---|---|---|---|---|
+| Development, 4 files | Rules only | 85.0% (142/167) | 100% (142/142) | 100% (87/87) | 100% | 0 |
+| Development, 4 files | Rules and AI agent, one run | 98.8% (165/167) | 100% (165/165) | 100% (106/106) | 100% | 0 |
+| Set 1, 10 files | Rules only | 86.4% (387/448) | 78.8% (387/491) | 100% (243/243) | 100% | 0 |
+| Set 1, 10 files | Rules and AI agent, one run | 96.2% (431/448) | 100% (431/431) | 100% (285/285) | 100% | 0 |
+| Set 2, 10 files | Rules only | 82.7% (369/446) | 91.1% (369/405) | 100% (237/237) | 100% | 0 |
+| Set 2, 10 files | Rules and AI agent, one run | 95.7% (427/446) | 100% (427/427) | 100% (289/289) | 100% | 0 |
+
+**What the AI adds:** the rules alone found none of the 54 category values in set 1 that need understanding, such as
+`UK` for `United Kingdom`. They also reported 104 correct empty cells as missing. The agent solved most of both.
+
+**What is still missed:** some repeated identifiers, mixed number formats in a column without a clear main format, and
+some short forms that the agent does not merge.
+
+All results, including the failed ones and the complete agent traces, are in [`evals/results`](evals/results).
 
 ```
 uv run python -m evals.run --mode rules
@@ -156,11 +194,20 @@ shown separately because they may be correct. The weights are a design choice, n
   results stay empty until Excel recalculates), charts, shapes, images, tables, pivot tables, comments, slicers, form
   controls, conditional formatting, data validation, links to other workbooks and newer features such as sparklines.
   Other features may exist that the app does not recognise.
-- The evaluation uses synthetic data and does not guarantee the same results on every real file.
+- The evaluation uses synthetic data and does not guarantee the same results on every real file. The same author wrote
+  the rules, the generator and all sets.
+- The AI does not answer the same way every time. Check its suggestions, as the app asks you to.
+- A review takes about 10 to 60 seconds. Free plans also limit requests per minute and per day.
 
 ## Video demo
 
-Not made yet.
+[`video/ai-data-doctor-demo.mp4`](video/ai-data-doctor-demo.mp4), with subtitles also as
+[`.srt`](video/ai-data-doctor-demo.srt).
+
+An AI coding agent made the video. Its script drives the real app in a real browser with the real AI model, saves the
+screens and points at the elements it uses. HyperFrames adds captions, transitions and the cursor. The music is
+generated by [`video/music.py`](video/music.py), so it has no licence limits. The evaluation numbers are read from the
+published result file. All data in the video is synthetic.
 
 ## Technology
 

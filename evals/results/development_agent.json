@@ -1,10 +1,10 @@
 {
- "date": "2026-12-27T21:02:54+00:00",
+ "date": "2026-12-27T21:27:54+00:00",
  "mode": "agent",
  "set": "development",
- "code_version": "1b4ef10e670e",
+ "code_version": "7c38065eaa4b",
  "model": "gemini-3.5-flash-lite",
- "prompt_version": "ced579daad",
+ "prompt_version": "9fc83eb0b8",
  "seeds": {
   "dev_orders_tr": 11,
   "dev_tickets_en": 12,
@@ -27,7 +27,7 @@
    "run": 1,
    "complete": true,
    "metrics": {
-    "recall": 0.9281437125748503,
+    "recall": 0.9880239520958084,
     "precision": 1.0,
     "repair_rate": 1.0,
     "preservation": 1.0,
@@ -47,29 +47,29 @@
    "all_passed": true,
    "counts": {
     "defects": 167,
-    "found": 155,
-    "findings": 155,
-    "repairs_of_defects": 98,
-    "correct_repairs": 98,
+    "found": 165,
+    "findings": 165,
+    "repairs_of_defects": 106,
+    "correct_repairs": 106,
     "healthy": 4522,
     "healthy_kept": 4522,
-    "changes": 98,
+    "changes": 106,
     "unapproved": 0,
     "runs": 4,
     "originals_kept": 4,
-    "operations": 46,
-    "operations_logged": 46,
-    "missed_repairs": 10,
+    "operations": 48,
+    "operations_logged": 48,
+    "missed_repairs": 2,
     "false_repair_proposals": 0,
     "false_findings_on_clean_files": 0,
     "by_type": {
      "category_variant": {
       "defects": 30,
-      "found": 20
+      "found": 28
      },
      "category_variant/meaning": {
       "defects": 19,
-      "found": 9
+      "found": 17
      },
      "category_variant/spelling": {
       "defects": 11,
@@ -129,11 +129,11 @@
      },
      "missing_value": {
       "defects": 30,
-      "found": 28
+      "found": 30
      },
      "missing_value/empty": {
       "defects": 30,
-      "found": 28
+      "found": 30
      },
      "number_format": {
       "defects": 10,
@@ -181,7 +181,7 @@
     {
      "file": "dev_orders_tr.csv",
      "metrics": {
-      "recall": 0.84375,
+      "recall": 1.0,
       "precision": 1.0,
       "repair_rate": 1.0,
       "preservation": 1.0,
@@ -191,29 +191,29 @@
      },
      "counts": {
       "defects": 64,
-      "found": 54,
-      "findings": 54,
-      "repairs_of_defects": 33,
-      "correct_repairs": 33,
+      "found": 64,
+      "findings": 64,
+      "repairs_of_defects": 43,
+      "correct_repairs": 43,
       "healthy": 1379,
       "healthy_kept": 1379,
-      "changes": 33,
+      "changes": 43,
       "unapproved": 0,
       "runs": 1,
       "originals_kept": 1,
-      "operations": 15,
-      "operations_logged": 15,
-      "missed_repairs": 10,
+      "operations": 17,
+      "operations_logged": 17,
+      "missed_repairs": 0,
       "false_repair_proposals": 0,
       "false_findings_on_clean_files": 0,
       "by_type": {
        "category_variant": {
         "defects": 16,
-        "found": 6
+        "found": 16
        },
        "category_variant/meaning": {
         "defects": 10,
-        "found": 0
+        "found": 10
        },
        "category_variant/spelling": {
         "defects": 6,
@@ -322,38 +322,27 @@
       }
      },
      "wrong": {
-      "missed": [
-       "category_variant: row 11, şehir='İST'",
-       "category_variant: row 17, şehir='Eskişehr'",
-       "category_variant: row 38, şehir='İST'",
-       "category_variant: row 43, şehir='Eskişehr'",
-       "category_variant: row 43, durum='Teslim Olundu'",
-       "category_variant: row 60, durum='Teslim Olundu'",
-       "category_variant: row 61, şehir='ANK'",
-       "category_variant: row 74, şehir='ANK'",
-       "category_variant: row 149, durum='Teslim Olundu'",
-       "category_variant: row 165, şehir='ANK'"
-      ],
+      "missed": [],
       "false": []
      },
-     "left_to_user": 10,
+     "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed categories and variants for cities and statuses, accepted optional notes and missing delivery dates for pending or cancelled orders, and reported missing delivery dates for orders that were supposedly delivered.",
-      "prompt_version": "ced579daad",
+      "summary": "Reviewed all category columns, standardizing city and status variants and abbreviations. Handled missing values for delivery dates based on order status and confirmed optional notes.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
-      "requests": 5,
+      "requests": 6,
       "tool_calls": 12,
-      "input_tokens": 24851,
-      "output_tokens": 823
+      "input_tokens": 30961,
+      "output_tokens": 910
      }
     },
     {
      "file": "dev_tickets_en.csv",
      "metrics": {
-      "recall": 0.9655172413793104,
+      "recall": 1.0,
       "precision": 1.0,
       "repair_rate": 1.0,
       "preservation": 1.0,
@@ -363,8 +352,8 @@
      },
      "counts": {
       "defects": 58,
-      "found": 56,
-      "findings": 56,
+      "found": 58,
+      "findings": 58,
       "repairs_of_defects": 37,
       "correct_repairs": 37,
       "healthy": 1385,
@@ -445,11 +434,11 @@
        },
        "missing_value": {
         "defects": 12,
-        "found": 10
+        "found": 12
        },
        "missing_value/empty": {
         "defects": 12,
-        "found": 10
+        "found": 12
        },
        "number_format": {
         "defects": 3,
@@ -490,30 +479,27 @@
       }
      },
      "wrong": {
-      "missed": [
-       "missing_value: row 95, closed_on=''",
-       "missing_value: row 177, closed_on=''"
-      ],
+      "missed": [],
       "false": []
      },
-     "left_to_user": 2,
+     "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed category variants for countries and status, confirmed that 'None' as an escalation level is a valid status meaning no escalation, and verified that missing closed dates are explained by open ticket statuses except for two unexplained missing values.",
-      "prompt_version": "ced579daad",
+      "summary": "Reviewed categories, placeholders, and conditional missing values in the support ticket file. Country variants and placeholders were cleaned, escalation 'None' values were confirmed as valid answers, and missing closed dates were correctly linked to open statuses.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
-      "requests": 7,
+      "requests": 5,
       "tool_calls": 13,
-      "input_tokens": 32997,
-      "output_tokens": 728
+      "input_tokens": 23903,
+      "output_tokens": 736
      }
     },
     {
      "file": "dev_products_en.xlsx",
      "metrics": {
-      "recall": 1.0,
+      "recall": 0.9555555555555556,
       "precision": 1.0,
       "repair_rate": 1.0,
       "preservation": 1.0,
@@ -523,29 +509,29 @@
      },
      "counts": {
       "defects": 45,
-      "found": 45,
-      "findings": 45,
-      "repairs_of_defects": 28,
-      "correct_repairs": 28,
+      "found": 43,
+      "findings": 43,
+      "repairs_of_defects": 26,
+      "correct_repairs": 26,
       "healthy": 858,
       "healthy_kept": 858,
-      "changes": 28,
+      "changes": 26,
       "unapproved": 0,
       "runs": 1,
       "originals_kept": 1,
       "operations": 13,
       "operations_logged": 13,
-      "missed_repairs": 0,
+      "missed_repairs": 2,
       "false_repair_proposals": 0,
       "false_findings_on_clean_files": 0,
       "by_type": {
        "category_variant": {
         "defects": 7,
-        "found": 7
+        "found": 5
        },
        "category_variant/meaning": {
         "defects": 4,
-        "found": 4
+        "found": 2
        },
        "category_variant/spelling": {
         "defects": 3,
@@ -650,21 +636,24 @@
       }
      },
      "wrong": {
-      "missed": [],
+      "missed": [
+       "category_variant: row 62, category='Gardening'",
+       "category_variant: row 106, category='Gardening'"
+      ],
       "false": []
      },
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed category and size columns, handled missing values, typos, and format inconsistencies, and concluded the data review.",
-      "prompt_version": "ced579daad",
+      "summary": "Reviewed all category columns, resolved placeholders, and processed data issues.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
-      "requests": 2,
-      "tool_calls": 7,
-      "input_tokens": 7538,
-      "output_tokens": 376
+      "requests": 6,
+      "tool_calls": 10,
+      "input_tokens": 25748,
+      "output_tokens": 432
      }
     },
     {
@@ -704,15 +693,15 @@
      "left_to_user": 0,
      "agent": {
       "status": "done",
-      "summary": "Reviewed the dataset of 150 rows containing districts, allergy records, fees, application dates, and descriptions. Confirmed that 'Yok' in the allergy column correctly indicates the absence of an allergy rather than a missing value, and that empty description cells are valid optional notes.",
-      "prompt_version": "ced579daad",
+      "summary": "Reviewed all categories and findings. Confirmed that 'Yok' indicates no allergies, description notes are optional, and district names are correct.",
+      "prompt_version": "9fc83eb0b8",
       "models": [
        "gemini-3.5-flash-lite"
       ],
       "requests": 5,
-      "tool_calls": 13,
-      "input_tokens": 17291,
-      "output_tokens": 546
+      "tool_calls": 8,
+      "input_tokens": 16381,
+      "output_tokens": 339
      }
     }
    ],

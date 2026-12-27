@@ -1,240 +1,263 @@
 [
  {
-  "at": "2026-12-27T21:12:23+00:00",
+  "at": "2026-12-27T21:23:19+00:00",
   "kind": "sent",
   "text": "Profile of \"data\" sent.",
   "content": "<file_data>\n{\"rows\":223,\"columns\":[{\"column\":0,\"name\":\"aday_kodu\",\"type\":\"identifier\",\"missing\":0,\"distinct\":218,\"key_candidate\":true,\"patterns\":[[\"A+-9999\",221],[\" A+-9999\",2]]},{\"column\":1,\"name\":\"öğrenim\",\"type\":\"category\",\"missing\":2,\"distinct\":9,\"categories\":{\"values\":[[\"Lisans\",91],[\"Ön lisans\",44],[\"Yüksek lisans\",40],[\"Lise\",37],[\"Master\",3],[\"Bachelor\",2],[\"LISE\",1],[\"Yuksek lisans\",1],[\"ön lisans\",1]],\"not_shown\":0}},{\"column\":2,\"name\":\"departman\",\"type\":\"category\",\"missing\":2,\"distinct\":9,\"categories\":{\"values\":[[\"İnsan Kaynakları\",59],[\"Muhasebe\",57],[\"Üretim\",48],[\"Lojistik\",47],[\"Lojistk\",3],[\"İK\",3],[\"Uretim\",1],[\"İNSAN KAYNAKLARI\",1],[\"insan kaynakları\",1]],\"not_shown\":0}},{\"column\":3,\"name\":\"ilk_görüşme\",\"type\":\"date\",\"missing\":2,\"distinct\":192,\"main_format\":\"DD.MM.YYYY\",\"patterns\":[[\"99.99.9999\",216],[\"99 A+ 9999\",2],[\"?\",1],[\"9999/99/99\",1],[\"99/99/9999\",1]]},{\"column\":4,\"name\":\"aşama\",\"type\":\"category\",\"missing\":2,\"distinct\":2,\"categories\":{\"values\":[[\"Sonuçlandı\",171],[\"Değerlendiriliyor\",49]],\"not_shown\":0}},{\"column\":5,\"name\":\"karar_günü\",\"type\":\"date\",\"missing\":51,\"distinct\":156,\"often_empty\":true,\"main_format\":\"DD.MM.YYYY\",\"patterns\":[[\"99.99.9999\",168],[\"9999/99/99\",2],[\"99 A+ 9999\",1],[\"99/99/9999\",1]]},{\"column\":6,\"name\":\"ücret_beklentisi\",\"type\":\"number\",\"missing\":2,\"distinct\":217,\"main_format\":\"1234,56\",\"statistics\":{\"min\":-3296.67,\"max\":2445550.0,\"mean\":14005.7265,\"p5\":1183.524,\"p25\":1913.505,\"median\":2646.82,\"p75\":3673.58,\"p95\":5366.015},\"patterns\":[[\"9999,99\",210],[\"9,999.99\",3],[\"999,99\",3],[\"a+\",2],[\"-9999,99\",1],[\"9.999,99\",1]]}],\"findings\":[{\"id\":\"f1\",\"problem\":\"duplicate_row\",\"cells\":3},{\"id\":\"f3\",\"problem\":\"duplicate_key\",\"cells\":2,\"column\":0},{\"id\":\"f5\",\"problem\":\"whitespace\",\"cells\":2,\"column\":0},{\"id\":\"f7\",\"problem\":\"missing_value\",\"cells\":2,\"column\":1,\"share\":\"1%\"},{\"id\":\"f9\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":1,\"tokens\":[\"?\"]},{\"id\":\"f11\",\"problem\":\"encoding\",\"cells\":2,\"column\":1},{\"id\":\"f13\",\"problem\":\"whitespace\",\"cells\":2,\"column\":1},{\"id\":\"f15\",\"problem\":\"category_variant\",\"cells\":3,\"column\":1,\"merges\":[[\"LISE\",\"Lise\"],[\"Yuksek lisans\",\"Yüksek lisans\"],[\"ön lisans\",\"Ön lisans\"]]},{\"id\":\"f17\",\"problem\":\"missing_value\",\"cells\":2,\"column\":2,\"share\":\"1%\"},{\"id\":\"f19\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":2,\"tokens\":[\"N/A\"]},{\"id\":\"f21\",\"problem\":\"encoding\",\"cells\":2,\"column\":2},{\"id\":\"f23\",\"problem\":\"whitespace\",\"cells\":2,\"column\":2},{\"id\":\"f25\",\"problem\":\"category_variant\",\"cells\":3,\"column\":2,\"merges\":[[\"Uretim\",\"Üretim\"],[\"İNSAN KAYNAKLARI\",\"İnsan Kaynakları\"],[\"insan kaynakları\",\"İnsan Kaynakları\"]]},{\"id\":\"f27\",\"problem\":\"missing_value\",\"cells\":2,\"column\":3,\"share\":\"1%\"},{\"id\":\"f29\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":3,\"tokens\":[\"?\"]},{\"id\":\"f31\",\"problem\":\"date_format\",\"cells\":3,\"column\":3,\"main_format\":\"DD.MM.YYYY\",\"reading\":\"clear\"},{\"id\":\"f33\",\"problem\":\"date_format\",\"cells\":1,\"column\":3,\"main_format\":\"DD.MM.YYYY\",\"reading\":\"ambiguous\"},{\"id\":\"f35\",\"problem\":\"invalid_date\",\"cells\":1,\"column\":3},{\"id\":\"f37\",\"problem\":\"missing_value\",\"cells\":2,\"column\":4,\"share\":\"1%\"},{\"id\":\"f39\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":4,\"tokens\":[\"-\"]},{\"id\":\"f41\",\"problem\":\"whitespace\",\"cells\":2,\"column\":4},{\"id\":\"h43\",\"problem\":\"missing_value\",\"cells\":49,\"column\":5,\"needs_judgement\":true},{\"id\":\"f44\",\"problem\":\"date_format\",\"cells\":3,\"column\":5,\"main_format\":\"DD.MM.YYYY\",\"reading\":\"clear\"},{\"id\":\"f46\",\"problem\":\"date_format\",\"cells\":1,\"column\":5,\"main_format\":\"DD.MM.YYYY\",\"reading\":\"ambiguous\"},{\"id\":\"f48\",\"problem\":\"invalid_date\",\"cells\":1,\"column\":5},{\"id\":\"f50\",\"problem\":\"missing_value\",\"cells\":2,\"column\":6,\"share\":\"1%\"},{\"id\":\"f52\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":6,\"tokens\":[\"null\"]},{\"id\":\"f54\",\"problem\":\"number_format\",\"cells\":4,\"column\":6,\"main_format\":\"1234,56\",\"reading\":\"clear\"},{\"id\":\"f56\",\"problem\":\"outlier\",\"cells\":2,\"column\":6,\"usual_range\":[0,18760.55],\"median\":2646.82,\"extreme_values\":[2445550.0,-3296.67]},{\"id\":\"f58\",\"problem\":\"type_mismatch\",\"cells\":1,\"column\":6}]}\n</file_data>"
  },
  {
-  "at": "2026-12-27T21:12:26+00:00",
+  "at": "2026-12-27T21:23:24+00:00",
   "kind": "llm",
   "text": "",
   "model": "gemini-3.5-flash-lite",
-  "seconds": 3.33,
-  "input_tokens": 3994,
-  "output_tokens": 568
+  "seconds": 4.61,
+  "input_tokens": 4023,
+  "output_tokens": 527
  },
  {
-  "at": "2026-12-27T21:12:26+00:00",
+  "at": "2026-12-27T21:23:24+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "placeholders": [
+    "?"
+   ],
+   "reason": "Bachelor means Lisans, Master means Yüksek lisans, and others are case or spelling variants.",
+   "merges": [
+    {
+     "new": "Lise",
+     "meaning": "Lise",
+     "old": "LISE",
+     "relation": "exact_synonym"
+    },
+    {
+     "old": "Yuksek lisans",
+     "meaning": "Yüksek lisans",
+     "new": "Yüksek lisans",
+     "relation": "exact_synonym"
+    },
+    {
+     "new": "Ön lisans",
+     "relation": "exact_synonym",
+     "meaning": "Ön lisans",
+     "old": "ön lisans"
+    },
+    {
+     "meaning": "Lisans",
+     "old": "Bachelor",
+     "relation": "exact_synonym",
+     "new": "Lisans"
+    },
+    {
+     "old": "Master",
+     "meaning": "Yüksek lisans",
+     "new": "Yüksek lisans",
+     "relation": "exact_synonym"
+    }
+   ],
+   "column": 1
+  },
+  "result": "{\"reviewed\":1,\"merged\":{\"finding_id\":\"f60\",\"cells\":5,\"risk\":\"risky\"}}",
+  "ok": true,
+  "ms": 6
+ },
+ {
+  "at": "2026-12-27T21:23:24+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "merges": [
+    {
+     "new": "Üretim",
+     "meaning": "Üretim",
+     "old": "Uretim",
+     "relation": "exact_synonym"
+    },
+    {
+     "new": "İnsan Kaynakları",
+     "relation": "exact_synonym",
+     "meaning": "İnsan Kaynakları",
+     "old": "İNSAN KAYNAKLARI"
+    },
+    {
+     "meaning": "İnsan Kaynakları",
+     "old": "insan kaynakları",
+     "relation": "exact_synonym",
+     "new": "İnsan Kaynakları"
+    },
+    {
+     "new": "İnsan Kaynakları",
+     "old": "İK",
+     "relation": "abbreviation",
+     "meaning": "İnsan Kaynakları"
+    },
+    {
+     "meaning": "Lojistik",
+     "old": "Lojistk",
+     "new": "Lojistik",
+     "relation": "typing_mistake"
+    }
+   ],
+   "column": 2,
+   "reason": "Variants in case, spelling, abbreviation (İK), and typo (Lojistk).",
+   "placeholders": [
+    "N/A"
+   ]
+  },
+  "result": "{\"reviewed\":2,\"merged\":{\"finding_id\":\"f62\",\"cells\":6,\"risk\":\"risky\"}}",
+  "ok": true,
+  "ms": 6
+ },
+ {
+  "at": "2026-12-27T21:23:24+00:00",
   "kind": "tool",
   "tool": "run_check",
   "args": {
-   "check": "missing_by_category",
+   "other_column": 4,
    "column": 5,
-   "other_column": 4
+   "check": "missing_by_category"
   },
   "result": "{\"empty_cells\":51,\"by_value\":[{\"value\":\"Sonuçlandı\",\"rows\":171,\"empty\":2},{\"value\":\"Değerlendiriliyor\",\"rows\":49,\"empty\":49},{\"value\":\"(empty)\",\"rows\":2,\"empty\":0},{\"value\":\"-\",\"rows\":1,\"empty\":0}]}",
   "ok": true,
   "ms": 6
  },
  {
-  "at": "2026-12-27T21:12:26+00:00",
-  "kind": "tool",
-  "tool": "review_categories",
-  "args": {
-   "merges": [
-    {
-     "new": "Lise",
-     "relation": "typing_mistake",
-     "meaning": "High school education",
-     "old": "LISE"
-    },
-    {
-     "meaning": "Master's degree",
-     "old": "Yuksek lisans",
-     "new": "Yüksek lisans",
-     "relation": "typing_mistake"
-    },
-    {
-     "new": "Ön lisans",
-     "old": "ön lisans",
-     "relation": "typing_mistake",
-     "meaning": "Associate degree"
-    },
-    {
-     "meaning": "Bachelor's degree",
-     "new": "Lisans",
-     "old": "Bachelor",
-     "relation": "translation"
-    },
-    {
-     "meaning": "Master's degree",
-     "new": "Yüksek lisans",
-     "relation": "translation",
-     "old": "Master"
-    }
-   ],
-   "reason": "Variants, translations, and missing placeholders found in öğrenim column.",
-   "column": 1,
-   "placeholders": [
-    "?"
-   ]
-  },
-  "result": "{\"reviewed\":1,\"merged\":{\"finding_id\":\"f60\",\"cells\":5,\"risk\":\"risky\"}}",
-  "ok": true,
-  "ms": 7
- },
- {
-  "at": "2026-12-27T21:12:26+00:00",
-  "kind": "tool",
-  "tool": "review_categories",
-  "args": {
-   "placeholders": [
-    "N/A"
-   ],
-   "reason": "Variants, abbreviations, and missing placeholders found in departman column.",
-   "merges": [
-    {
-     "relation": "typing_mistake",
-     "old": "Uretim",
-     "new": "Üretim",
-     "meaning": "Production department"
-    },
-    {
-     "new": "İnsan Kaynakları",
-     "relation": "typing_mistake",
-     "meaning": "Human Resources department",
-     "old": "İNSAN KAYNAKLARI"
-    },
-    {
-     "old": "insan kaynakları",
-     "relation": "typing_mistake",
-     "meaning": "Human Resources department",
-     "new": "İnsan Kaynakları"
-    },
-    {
-     "meaning": "Human Resources department",
-     "new": "İnsan Kaynakları",
-     "old": "İK",
-     "relation": "abbreviation"
-    },
-    {
-     "meaning": "Logistics department",
-     "old": "Lojistk",
-     "new": "Lojistik",
-     "relation": "typing_mistake"
-    }
-   ],
-   "column": 2
-  },
-  "result": "{\"reviewed\":2,\"merged\":{\"finding_id\":\"f62\",\"cells\":6,\"risk\":\"risky\"}}",
-  "ok": true,
-  "ms": 7
- },
- {
-  "at": "2026-12-27T21:12:26+00:00",
+  "at": "2026-12-27T21:23:24+00:00",
   "kind": "tool",
   "tool": "report_outliers",
   "args": {
-   "column": 6,
    "low": 0,
+   "column": 6,
    "high": 100000,
-   "reason": "Negative salary and 2,445,550 are extreme outliers for salary expectation."
+   "reason": "Negative salary expectation and unrealistically high salary of 2,445,550 are outliers."
   },
   "result": "{\"error\":\"These cells are already covered by an existing finding.\"}",
   "ok": false,
   "ms": 12
  },
  {
-  "at": "2026-12-27T21:12:26+00:00",
+  "at": "2026-12-27T21:23:26+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 2.71,
+  "input_tokens": 4733,
+  "output_tokens": 65
+ },
+ {
+  "at": "2026-12-27T21:23:26+00:00",
   "kind": "tool",
   "tool": "not_a_problem",
   "args": {
+   "reason": "Decision day is empty when the candidate is still under evaluation (Değerlendiriliyor), which is expected.",
+   "where_column": 4,
    "where_values": [
     "Değerlendiriliyor"
    ],
-   "reason": "Candidates whose stage is 'Değerlendiriliyor' (under evaluation) naturally do not have a decision date yet.",
-   "finding_id": "h43",
-   "where_column": 4
+   "finding_id": "h43"
   },
   "result": "{\"accepted_cells\":47,\"remaining_cells\":2}",
   "ok": true,
   "ms": 3
  },
  {
-  "at": "2026-12-27T21:12:29+00:00",
+  "at": "2026-12-27T21:23:29+00:00",
   "kind": "llm",
   "text": "",
   "model": "gemini-3.5-flash-lite",
-  "seconds": 2.42,
-  "input_tokens": 4773,
-  "output_tokens": 35
+  "seconds": 2.72,
+  "input_tokens": 4827,
+  "output_tokens": 58
  },
  {
-  "at": "2026-12-27T21:12:29+00:00",
-  "kind": "tool",
-  "tool": "finish",
-  "args": {
-   "summary": "Reviewed categorical variations, verified that missing decision dates for candidates still under evaluation are expected, and noted salary outliers."
-  },
-  "result": "{\"error\":\"Not finished. Decide with is_a_problem, not_a_problem or cannot_decide: ['h43']. Call review_categories for columns: [4].\"}",
-  "ok": false,
-  "ms": 0
- },
- {
-  "at": "2026-12-27T21:12:32+00:00",
-  "kind": "llm",
-  "text": "",
-  "model": "gemini-3.5-flash-lite",
-  "seconds": 3.28,
-  "input_tokens": 4860,
-  "output_tokens": 113
- },
- {
-  "at": "2026-12-27T21:12:32+00:00",
+  "at": "2026-12-27T21:23:29+00:00",
   "kind": "tool",
   "tool": "is_a_problem",
   "args": {
-   "finding_id": "h43",
-   "reason": "Candidates whose stage is 'Sonuçlandı' (completed) should have a decision date, but 2 of them are missing.",
-   "where_column": 4,
    "where_values": [
     "Sonuçlandı"
-   ]
+   ],
+   "reason": "Decision day is missing for candidates whose status is finished (Sonuçlandı).",
+   "where_column": 4,
+   "finding_id": "h43"
   },
   "result": "{\"reported_cells\":2,\"accepted_as_correct\":0}",
   "ok": true,
   "ms": 5
  },
  {
-  "at": "2026-12-27T21:12:32+00:00",
+  "at": "2026-12-27T21:23:32+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 2.91,
+  "input_tokens": 4915,
+  "output_tokens": 46
+ },
+ {
+  "at": "2026-12-27T21:23:32+00:00",
+  "kind": "tool",
+  "tool": "finish",
+  "args": {
+   "summary": "Reviewed category variants for education and department, accepted missing decision dates for candidates still under evaluation while reporting them where results are finalized, and flagged outlier values for salary expectations."
+  },
+  "result": "{\"error\":\"Not finished. Decide with is_a_problem, not_a_problem or cannot_decide: none left. Call review_categories for columns: [4].\"}",
+  "ok": false,
+  "ms": 0
+ },
+ {
+  "at": "2026-12-27T21:23:32+00:00",
+  "kind": "notice",
+  "text": "Waiting 48 seconds because of the provider's per-minute limit."
+ },
+ {
+  "at": "2026-12-27T21:24:24+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 3.76,
+  "input_tokens": 5011,
+  "output_tokens": 38
+ },
+ {
+  "at": "2026-12-27T21:24:24+00:00",
   "kind": "tool",
   "tool": "review_categories",
   "args": {
-   "column": 4,
+   "merges": [],
    "placeholders": [
     "-"
    ],
-   "merges": [],
-   "reason": "A dash is used as a missing placeholder in the aşama column."
+   "reason": "Dash is a placeholder for missing values.",
+   "column": 4
   },
   "result": "{\"reviewed\":4}",
   "ok": true,
   "ms": 2
  },
  {
-  "at": "2026-12-27T21:12:32+00:00",
+  "at": "2026-12-27T21:24:24+00:00",
   "kind": "notice",
-  "text": "Waiting 52 seconds because of the provider's per-minute limit."
+  "text": "Waiting 0 seconds because of the provider's per-minute limit."
  },
  {
-  "at": "2026-12-27T21:13:27+00:00",
+  "at": "2026-12-27T21:24:27+00:00",
   "kind": "llm",
   "text": "",
   "model": "gemini-3.5-flash-lite",
-  "seconds": 3.44,
-  "input_tokens": 5020,
-  "output_tokens": 54
+  "seconds": 3.27,
+  "input_tokens": 5067,
+  "output_tokens": 35
  },
  {
-  "at": "2026-12-27T21:13:28+00:00",
+  "at": "2026-12-27T21:24:27+00:00",
   "kind": "tool",
   "tool": "finish",
   "args": {
-   "summary": "Reviewed and accepted expected missing decision dates for candidates under evaluation, flagged missing decision dates for completed candidates as problems, reviewed category variants and placeholders for education, department, and stage columns, and handled salary outliers."
+   "summary": "Reviewed category variants and placeholders across columns, validated missing decision dates based on candidate status, and noted salary outliers."
   },
   "result": "{\"status\":\"done\"}",
   "ok": true,
-  "ms": 51
+  "ms": 118
  }
 ]

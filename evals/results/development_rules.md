@@ -1,6 +1,6 @@
 # Evaluation: development set, Rules only (no AI)
 
-2026-12-27T20:49:48+00:00. Code `4366f9e4b020`.
+2026-12-27T21:29:33+00:00. Code `7c38065eaa4b`.
 
 | Metric | Target | Run 1 |
 |---|---|---|

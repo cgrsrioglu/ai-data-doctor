@@ -1,0 +1,59 @@
+1
+00:00:04,900 --> 00:00:09,500
+Open a CSV or Excel file, or try a sample. All data in this video is synthetic.
+
+2
+00:00:09,900 --> 00:00:15,000
+Rules check every cell on your computer and give the file a quality score.
+
+3
+00:00:15,400 --> 00:00:21,500
+Each finding explains the problem and shows the change before anything happens.
+
+4
+00:00:21,900 --> 00:00:25,500
+Some problems need understanding, not rules. Ask the AI agent.
+
+5
+00:00:25,900 --> 00:00:31,500
+First you see exactly what will be sent. You can hold back any column.
+
+6
+00:00:31,900 --> 00:00:35,000
+Nothing leaves your computer until you confirm.
+
+7
+00:00:35,400 --> 00:00:38,500
+The agent investigates on its own, using a small set of safe tools.
+
+8
+00:00:38,900 --> 00:00:45,000
+Every step and reason is recorded. The agent cannot change your data.
+
+9
+00:00:45,400 --> 00:00:52,000
+It understands meaning: İST is short for İstanbul. You decide on each repair.
+
+10
+00:00:52,400 --> 00:00:57,000
+Repairs that only change how a value is written can be approved together.
+
+11
+00:00:57,400 --> 00:01:02,000
+The approved repairs are applied to a copy, and the score improves.
+
+12
+00:01:02,400 --> 00:01:09,000
+Every change is listed, before and after.
+
+13
+00:01:09,400 --> 00:01:15,500
+The new file is read back and checked. The original stays unchanged.
+
+14
+00:01:15,900 --> 00:01:21,000
+If an Excel file contains something that saving could damage, repair is locked.
+
+15
+00:01:21,400 --> 00:01:30,000
+Measured with a real AI model on files with known errors.

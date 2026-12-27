@@ -16,17 +16,21 @@ from .music import compose
 
 HERE = Path(__file__).parent
 WORK, COMP = HERE / ".work", HERE / ".work" / "comp"
-RESULT = HERE.parent / "evals" / "results" / "final_agent.json"
+RESULTS = HERE.parent / "evals" / "results"
+# The latest published evaluation on an unseen set, whether it passed or not.
+RESULT = next(
+    p for p in (RESULTS / "final_agent.json", RESULTS / "second_final_agent_failed" / "result.json") if p.exists()
+)
 FADE = 0.6
 LINK = "github.com/cgrsrioglu/ai-data-doctor"
 
 # name of the screen, seconds, zoom, label of the step, caption
 SCENES = [
     ("title", 4.5, 1, "", ""),
-    ("start", 5, 1.12, "Open", "Open a CSV or Excel file, or try a sample. All data in this video is synthetic."),
-    ("score", 5.5, 1.2, "Find", "Rules check every cell on your computer and give the file a quality score."),
+    ("start", 5, 1.06, "Open", "Open a CSV or Excel file, or try a sample. All data in this video is synthetic."),
+    ("score", 5.5, 1.05, "Find", "Rules check every cell on your computer and give the file a quality score."),
     ("finding", 6.5, 1.15, "Find", "Each finding explains the problem and shows the change before anything happens."),
-    ("ask", 4, 1.15, "Ask the AI", "Some problems need understanding, not rules. Ask the AI agent."),
+    ("ask", 4, 1.04, "Ask the AI", "Some problems need understanding, not rules. Ask the AI agent."),
     ("privacy", 6, 1.12, "Ask the AI", "First you see exactly what will be sent. You can hold back any column."),
     ("send", 3.5, 1.05, "Ask the AI", "Nothing leaves your computer until you confirm."),
     ("working", 3.5, 1.05, "Ask the AI", "The agent investigates on its own, using a small set of safe tools."),
@@ -78,14 +82,15 @@ def card(name: str) -> str:
     )
     files, defects = len(runs[0]["files"]), sum(f["counts"]["defects"] for f in runs[0]["files"])
     if body["passed"]:
-        title, note = f"Final evaluation: lowest of {len(runs)} runs", "All targets were met in every run."
+        title, note = f"Evaluation on unseen files: lowest of {len(runs)} runs", "All targets were met in every run."
     else:
-        title = f"Final evaluation: NOT passed, {len(runs)} of {body['runs_planned']} runs done"
-        note = "Not all targets were met. The repository explains why."
+        title = "Evaluation on unseen files: NOT passed"
+        good = sum(r["all_passed"] for r in runs)
+        note = f"Lowest of {len(runs)} runs. {good} of {len(runs)} runs met all targets. The README explains why."
     return (
         f'<div class="card wide"><h2>{title}</h2>'
         f"<table><tr><th></th><th>Result</th><th>Target</th><th></th></tr>{lines}</table>"
-        f'<p class="fine">{note}<br>{files} unseen synthetic files, {defects} planted defects, {body["model"]}</p></div>'
+        f'<p class="fine">{note}<br>{files} synthetic files, {defects} planted defects, {body["model"]}</p></div>'
     )
 
 
@@ -218,7 +223,19 @@ def main() -> int:
     entry = entry if isinstance(entry, str) else entry["hyperframes"]
     output = HERE / "ai-data-doctor-demo.mp4"
     print(f"Rendering {seconds:.0f} seconds", flush=True)
-    command = ["node", str(cli.parent / entry), "render", "-o", str(output), "--fps", "30", "--quality", "standard"]
+    command = [
+        "node",
+        str(cli.parent / entry),
+        "render",
+        "-o",
+        str(output),
+        "--fps",
+        "30",
+        "--quality",
+        "standard",
+        "--crf",
+        "24",
+    ]
     return subprocess.run(command, cwd=COMP, env=os.environ | {"HYPERFRAMES_NO_TELEMETRY": "1"}, check=False).returncode
 
 

@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27T20:49:48+00:00",
+ "date": "2026-12-27T21:29:33+00:00",
  "mode": "rules",
  "set": "development",
- "code_version": "4366f9e4b020",
+ "code_version": "7c38065eaa4b",
  "model": null,
  "prompt_version": null,
  "seeds": {
@@ -20,6 +20,7 @@
   "original_preserved": 1.0,
   "logged": 1.0
  },
+ "runs_planned": 1,
  "passed": true,
  "runs": [
   {
@@ -336,7 +337,8 @@
        "category_variant: row 165, şehir='ANK'"
       ],
       "false": []
-     }
+     },
+     "left_to_user": 0
     },
     {
      "file": "dev_tickets_en.csv",
@@ -489,7 +491,8 @@
        "missing_value: row 177, closed_on=''"
       ],
       "false": []
-     }
+     },
+     "left_to_user": 0
     },
     {
      "file": "dev_products_en.xlsx",
@@ -639,7 +642,8 @@
        "category_variant: row 146, category='Kitchn'"
       ],
       "false": []
-     }
+     },
+     "left_to_user": 0
     },
     {
      "file": "dev_clean_tr.csv",
@@ -674,7 +678,8 @@
      "wrong": {
       "missed": [],
       "false": []
-     }
+     },
+     "left_to_user": 0
     }
    ],
    "incomplete": []
