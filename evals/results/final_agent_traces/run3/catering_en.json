@@ -1,0 +1,134 @@
+[
+ {
+  "at": "2026-12-28T08:21:05+00:00",
+  "kind": "sent",
+  "text": "Profile of \"Data\" sent.",
+  "content": "<file_data>\n{\"rows\":203,\"columns\":[{\"column\":0,\"name\":\"event code\",\"type\":\"identifier\",\"missing\":0,\"distinct\":198,\"key_candidate\":true,\"patterns\":[[\"A+9999\",201],[\" A+9999\",1],[\"A+9999  \",1]]},{\"column\":1,\"name\":\"menu\",\"type\":\"category\",\"missing\":2,\"distinct\":7,\"categories\":{\"values\":[[\"Buffet\",76],[\"Barbecue\",73],[\"Finger food\",44],[\"Bufet\",3],[\"BBQ\",2],[\"FINGER FOOD\",1],[\"buffet\",1]],\"not_shown\":0}},{\"column\":2,\"name\":\"drink\",\"type\":\"category\",\"missing\":2,\"distinct\":5,\"categories\":{\"values\":[[\"Cocktail\",73],[\"Water\",65],[\"Juice\",55],[\"Mocktail\",7],[\"unknown\",1]],\"not_shown\":0}},{\"column\":3,\"name\":\"venue\",\"type\":\"category\",\"missing\":2,\"distinct\":6,\"categories\":{\"values\":[[\"Garden Hall\",95],[\"Rooftop\",59],[\"Café Lumière\",43],[\"garden hall\",1],[\"GARDEN HALL\",1],[\"Cafe Lumière\",1]],\"not_shown\":0}},{\"column\":4,\"name\":\"served on\",\"type\":\"date\",\"missing\":2,\"distinct\":170,\"main_format\":\"Excel date\",\"patterns\":[[\"(date)\",195],[\"9999-99-99\",3],[\"99.99.9999\",1],[\"99/99/9999\",1],[\"-\",1]]},{\"column\":5,\"name\":\"invoice\",\"type\":\"number\",\"missing\":2,\"distinct\":197,\"main_format\":\"real numbers\",\"statistics\":{\"min\":-3013.53,\"max\":2236690.0,\"mean\":13141.4447,\"p5\":419.176,\"p25\":972.505,\"median\":1773.45,\"p75\":2662.425,\"p95\":3982.94},\"patterns\":[[\"(number)\",195],[\"9.999,99\",3],[\"a+ a+\",1],[\"-\",1],[\"9,999.99\",1]]}],\"findings\":[{\"id\":\"f1\",\"problem\":\"duplicate_row\",\"cells\":3},{\"id\":\"f3\",\"problem\":\"duplicate_key\",\"cells\":2,\"column\":0},{\"id\":\"f5\",\"problem\":\"whitespace\",\"cells\":2,\"column\":0},{\"id\":\"f7\",\"problem\":\"missing_value\",\"cells\":2,\"column\":1,\"share\":\"1%\"},{\"id\":\"f9\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":1,\"tokens\":[\"N/A\"]},{\"id\":\"f11\",\"problem\":\"whitespace\",\"cells\":2,\"column\":1},{\"id\":\"f13\",\"problem\":\"category_variant\",\"cells\":2,\"column\":1,\"merges\":[[\"FINGER FOOD\",\"Finger food\"],[\"buffet\",\"Buffet\"]]},{\"id\":\"f15\",\"problem\":\"missing_value\",\"cells\":2,\"column\":2,\"share\":\"1%\"},{\"id\":\"h17\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":2,\"share_of_filled_cells\":\"0%\",\"needs_judgement\":true,\"tokens\":[\"unknown\"]},{\"id\":\"f18\",\"problem\":\"whitespace\",\"cells\":2,\"column\":2},{\"id\":\"f20\",\"problem\":\"missing_value\",\"cells\":2,\"column\":3,\"share\":\"1%\"},{\"id\":\"f22\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":3,\"tokens\":[\"?\"]},{\"id\":\"f24\",\"problem\":\"encoding\",\"cells\":2,\"column\":3},{\"id\":\"f26\",\"problem\":\"whitespace\",\"cells\":2,\"column\":3},{\"id\":\"f28\",\"problem\":\"category_variant\",\"cells\":3,\"column\":3,\"merges\":[[\"garden hall\",\"Garden Hall\"],[\"GARDEN HALL\",\"Garden Hall\"],[\"Cafe Lumière\",\"Café Lumière\"]]},{\"id\":\"f30\",\"problem\":\"missing_value\",\"cells\":2,\"column\":4,\"share\":\"1%\"},{\"id\":\"f32\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":4,\"tokens\":[\"-\"]},{\"id\":\"f34\",\"problem\":\"date_format\",\"cells\":3,\"column\":4,\"main_format\":\"real Excel dates\",\"reading\":\"clear\"},{\"id\":\"f36\",\"problem\":\"date_format\",\"cells\":1,\"column\":4,\"main_format\":\"real Excel dates\",\"reading\":\"ambiguous\"},{\"id\":\"f38\",\"problem\":\"invalid_date\",\"cells\":1,\"column\":4},{\"id\":\"f40\",\"problem\":\"missing_value\",\"cells\":2,\"column\":5,\"share\":\"1%\"},{\"id\":\"f42\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":5,\"tokens\":[\"-\"]},{\"id\":\"f44\",\"problem\":\"number_format\",\"cells\":4,\"column\":5,\"main_format\":\"real numbers\",\"reading\":\"clear\"},{\"id\":\"f46\",\"problem\":\"outlier\",\"cells\":2,\"column\":5,\"usual_range\":[0,33018.88],\"median\":1773.45,\"extreme_values\":[2236690.0,-3013.53]},{\"id\":\"f48\",\"problem\":\"type_mismatch\",\"cells\":1,\"column\":5}]}\n</file_data>"
+ },
+ {
+  "at": "2026-12-28T08:21:07+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 2.66,
+  "input_tokens": 3697,
+  "output_tokens": 261
+ },
+ {
+  "at": "2026-12-28T08:21:07+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "merges": [
+    {
+     "meaning": "buffet",
+     "new": "Buffet",
+     "old": "Bufet",
+     "relation": "typing_mistake"
+    },
+    {
+     "old": "BBQ",
+     "meaning": "barbecue",
+     "relation": "abbreviation",
+     "new": "Barbecue"
+    }
+   ],
+   "placeholders": [
+    "N/A"
+   ],
+   "column": 1,
+   "reason": "Fix spelling mistakes, abbreviations, and placeholders for missing values."
+  },
+  "result": "{\"reviewed\":1,\"merged\":{\"finding_id\":\"f50\",\"cells\":5,\"risk\":\"risky\"}}",
+  "ok": true,
+  "ms": 2
+ },
+ {
+  "at": "2026-12-28T08:21:07+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "column": 2,
+   "placeholders": [
+    "unknown"
+   ],
+   "merges": [],
+   "reason": "Mark unknown as a placeholder for missing values."
+  },
+  "result": "{\"reviewed\":2,\"placeholders\":{\"finding_id\":\"f52\",\"cells\":1,\"risk\":\"risky\"}}",
+  "ok": true,
+  "ms": 2
+ },
+ {
+  "at": "2026-12-28T08:21:07+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "reason": "Mark question mark as a placeholder for missing values.",
+   "merges": [],
+   "column": 3,
+   "placeholders": [
+    "?"
+   ]
+  },
+  "result": "{\"reviewed\":3}",
+  "ok": true,
+  "ms": 1
+ },
+ {
+  "at": "2026-12-28T08:21:07+00:00",
+  "kind": "tool",
+  "tool": "is_a_problem",
+  "args": {
+   "finding_id": "h17",
+   "reason": "Unknown means that the drink information is missing."
+  },
+  "result": "{\"error\":\"This finding does not exist or is already settled by your other decisions.\"}",
+  "ok": false,
+  "ms": 0
+ },
+ {
+  "at": "2026-12-28T08:21:07+00:00",
+  "kind": "tool",
+  "tool": "report_outliers",
+  "args": {
+   "high": 300000,
+   "reason": "Negative invoice amounts and extremely large values are implausible.",
+   "column": 5,
+   "low": 0
+  },
+  "result": "{\"error\":\"These cells are already covered by an existing finding.\"}",
+  "ok": false,
+  "ms": 1
+ },
+ {
+  "at": "2026-12-28T08:21:07+00:00",
+  "kind": "notice",
+  "text": "Waiting 52 seconds because of the provider's per-minute limit."
+ },
+ {
+  "at": "2026-12-28T08:21:59+00:00",
+  "kind": "notice",
+  "text": "Waiting 0 seconds because of the provider's per-minute limit."
+ },
+ {
+  "at": "2026-12-28T08:22:00+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 0.9,
+  "input_tokens": 4108,
+  "output_tokens": 45
+ },
+ {
+  "at": "2026-12-28T08:22:00+00:00",
+  "kind": "tool",
+  "tool": "finish",
+  "args": {
+   "summary": "Reviewed category variants, placeholders, and outliers in the event data. Found typos and abbreviations in the menu column, placeholders in several columns, and unusual invoice amounts."
+  },
+  "result": "{\"status\":\"done\"}",
+  "ok": true,
+  "ms": 20
+ }
+]

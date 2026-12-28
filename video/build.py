@@ -82,7 +82,10 @@ def card(name: str) -> str:
     )
     files, defects = len(runs[0]["files"]), sum(f["counts"]["defects"] for f in runs[0]["files"])
     if body["passed"]:
-        title, note = f"Evaluation on unseen files: lowest of {len(runs)} runs", "All targets were met in every run."
+        title, note = (
+            f"Evaluation on unseen files: lowest of {len(runs)} runs",
+            "All targets were met in every run. Two earlier unseen sets failed; the README explains why.",
+        )
     else:
         title = "Evaluation on unseen files: NOT passed"
         good = sum(r["all_passed"] for r in runs)

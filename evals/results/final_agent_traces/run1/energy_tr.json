@@ -1,0 +1,155 @@
+[
+ {
+  "at": "2026-12-28T08:16:58+00:00",
+  "kind": "sent",
+  "text": "Profile of \"Data\" sent.",
+  "content": "<file_data>\n{\"rows\":203,\"columns\":[{\"column\":0,\"name\":\"Rapor No\",\"type\":\"identifier\",\"missing\":0,\"distinct\":198,\"key_candidate\":true,\"patterns\":[[\"A+-9999\",201],[\"A+-9999  \",1],[\" A+-9999\",1]]},{\"column\":1,\"name\":\"Bina Tipi\",\"type\":\"category\",\"missing\":2,\"distinct\":8,\"categories\":{\"values\":[[\"Apartman\",68],[\"Okul\",48],[\"Fabrika\",45],[\"Hastane\",31],[\"Hospital\",3],[\"School\",3],[\"apartman\",1],[\"APARTMAN\",1]],\"not_shown\":0}},{\"column\":2,\"name\":\"Isıtma\",\"type\":\"category\",\"missing\":2,\"distinct\":8,\"categories\":{\"values\":[[\"Doğalgaz\",109],[\"Elektrik\",56],[\"Kömür\",28],[\"Natural gas\",3],[\"Elektirk\",1],[\"DOĞALGAZ\",1],[\"doğalgaz\",1],[\"Dogalgaz\",1]],\"not_shown\":0}},{\"column\":3,\"name\":\"Denetim Tarihi\",\"type\":\"date\",\"missing\":2,\"distinct\":166,\"main_format\":\"Excel date\",\"patterns\":[[\"(date)\",195],[\"9999-99-99\",4],[\"a+\",1],[\"99/99/9999\",1]]},{\"column\":4,\"name\":\"Yıllık Gider\",\"type\":\"number\",\"missing\":2,\"distinct\":197,\"main_format\":\"real numbers\",\"statistics\":{\"min\":-5934.95,\"max\":697940.0,\"mean\":6121.4695,\"p5\":766.38,\"p25\":1635.475,\"median\":2510.36,\"p75\":3410.155,\"p95\":5285.816},\"patterns\":[[\"(number)\",195],[\"9.999,99\",3],[\"a+\",1],[\"-\",1],[\"9,999.99\",1]]},{\"column\":5,\"name\":\"Kat\",\"type\":\"number\",\"missing\":0,\"distinct\":20,\"main_format\":\"real numbers\",\"statistics\":{\"min\":1.0,\"max\":7000.0,\"mean\":44.302,\"p5\":1.0,\"p25\":5.0,\"median\":10.0,\"p75\":14.0,\"p95\":18.0},\"patterns\":[[\"(number)\",202],[\"a+\",1]]}],\"findings\":[{\"id\":\"f1\",\"problem\":\"duplicate_row\",\"cells\":3},{\"id\":\"f3\",\"problem\":\"duplicate_key\",\"cells\":2,\"column\":0},{\"id\":\"f5\",\"problem\":\"whitespace\",\"cells\":2,\"column\":0},{\"id\":\"f7\",\"problem\":\"missing_value\",\"cells\":2,\"column\":1,\"share\":\"1%\"},{\"id\":\"f9\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":1,\"tokens\":[\"null\"]},{\"id\":\"f11\",\"problem\":\"whitespace\",\"cells\":2,\"column\":1},{\"id\":\"f13\",\"problem\":\"category_variant\",\"cells\":2,\"column\":1,\"merges\":[[\"apartman\",\"Apartman\"],[\"APARTMAN\",\"Apartman\"]]},{\"id\":\"f15\",\"problem\":\"missing_value\",\"cells\":2,\"column\":2,\"share\":\"1%\"},{\"id\":\"f17\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":2,\"tokens\":[\"null\"]},{\"id\":\"f19\",\"problem\":\"encoding\",\"cells\":2,\"column\":2},{\"id\":\"f21\",\"problem\":\"whitespace\",\"cells\":2,\"column\":2},{\"id\":\"f23\",\"problem\":\"category_variant\",\"cells\":3,\"column\":2,\"merges\":[[\"DOĞALGAZ\",\"Doğalgaz\"],[\"doğalgaz\",\"Doğalgaz\"],[\"Dogalgaz\",\"Doğalgaz\"]]},{\"id\":\"f25\",\"problem\":\"missing_value\",\"cells\":2,\"column\":3,\"share\":\"1%\"},{\"id\":\"f27\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":3,\"tokens\":[\"bilinmiyor\"]},{\"id\":\"f29\",\"problem\":\"date_format\",\"cells\":3,\"column\":3,\"main_format\":\"real Excel dates\",\"reading\":\"clear\"},{\"id\":\"f31\",\"problem\":\"date_format\",\"cells\":1,\"column\":3,\"main_format\":\"real Excel dates\",\"reading\":\"ambiguous\"},{\"id\":\"f33\",\"problem\":\"invalid_date\",\"cells\":1,\"column\":3},{\"id\":\"f35\",\"problem\":\"missing_value\",\"cells\":2,\"column\":4,\"share\":\"1%\"},{\"id\":\"f37\",\"problem\":\"disguised_null\",\"cells\":1,\"column\":4,\"tokens\":[\"-\"]},{\"id\":\"f39\",\"problem\":\"number_format\",\"cells\":4,\"column\":4,\"main_format\":\"real numbers\",\"reading\":\"clear\"},{\"id\":\"f41\",\"problem\":\"outlier\",\"cells\":2,\"column\":4,\"usual_range\":[0,21409.48],\"median\":2510.36,\"extreme_values\":[697940.0,-5934.95]},{\"id\":\"f43\",\"problem\":\"type_mismatch\",\"cells\":1,\"column\":4},{\"id\":\"f45\",\"problem\":\"outlier\",\"cells\":1,\"column\":5,\"usual_range\":[0,183.66],\"median\":10.0,\"extreme_values\":[7000.0]},{\"id\":\"f47\",\"problem\":\"type_mismatch\",\"cells\":1,\"column\":5}]}\n</file_data>"
+ },
+ {
+  "at": "2026-12-28T08:17:00+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 1.67,
+  "input_tokens": 3753,
+  "output_tokens": 479
+ },
+ {
+  "at": "2026-12-28T08:17:00+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "merges": [
+    {
+     "meaning": "Apartman",
+     "old": "apartman",
+     "new": "Apartman",
+     "relation": "typing_mistake"
+    },
+    {
+     "old": "APARTMAN",
+     "meaning": "Apartman",
+     "new": "Apartman",
+     "relation": "typing_mistake"
+    },
+    {
+     "meaning": "School",
+     "old": "School",
+     "new": "Okul",
+     "relation": "translation"
+    },
+    {
+     "old": "Hospital",
+     "new": "Hastane",
+     "relation": "translation",
+     "meaning": "Hospital"
+    }
+   ],
+   "column": 1,
+   "unsure": [],
+   "reason": "English translations and case variants should be merged to standard Turkish categories, with null as placeholder.",
+   "placeholders": [
+    "null"
+   ]
+  },
+  "result": "{\"reviewed\":1,\"merged\":{\"finding_id\":\"f49\",\"cells\":6,\"risk\":\"risky\"}}",
+  "ok": true,
+  "ms": 2
+ },
+ {
+  "at": "2026-12-28T08:17:00+00:00",
+  "kind": "tool",
+  "tool": "review_categories",
+  "args": {
+   "merges": [
+    {
+     "relation": "typing_mistake",
+     "old": "DOĞALGAZ",
+     "meaning": "Doğalgaz",
+     "new": "Doğalgaz"
+    },
+    {
+     "new": "Doğalgaz",
+     "relation": "typing_mistake",
+     "meaning": "Doğalgaz",
+     "old": "doğalgaz"
+    },
+    {
+     "new": "Doğalgaz",
+     "relation": "typing_mistake",
+     "meaning": "Doğalgaz",
+     "old": "Dogalgaz"
+    },
+    {
+     "new": "Doğalgaz",
+     "old": "Natural gas",
+     "meaning": "Doğalgaz",
+     "relation": "translation"
+    },
+    {
+     "old": "Elektirk",
+     "relation": "typing_mistake",
+     "meaning": "Elektrik",
+     "new": "Elektrik"
+    }
+   ],
+   "unsure": [],
+   "reason": "English translation and case/spelling variants should be merged to standard Turkish heating types, with null as placeholder.",
+   "column": 2,
+   "placeholders": [
+    "null"
+   ]
+  },
+  "result": "{\"reviewed\":2,\"merged\":{\"finding_id\":\"f51\",\"cells\":4,\"risk\":\"risky\"}}",
+  "ok": true,
+  "ms": 2
+ },
+ {
+  "at": "2026-12-28T08:17:00+00:00",
+  "kind": "tool",
+  "tool": "report_outliers",
+  "args": {
+   "column": 4,
+   "high": 700000,
+   "low": -6000,
+   "reason": "Negative expense and extremely high annual expense values are outliers."
+  },
+  "result": "{\"error\":\"These cells are already covered by an existing finding.\"}",
+  "ok": false,
+  "ms": 1
+ },
+ {
+  "at": "2026-12-28T08:17:00+00:00",
+  "kind": "tool",
+  "tool": "report_outliers",
+  "args": {
+   "low": 0,
+   "column": 5,
+   "reason": "Floor count of 7000 is an extreme outlier.",
+   "high": 7500
+  },
+  "result": "{\"error\":\"These cells are already covered by an existing finding.\"}",
+  "ok": false,
+  "ms": 0
+ },
+ {
+  "at": "2026-12-28T08:17:01+00:00",
+  "kind": "llm",
+  "text": "",
+  "model": "gemini-3.5-flash-lite",
+  "seconds": 0.79,
+  "input_tokens": 4359,
+  "output_tokens": 49
+ },
+ {
+  "at": "2026-12-28T08:17:01+00:00",
+  "kind": "tool",
+  "tool": "finish",
+  "args": {
+   "summary": "Reviewed building types and heating systems, merging translations, case variants, and spelling mistakes into standard Turkish terms while handling null placeholders. Outliers in annual expenses and floor numbers were noted."
+  },
+  "result": "{\"status\":\"done\"}",
+  "ok": true,
+  "ms": 9
+ }
+]

@@ -105,7 +105,29 @@ damage. Definitions and targets were fixed in [INTENT.md](INTENT.md) before deve
 
 **Targets apply to every run, so one weak run means that the evaluation failed.**
 
-### Results on unseen files
+### Final result on unseen files: all targets met in three runs
+
+Set 3 was measured once on 2026-12-28, with the code frozen before the first run. Two earlier unseen sets failed; their
+results follow below.
+
+| Metric | Target | Run 1 | Run 2 | Run 3 | Rules only |
+|---|---|---|---|---|---|
+| Recall | ≥ 85% | 95.4% (412/432) | 93.3% (403/432) | 94.2% (407/432) | 82.9% (358/432), missed |
+| Precision | ≥ 90% | 100% (412/412) | 100% (403/403) | 100% (407/407) | 90.9% (358/394) |
+| Correct repairs | ≥ 95% | 100% (278/278) | 100% (275/275) | 100% (279/279) | 100% (226/226) |
+| Healthy cells preserved | ≥ 99.5% | 100% (14652/14652) | 100% (14652/14652) | 100% (14652/14652) | 100% |
+| Unapproved changes | 0 | 0 | 0 | 0 | 0 |
+| Original preserved | 100% | 100% (10/10) | 100% (10/10) | 100% (10/10) | 100% |
+| Operations logged | 100% | 100% (130/130) | 100% (129/129) | 100% (129/129) | 100% |
+
+The set has 10 synthetic files, two of them without defects, and 432 planted defects. The model was
+`gemini-3.5-flash-lite`. The targets apply to all files of a run together. Single files can be lower: the weakest was
+`parcels_en` with a recall of 82.1% in run 3.
+
+**What was missed:** half of the repeated identifiers (8 of 16 in every run), errors in a price column with two number
+formats, 8 empty cells in one file in runs 2 and 3, and some short forms or translations.
+
+### Earlier sets on unseen files: both failed
 
 A set counts as unseen only until its first result. When a result led to a change, that set became a regression test and
 a new set with other subjects, columns and seeds was made. No earlier result was removed.
@@ -121,11 +143,8 @@ a new set with other subjects, columns and seeds was made. No earlier result was
 | Operations logged | 100% | 100% | 100% | 100% |
 | **Result** | | **failed** | all targets met | **failed** |
 
-Each set has 10 synthetic files and about 447 planted defects. The model was `gemini-3.5-flash-lite`. The evaluation
-stops after a failed run to save the free quota, so set 1 has no totals.
-
-<!-- set-3 -->
-**Set 3 has not been run yet.** It is ready and will be measured with the current code when the daily quota allows it.
+Each set has 10 synthetic files and about 447 planted defects, and used the same model. The evaluation stops after a
+failed run to save the free quota, so set 1 has no totals.
 
 **What went wrong**
 
@@ -148,11 +167,9 @@ These files are no longer unseen, so the results show that the changes work, not
 | Set 2, 10 files | Rules only | 82.7% (369/446) | 91.1% (369/405) | 100% (237/237) | 100% | 0 |
 | Set 2, 10 files | Rules and AI agent, one run | 95.7% (427/446) | 100% (427/427) | 100% (289/289) | 100% | 0 |
 
-**What the AI adds:** the rules alone found none of the 54 category values in set 1 that need understanding, such as
-`UK` for `United Kingdom`. They also reported 104 correct empty cells as missing. The agent solved most of both.
-
-**What is still missed:** some repeated identifiers, mixed number formats in a column without a clear main format, and
-some short forms that the agent does not merge.
+**What the AI adds:** in set 3 the rules alone found none of the 51 category values that need understanding, such as a
+short form or a translation. The agent found 45 to 49 of them. The rules also reported 36 correct empty cells as missing;
+the agent reported none.
 
 All results, including the failed ones and the complete agent traces, are in [`evals/results`](evals/results).
 

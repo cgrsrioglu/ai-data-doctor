@@ -10,8 +10,8 @@ A running record of plans, decisions, failures and results. Updated as work happ
 | 2. Architecture and plan | Approved 2026-12-27 |
 | 3. Project setup | Done |
 | 4. Development | Done, tested with the real model |
-| 5. Testing and evaluation | Tests pass. Two evaluations on unseen files failed. The third set is ready but not run |
-| 6. AI video demo | Recorded with the real app and model |
+| 5. Testing and evaluation | Tests pass. Two evaluations on unseen files failed. The third met all targets in three runs |
+| 6. AI video demo | Recorded with the real app and model, updated with the third evaluation |
 | 7. GitHub and delivery | In progress |
 
 Sections 1 to 13 are the approved plan. Where the product now differs, the change is listed in section 14.
@@ -23,10 +23,10 @@ Sections 1 to 13 are the approved plan. Where the product now differs, the chang
 | MUST-01 Real need | Met | |
 | MUST-02 Product with 3+ components | Met | |
 | MUST-03 Context, Action, Control | Met | |
-| MUST-04 Others can run it | Met | Check a copy downloaded from GitHub |
-| MUST-05 Measured result | Met: measured, stored and summarised, including the failures | Third set |
-| MUST-06 Documentation | Met | Update after the third set |
-| MUST-07 Security | Built | Final scan before the push |
+| MUST-04 Others can run it | Met: a copy cloned from GitHub started | |
+| MUST-05 Measured result | Met: measured, stored and summarised, including the failures | |
+| MUST-06 Documentation | Met | |
+| MUST-07 Security | Met: all Git objects scanned before each push | |
 
 ---
 
@@ -380,7 +380,7 @@ structured output on the free tier.
 | 2. `is_a_problem`, `not_a_problem` and one required review per category column | One file incomplete | - | Values already handled by a rule caused an error loop |
 | 3. Handled values are skipped | 100%, 100% | 60.9%, 79.1% | The model had no way to report only part of a finding |
 | 4. Conditional decisions, checked against the data | 99.4%, 97.0% | 100%, 99.4% | Real gaps could be dismissed together with explained ones |
-| 5. The same check for dismissals | 99.4% | 100% | Code frozen in commit `bf9bf75` |
+| 5. The same check for dismissals | 99.4% | 100% | Code frozen in commit `bed9d76` |
 
 **First final evaluation: failed.** Run 1 of 3 missed the precision target: 30.8% in `loans_tr`, 59.8% in `repairs_en`
 and 0% in `clean_loans_tr`. Every run must meet all targets, so the evaluation could no longer pass. Runs 2 and 3 were
@@ -413,7 +413,7 @@ and recall on the development set fell to 92.8%. An unsure value now needs at le
 
 **Regression test on set 1:** all targets met in one run: recall 96.2%, precision 100%, no false findings in clean files.
 
-**Second evaluation on unseen files: failed** (code frozen in `61ce873`). Run 1 met all targets with recall 93.5% and
+**Second evaluation on unseen files: failed** (code frozen in `9f73d44`). Run 1 met all targets with recall 93.5% and
 precision 100%. Run 2 had recall 95.3% but precision 60.6%, so the evaluation stopped. Both runs, with all 20 traces,
 are kept in `evals/results/second_final_agent_failed/`.
 
@@ -421,7 +421,7 @@ are kept in `evals/results/second_final_agent_failed/`.
 |---|---|
 | In two clean files the agent wrote "None is a legitimate value rather than a missing value" and then called `is_a_problem`. The same question was asked in two tools with similar names. | The placeholder list of `review_categories` now settles this question. The second tool refuses it and points there. |
 
-**Third set** (written before the change was measured, code frozen in `3f5e0fb`): other subjects, columns and seeds, the
+**Third set** (written before the change was measured, code frozen in `d597736`): other subjects, columns and seeds, the
 same structure and the same kinds of traps. Decisions agreed with the project owner on 2026-12-28:
 - The scenarios and difficulty of the third set are not changed.
 - It is measured once, with three runs, and the result is published whatever it is.
@@ -445,5 +445,26 @@ for the next quota day, which starts at 11:00 in Türkiye.
 | First GitHub Actions run failed on Windows | The evaluation command could not print `≥` in a console without UTF-8. The development computer had UTF-8 switched on, which hid it. | The command writes UTF-8 itself; a test covers it. Scoring is unchanged. |
 | The first start of a cloned copy took more than 40 seconds, a later one 21 | Packages are installed and compiled at the first start | Noted in the README |
 
+**Commit address corrected on 2026-12-28.** The first seven commits used an address with a missing digit, so GitHub linked
+them to an unrelated account. The project owner approved a rewrite of the history. Only the author and committer address
+changed; files, dates and messages are identical. Commit numbers in this file are the new ones.
+
+**Third evaluation on unseen files: all targets met in three of three runs** (2026-12-28, code version `b0b9f9bf0b1e`,
+unchanged since the freeze). It used 123 requests of the new daily quota.
+
+| Metric | Target | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|---|
+| Recall | ≥ 85% | 95.4% (412/432) | 93.3% (403/432) | 94.2% (407/432) |
+| Precision | ≥ 90% | 100% | 100% | 100% |
+| Correct repairs | ≥ 95% | 100% (278/278) | 100% (275/275) | 100% (279/279) |
+
+- Rules only on the same files: recall 82.9%, so the target is missed without the agent.
+- Weakest file: `parcels_en`, recall 82.1% in run 3. The targets apply to a whole run, not to each file.
+- Missed: 8 of 16 repeated identifiers in every run, errors in a price column with two number formats, 8 empty cells in
+  `choir_tr` in runs 2 and 3, and some short forms or translations.
+- The computer was unreliable, so a local helper, not part of the repository, called the same evaluation code and stored each
+  finished file, to continue after a shutdown. No interruption happened: the runs are complete and nothing was repeated.
+- As agreed, nothing was tuned afterwards.
+
 ### Remaining work
-1. Measure the third set after the quota reset at 11:00 in Türkiye, then update the README and the video.
+None in the product. The project owner submits the delivery form.

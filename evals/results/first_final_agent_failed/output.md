@@ -1,6 +1,6 @@
 # First final evaluation with the AI agent: FAILED
 
-Unedited output of `python -m evals.run --mode agent --set final --runs 3`, 2026-12-27, commit bf9bf75, model gemini-3.5-flash-lite.
+Unedited output of `python -m evals.run --mode agent --set final --runs 3`, 2026-12-27, commit bed9d76, model gemini-3.5-flash-lite.
 Every run must meet all targets. Run 1 missed the precision target, so runs 2 and 3 were stopped to save the daily
 free quota, and no totals were calculated. The set is now called `first_final` and is no longer unseen. It is now a regression test.
 
